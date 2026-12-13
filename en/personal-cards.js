@@ -80,6 +80,16 @@ function StudioNote({R,profile,archive,catalog,id,width,height,current,select,ac
   const details=(title,...children)=>h('details',{className:'note-more'},h('summary',null,title),box('note-history',...children));
   const ref=R.useRef(null), address=R.useRef(null), timer=R.useRef(null);
   const [status,setStatus]=R.useState('');
+  // Warm just the three stills as the recorder opens. The camera take is
+  // requested only when the Interaction tab mounts.
+  R.useEffect(()=>{
+    if(id!=='skills')return;
+    for(const track of tracks){
+      const image=new Image();
+      image.src=track.art;
+      image.decode?.().catch(()=>{});
+    }
+  },[id]);
   const uid=R.useId();
   const title=uid+'-title';
   R.useEffect(()=>{
