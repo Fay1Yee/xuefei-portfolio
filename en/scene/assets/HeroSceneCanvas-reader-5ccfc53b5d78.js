@@ -1,12 +1,12 @@
-import {transport,paperColor} from "../../motion/paper.js?build=story16";
-import {PostPlane} from "../../motion/glider.js?build=story16";
-import {useReaderMotion} from "../../motion/reader-gestures.js?build=story16";
-import {ReaderPages} from "../../motion/reader-detail.js?build=story16";
-import {telephoneParts} from "../../motion/telephone.js?build=story16";
-import {ObjectStudy} from "../../motion/objects/object-study.js?build=story16";
-import {InkStudy} from "../../motion/ink/ink-study.js?build=story16";
-import {letterArt,reverseArt} from "../../motion/mail.js?build=story16";
-import{PersonalCard}from"../../personal-cards.js?build=english3";import{A as e,B as t,C as n,D as r,E as i,F as a,G as o,H as s,I as c,K as l,L as u,M as d,N as f,O as p,P as m,R as h,S as g,T as _,U as v,V as y,W as b,_ as x,a as S,b as C,c as w,d as T,f as E,g as D,h as O,i as k,j as A,k as j,l as ee,m as M,n as te,o as ne,p as re,r as ie,s as ae,t as oe,u as se,v as ce,w as le,x as ue,y as de,z as fe}from"./index-reader-5ccfc53b5d78.js?build=story16";const cloudUniforms={uCloudPointer:{value:[-3,-3]},uCloudResolution:{value:[1,1]},uCloudStrength:{value:0},uCloudTime:{value:0},uCloudDpr:{value:1},uCloudField:{value:null},uSceneLook:{value:[0,0]},uDustCapture:{value:0},uDustOriginal:{value:null}};
+import {transport,paperColor} from "../../motion/paper.js?build=folio17";
+import {PostPlane} from "../../motion/glider.js?build=folio17";
+import {useReaderMotion} from "../../motion/reader-gestures.js?build=folio17";
+import {ReaderPages} from "../../motion/reader-detail.js?build=folio17";
+import {telephoneParts} from "../../motion/telephone.js?build=folio17";
+import {ObjectStudy} from "../../motion/objects/object-study.js?build=folio17";
+import {InkStudy} from "../../motion/ink/ink-study.js?build=folio17";
+import {letterArt,reverseArt} from "../../motion/mail.js?build=folio17";
+import{PersonalCard}from"../../personal-cards.js?build=english3";import{A as e,B as t,C as n,D as r,E as i,F as a,G as o,H as s,I as c,K as l,L as u,M as d,N as f,O as p,P as m,R as h,S as g,T as _,U as v,V as y,W as b,_ as x,a as S,b as C,c as w,d as T,f as E,g as D,h as O,i as k,j as A,k as j,l as ee,m as M,n as te,o as ne,p as re,r as ie,s as ae,t as oe,u as se,v as ce,w as le,x as ue,y as de,z as fe}from"./index-reader-5ccfc53b5d78.js?build=folio17";const cloudUniforms={uCloudPointer:{value:[-3,-3]},uCloudResolution:{value:[1,1]},uCloudStrength:{value:0},uCloudTime:{value:0},uCloudDpr:{value:1},uCloudField:{value:null},uSceneLook:{value:[0,0]},uDustCapture:{value:0},uDustOriginal:{value:null}};
 const cloudPointer={lastMove:0};
 const cloudGLSL=`uniform vec2 uCloudResolution;uniform float uCloudDpr,uDustCapture;uniform sampler2D uCloudField,uDustOriginal;float dustNoise(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float studioCloudHeat(){if(uDustCapture>.5)return 0.0;return texture2D(uCloudField,gl_FragCoord.xy/uCloudResolution).r;}float studioDustCoverage(){float heat=studioCloudHeat();float noise=dustNoise(floor(gl_FragCoord.xy/(uCloudDpr*1.2)));return smoothstep(noise*.62+.04,noise*.62+.30,heat)*.55;}vec3 studioCloud(vec3 original){if(uDustCapture>.5)return original;float coverage=studioDustCoverage();float grain=dustNoise(floor(gl_FragCoord.xy/2.0));return original*(1.0+(grain-.5)*coverage*.08);}
 `;

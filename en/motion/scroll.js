@@ -1,239 +1,279 @@
-import {sequences} from './details.js?build=story16';
+import {sequences} from './details.js?build=folio17';
+import {artwork} from './artwork.js?build=folio17';
 
-// Only a sequence that changes state holds its place. Comparisons and process
-// notes move through the page normally, so adjacent chapters have different rhythms.
-const directions = {
-  momora:          { '04':'conversation', '06':'floors' },
-  'flowing-ink':   { '04':'gestures', '05':'projection' },
-  nio:             { '03':'route', '04':'cockpit' },
-  wondermates:     { '04':'turns' },
-  wisp:            { '02':'possession', '04':'reach' },
-  felo:            { '05':'assembly' },
-  limiplay:        { '02':'pixels', '05':'console' },
-  paytag:          { '02':'textile', '03':'layers' },
-  'emotion-canvas':{ '01':'films', colours:'palettes' }
+export const headings = {
+  momora:['Clinic observations','Patient notes','A consultation','Prototype','Two floors of care'],
+  'flowing-ink':['Changzhou','The archive','Along the water','From pilot to exhibition'],
+  nio:['On the Sichuan–Tibet route','Choosing a station','In the car','At the station'],
+  wondermates:['Imaginary companions','A kit of parts','The shared table','Two tabletop trials'],
+  wisp:['The proposed game','Simulation','HALO in the hand','Engineering studies','Physical trials'],
+  felo:['The shared shell','Access at home','Materials','Prototype in use'],
+  limiplay:['The play loop','Why sort photos?','Pixiu','Physical controls','Inside the prototype'],
+  paytag:['From prompt to fabric','Inside PayTag','Services and permissions']
 };
-const labels = {
-  conversation:['Before the visit','At the appointment','During the examination'],
-  floors:['1F · Arrival','2F · Consultation','Walkthroughs','Clinical review'],
-  gestures:['Village · Arrival','Village · Movement','Village · Stillness','Rope trial'],
-  projection:['Pilot · Buttons and keys','Pilot · Body movement','Exhibition'],
-  route:['36 min','20 min'],
-  cockpit:['Choose a stop','Follow the terrain','Arrive'],
-  turns:['Position','Conversation','Experiment'],
-  possession:['Proposed play · GILT','Proposed play · Player','Proposed play · GILT'],
-  reach:['In play','At arm’s length','In the hand'],
-  assembly:['00:31','00:34','00:36','00:37','00:39','00:42'],
-  pixels:['Prototype','Concept','Prototype','Concept'],
-  console:['Photo grid','Controls','Cooking'],
-  textile:['In the app','At the writer','On the object'],
-  layers:['Memory','Product','Material'],
-  films:['67 + 23 + 56','Three layers','The finished back'],
-  palettes:['Morning','Shade','Night','Afternoon']
-};
-const sections = {
-  '01':'Three films, one colour', colours:'Four colour stories', screen:'Creative Screen X'
-};
-// The colour study starts with the three original film samples separated, so
-// their placement can converge before revealing the exploded and finished backs.
-function films(h,src,alt) {
-  return h('div',{className:'film-samples',role:'img','aria-label':alt},
-    [48,178,308].map((x,i)=>h('div',{key:x,style:{'--side':i-1}},
-      detail(h,src,[x,226,68,145,null,null,'']))));
-}
-// 36 actual frames from each recording. A single small contact sheet avoids
-// repeatedly seeking a long video as a finger changes direction.
-const strips = {
-  gestures: {file:'canal', ratio:544/306, stills:[0,12,23,35], credit:'Ink projection'},
-  possession: {file:'ring', ratio:512/466, stills:[0,18,35], credit:'Handheld ring trial'}
-};
-function cell(index){
-  return {left:-(index%6)*100+'%',top:-Math.floor(index/6)*100+'%'};
-}
-function strip(h,cut,i,alt) {
-  const {file,ratio,stills,credit}=strips[cut];
-  const src=new URL('./film/'+file+'-strip.webp',import.meta.url).href;
-  return h('div',{className:'story-strip',style:{'--aspect':ratio}},
-    h('div',null,h('img',{src,alt,style:cell(stills[i]),loading:'lazy',decoding:'async',draggable:false})),
-    h('span',null,credit));
-}
-const digits = n => String(n).padStart(2,'0');
-function detail(h,src,frame) {
-  const [x,y,w,height,,,alt] = frame;
-  // Bound magnification for very small originals. The strip is a window onto the
-  // same decoded plate, so a crop costs no extra request and never alters the file.
-  return h('div',{className:'detail-window',style:{
-      '--ratio':w/height, '--cap': Math.ceil(w*(w<190?1.55:1.65))+'px'
-    }},h('img',{src,alt,loading:'lazy',decoding:'async',draggable:false,
-      style:{width:(1684/w*100)+'%',left:(-x/w*100)+'%',top:(-y/height*100)+'%'}}));
-}
 
+// One continuous document. Illustrations, text and footage have separate
+// positions. The browser can lay out every sentence before the artwork arrives.
 export function ChapterStory({React,slug,part,image}) {
   const h=React.createElement, frames=sequences[slug]?.[part];
   if (!frames || !image) return null;
-  const cut=directions[slug]?.[part], total=frames.length;
-  const intro=slug==='emotion-canvas' && h('h2',{className:'story-subhead'},sections[part]);
-  function step(frame,i) {
-    const stamp=labels[cut]?.[i];
-    return h('div',{key:i,className:'story-step','data-frame':i,style:{'--step':i}},
-      h('div',{className:'story-art'},strips[cut]?strip(h,cut,i,frame[6]):cut==='films'&&i===0?films(h,image.src,frame[6]):detail(h,image.src,frame)),
-      h('div',{className:'story-words'},
-        stamp && h('div',{className:'story-stamp'},stamp),
-        h('h3',null,frame[4]), h('p',null,frame[5])));
+  const box=(className,...content)=>h('div',{className},...content);
+  const row=(name,...content)=>box('compose '+name,...content);
+  const line=(text,c='')=>h('p',{className:'voice '+c},text);
+  const title=(text,c='')=>h('h3',{className:'verse '+c},text);
+  const tag=text=>h('span',{className:'annotation'},text);
+  const note=(i,format='',head,body)=>box('narration '+format,
+    head!==false && title(head||frames[i][4]),line(body||frames[i][5]));
+  const text=i=>line(frames[i][5]);
+  const url=id=>new URL('./art/'+id+'.webp',import.meta.url).href;
+  function photo(id,alt,style='') {
+    const [width,height]=artwork[id];
+    return h('div',{className:'original '+style,style:{'--native':width+'px'}},
+      h('img',{src:url(id),width,height,alt,loading:'lazy',decoding:'async',draggable:false}));
   }
-  return h(React.Fragment,null,intro,
-    h('div',{className:'story-passage', 'data-story':slug, 'data-part':part,
-        'data-cut':cut||'spread','data-count':total,style:{'--frames':total}},
-      h('div',{className:'story-stage'},
-        frames.map(step),
-        cut && h('div',{'aria-hidden':true,className:'story-track'},
-          h('span',null,digits(1)),h('div',null,h('i')),h('span',null,digits(total))))));
-}
-
-const clamp=t=>Math.min(1,Math.max(0,t));
-const smooth=t=>t*t*(3-2*t);
-function yFrom(node,scroll){
-  let top=0;
-  for(let p=node; p && p!==scroll; p=p.offsetParent) top+=p.offsetTop;
-  return top;
-}
-
-// Use local coordinates throughout. The desk applies a perspective transform to
-// the reader. A screen-space rect would produce a different timing at each edge.
-function attach(scroll) {
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const blocks=Array.from(scroll.querySelectorAll('.story-passage'),el=>({
-    el, cut:el.dataset.cut, strip:el.querySelector('.story-strip img'), stage:el.firstElementChild, track:el.querySelector('.story-track'),
-    items:Array.from(el.querySelectorAll('.story-step'),node=>({node,art:node.firstElementChild}))
-  }));
-  if(!blocks.length)return;
-  let height,raf=0,measure=true,lastTime=0,enabled=false;
-  function layout(){
-    height=scroll.clientHeight;
-    const narrow=scroll.clientWidth<590;
-    enabled=!motion.matches && height>0;
-    const canPin=height>=(narrow?420:320);
-    scroll.style.setProperty('--port',height+'px');
-    scroll.toggleAttribute('data-scenes',enabled);
-    for(const g of blocks) {
-      if(g.strip)Object.assign(g.strip.style,cell(0));
-      g.el.style.removeProperty('--join');
-      g.raw=null;
-    }
-    if (!enabled) return;
-    for(const group of blocks){
-      if(group.cut==='spread')continue;
-      const perStep=({assembly:.33,gestures:.47,route:.78,palettes:.41,films:.61})[group.cut] ?? .55;
-      group.el.style.setProperty('--distance',Math.round(Math.max(155,height*perStep)*(group.items.length-1))+'px');
-      group.el.toggleAttribute('data-linear',!canPin);
-    }
-    // Never pin a caption that cannot fit vertically, even with larger system type.
-    for(const g of blocks) {
-      if(g.cut!=='spread' && (g.items[0].art.clientHeight<125 || g.items.some(({node})=>node.lastElementChild.scrollHeight>node.lastElementChild.clientHeight+2)))
-        g.el.setAttribute('data-linear','');
-    }
-    for(const g of blocks) {
-      g.pin=g.cut!=='spread' && !g.el.hasAttribute('data-linear');
-      g.y=yFrom(g.el,scroll);
-      g.h=g.el.offsetHeight;
-      g.depth=g.stage.offsetHeight;
-      g.range=g.h-g.depth;
-      g.t=null;
-      for(const item of g.items) {
-        item.pos=yFrom(item.art,scroll);
-        item.height=item.art.offsetHeight;
-        item.t=null;
+  function art(i,style='') {
+    const id=slug+'-'+part+'-'+i,[x,y,w,hgt,,,alt]=frames[i];
+    if(artwork[id])return photo(id,alt,style);
+    // Keep a small detail in its original context when no denser master exists.
+    return h('div',{className:'original from-print '+style,
+      style:{aspectRatio:w+'/'+hgt,'--native':Math.floor(1.2*w)+'px'}},
+      h('img',{src:image.src,alt,loading:'lazy',decoding:'async',draggable:false,
+        style:{width:(1684/w*100)+'%',left:(-x/w*100)+'%',top:(-y/hgt*100)+'%'}}));
+  }
+  function strip(which,i=0){
+    const ink=which==='canal';
+    return box('sequence-crop '+which,
+      h('img',{src:new URL('./film/'+which+'-strip.webp',import.meta.url).href,
+        alt:ink?'A boat travels past the houses of a canal village in the ink projection.':
+          'In the handheld trial, GILT approaches the ring, hovers inside it and flies out.',
+        loading:'lazy',decoding:'async',draggable:false,
+        style:{left:-(i%6)*100+'%',top:-Math.floor(i/6)*100+'%'}}));
+  }
+  function script(){
+    switch(slug+'-'+part){
+      case 'flowing-ink-02':
+        return [
+          row('tributary',box('recollection',tag('Grand Canal · Jiangsu'),note(0,'lead')),art(0,'map')),
+          row('corpus',box('archive-words',note(1,'feature','Listening through literature',
+            'Few early recordings survive. I read 706 texts from 85 collections, listening for clues to what people heard along the water.')),
+            art(1,'corpus-wheel'),
+            box('readings',...['Largest collection','Next four collections','Other 80 collections'].map((v,i)=>
+              box('quantity',h('strong',null,['11.6%','25.8%','62.6%'][i]),tag(v)))))
+        ];
+      case 'flowing-ink-03':
+        return [
+          row('collection',box('inventory',title('144'),text(0)),art(0,'library')),
+          row('projection-plan',art(1),note(1,'feature'))
+        ];
+      case 'flowing-ink-04':
+        return [
+          row('crossing',title('Enter the village','river-title'),text(0)),
+          row('canal-journey',box('moving-water',strip('canal'))),
+          row('sound-score',...frames.slice(1).map((f,i)=>note(i+1,'small')))
+        ];
+      case 'flowing-ink-05':
+        return [
+          row('pilot',box('session',art(0),title('At the keyboard')),box('session',art(1),title('In the scene')),
+            box('voices',tag('Exploratory pilot'),title('Six people, two ways to play'),text(0),text(1))),
+          row('installation',art(2),note(2,'feature'))
+        ];
+      case 'momora-02':
+        return [row('threshold',box('questions',note(0,'lead'),art(1)),box('door',art(0),note(1,'small')))];
+      case 'momora-03':
+        return [row('care',art(0),box('private',note(0,'feature'),note(1,'small'))),row('handover',art(1))];
+      case 'momora-04':
+        return [row('care-sketch',box('diary',art(0),note(0)),box('sharing',note(1),art(1))),
+          row('pause',note(2,'lead'),art(2))];
+      case 'momora-05': {
+        const screens=['Visit summary','Choose what to share','Ask for a pause','Record with consent','Replay the visit'];
+        const screen=i=>photo('notes-'+i,screens[i],'phone-note');
+        return [row('paper-trail',note(0,'feature'),box('fan',screen(0),screen(1),screen(2))),
+          row('hospital',box('voice-memo',box('duet',screen(3),screen(4)),note(1,'small')),
+            box('arrival',art(2),note(2)))];
       }
+      case 'momora-06':
+        return [row('floors',box('downstairs',tag('1F'),art(0),note(0)),box('upstairs',tag('2F'),art(1),note(1))),
+          row('wayfinding',box('walk',art(2),note(2,'small')),box('signs',note(3,'small'),art(3)))];
+      case 'nio-02':
+        return [row('altitude',title('How far to the next stop?','wide-title'),box('horizon',art(0),text(0))),
+          row('priorities',box('stat',title('46%'),text(1)),art(1),box('rest',art(2),text(2)))];
+      case 'nio-03':
+        return [row('routes',...frames.map((f,i)=>box('journey',box('journey-graphic',art(i)),
+          box('minutes',h('strong',null,i?'20':'36'),tag('min')),box('duration',tag(i?'16 min driving + 4 min waiting':'12 min driving + 24 min waiting'),text(i)))))];
+      case 'nio-04': {
+        const places=['West Lake','Kangding','Litang','Nyingchi','Lhasa'];
+        return [row('windshield',box('city',photo('nio-city',frames[0][6]),note(0)),
+          box('terrain',note(1),photo('nio-route',frames[1][6]))),
+          row('nomi',note(2,'feature'),box('waypoints',...places.map(place=>box('stop',
+            photo(place.toLowerCase().replace(' ','-'),place+' NOMI expression'),tag(place)))))];
+      }
+      case 'nio-05':
+        return [row('charging',note(0,'feature'),art(0)),row('pod',box('mechanism',art(1),note(1,'small')),
+          box('mountains',art(2),note(2,'small')))];
+      case 'wondermates-02':
+        return [row('specimen',art(0),note(0,'lead')),row('duologue',box('profiles',art(1),note(1)),box('two-voices',note(2),art(2)))];
+      case 'wondermates-03':
+        return [row('parts',box('hats',note(0,'feature'),art(0)),box('base',art(1),note(1,'small'))),
+          row('banter',note(2,'small'),art(2))];
+      case 'wondermates-04':
+        return [row('tabletop',box('ask',art(0),note(0,'small')),
+          box('star',note(1,'feature'),art(1))),row('bridge',art(2),note(2,'feature'))];
+      case 'wondermates-05':
+        return [row('wizard',box('chassis',art(0),note(0)),
+          box('camera',note(1,'feature'),art(1))),row('citrus',note(2,'feature'),art(2))];
+      case 'wisp-02':
+        return [row('rules',title('Chase. Catch. Release.','wide-title'),
+          box('handheld',strip('ring'),tag('Handheld ring trial')),
+          box('control',...frames.map((f,i)=>box('turn',tag(['GILT','Player','GILT'][i]),note(i,'small')))))];
+      case 'wisp-03':
+        return [row('arena',box('court',art(0),note(0,'feature')),box('operator',note(1),art(1)))];
+      case 'wisp-04':
+        return [row('grip',box('sweep',note(0),art(0),art(1),note(1,'small')),
+          box('handle',art(2),note(2)))];
+      case 'wisp-05':
+        return [row('circuit',art(0),note(0,'feature')),row('drift',note(1),art(1))];
+      case 'wisp-06':
+        return [row('bench',box('hardware',art(0),note(0)),box('wires',note(1),art(1)),box('lcd',art(2),note(2,'small')))];
+      case 'felo-02':
+        return [row('enclosure',note(0,'lead'),art(0)),row('discs',art(1),note(1))];
+      case 'felo-03':
+        return [row('passageway',box('cat',art(0),note(0)),box('home',note(1,'feature'),art(1)),box('doors',art(2),note(2)))];
+      case 'felo-04':
+        return [row('fabric',art(0),box('paw',note(0,'feature'),art(1),note(1,'small'))),row('dish',art(2),note(2))];
+      case 'felo-05':
+        return [row('physical',...frames.map((f,i)=>box('take',
+          art(i),box('timing',title(f[4]),tag('00:'+ [31,34,36,37,39,42][i])),text(i))))];
+      case 'limiplay-02':
+        return [row('play-loop',...frames.map((f,i)=>box('beat',title(f[4]),art(i),tag(i%2?'Concept':'Prototype'),text(i))))];
+      case 'limiplay-03':
+        return [row('pressure',box('drive',title('81.5%'),text(0),art(0)),box('swipe',art(1),note(1)))];
+      case 'limiplay-04':
+        return [row('guardian',box('mascot',art(0),note(0,'feature')),box('pixiu',art(1),note(1)))];
+      case 'limiplay-05':
+        return [row('cook',...frames.map((f,i)=>box('level',art(i),note(i))))];
+      case 'limiplay-06':
+        return [row('workbench',box('fittings',art(0),note(0,'small')),box('wiring',note(1,'feature'),art(1)),
+          box('pixel',art(2),note(2,'small')))];
+      case 'paytag-02':
+        return [row('printer',box('permission',note(0),art(0)),box('writer',box('spool',photo('writer','The prompt writer, seen from the front.'),photo('roll','Layers of blue textile unwinding from a roll.')),note(1,'feature'))),
+          row('bands',note(2,'feature'),box('textiles',...['Shopping wristband','Coffee sleeve','Festival band'].map((label,i)=>photo('band-'+i,label))))];
+      case 'paytag-03':
+        return [row('tear',box('keepsake',art(0),note(0)),box('printhead',note(1,'feature'),art(1)),box('stack',art(2),note(2)))];
+      case 'paytag-04':
+        return [row('ticket',box('passport',art(0),note(0)),box('account',note(1,'feature'),art(1))),
+          row('coffee',art(2),note(2,'small'))];
+      case 'emotion-canvas-01':
+        return [row('compose-colour',box('samples',note(0,'feature'),box('transparencies',...[-1,0,1].map((s,i)=>
+          h('div',{className:'film',style:{'--side':s}},photo('emotion-canvas-01-0','Film '+[67,23,56][i])))),art(1),note(1,'small')),
+          box('tray',art(2),note(2,'feature')))];
+      case 'emotion-canvas-colours':
+        return [row('colour-title',title('Four colour stories','wide-title')),
+          ...[[0,1],[2,3]].map(([a,b])=>row('colour-ribbon tone-'+a,
+            box('shade',art(a),note(a)),box('shade',art(b),note(b))))];
+      case 'emotion-canvas-screen':
+        return [row('smart-back',box('changing',title('Creative Screen X'),art(0),text(0)),box('personal',art(1),note(1)))];
     }
   }
-  function show(g,phase) {
-    const count=g.items.length;
-    const active=Math.round(phase);
-    if(g.active!==active){
-      g.active=active;
-      g.track.firstChild.textContent=digits(active+1);
-      g.el.dataset.at=active;
-      for(let i=0;i<count;i++)g.items[i].node.toggleAttribute('data-current',i===active);
+  return h('div',{className:'folio', 'data-part':part,'data-book':slug},...(script()||[]));
+}
+
+// A single read per composition. Track its position in the paper, because the
+// perspective of the studio and the mobile portal have different screen geometry.
+function track(root,blocks){
+  const query=matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp=x=>Math.min(1,Math.max(0,x)), ease=x=>x*x*(3-2*x);
+  let request=0, dirty=true, height=0;
+  const rows=blocks.map(el=>({el,film:el.querySelector('.sequence-crop img')}));
+  // Reserve the taller arrangement once at each paper width. Text wrapping
+  // in a moving column must not push the next section out from under the reader.
+  const flexible=blocks.filter(el=>el.matches(
+    '.paper-trail,.tributary,.corpus,.collection,.routes,.nomi,.tabletop,.rules,.physical,.play-loop,.printer,.bands,.colour-ribbon'));
+  let measuredWidth=-1;
+  function reserve(){
+    const width=root.hasAttribute('data-flow') ? root.clientWidth : 0;
+    if(width===measuredWidth)return;
+    measuredWidth=width;
+    for(const el of flexible)el.style.removeProperty('min-height');
+    if(!width)return;
+    const limits=flexible.map(()=>0);
+    const progress=flexible.map(el=>el.style.getPropertyValue('--unfold'));
+    // Two-up photo captions may wrap partway through the movement.
+    const samples=width<=640 && root.querySelector('.physical,.play-loop') ? [0,.25,.5,.75,1] : [0,.5,1];
+    for(const amount of samples){
+      for(const el of flexible)el.style.setProperty('--unfold',amount);
+      flexible.forEach((el,i)=>{limits[i]=Math.max(limits[i],el.offsetHeight)});
     }
-    if(g.cut==='films')g.el.style.setProperty('--join',smooth(clamp(phase*2.4)).toFixed(4));
-    g.el.style.setProperty('--head',((phase+1)/count).toFixed(4));
-    g.items.forEach(({node},i)=>{
-      const d=i-phase, dist=Math.abs(d);
-      // Signed distance lets a sequence run in either direction without a queue
-      // of animations. Adjacent photos stay in view in a contact strip.
-      node.style.setProperty('--d',d.toFixed(4));
-      node.style.setProperty('--near',clamp(2-dist).toFixed(4));
-      node.style.setProperty('--a',Math.min(1,dist).toFixed(4));
-      node.style.setProperty('--in',clamp(d).toFixed(4));
-      node.style.setProperty('--out',clamp(-d).toFixed(4));
-      node.style.setProperty('--face',clamp(1-dist).toFixed(4));
+    flexible.forEach((el,i)=>{
+      el.style.setProperty('--unfold',progress[i]);
+      el.style.minHeight=limits[i]+'px';
     });
   }
-  function render(now) {
-    raf=0;
-    if(measure){measure=false;layout()}
-    if(!enabled)return;
-    const top=scroll.scrollTop, dt=lastTime?Math.max(1,now-lastTime):100;
-    lastTime=now;
-    let again=false;
-    for (const g of blocks) {
-      if(top+height<g.y-15 || top>g.y+g.h+15)continue;
-      if(!g.pin){
-        for(let i=0;i<g.items.length;i++){
-          const a=g.items[i];
-          const delay=(a.pos===g.items[0].pos)?i*.065:0;
-          const t=smooth(clamp((top+height*(1-delay)-a.pos)/(Math.min(a.height*.84,height*.43))));
-          if(a.t===t)continue;
-          a.t=t;
-          a.node.style.setProperty('--lift',(1-t).toFixed(4));
-        }
-        continue;
-      }
-      const end=g.items.length-1;
-      // The natural scrolling captions have generous dwell between cuts. A short
-      // damped interpolation finishes the last cut if the wheel stops midway.
-      const progress=clamp((top-g.y+(height-g.depth)*.5)/Math.max(1,g.range));
-      const raw=progress*end, base=Math.floor(raw), frac=raw-base;
-      const aim=base+smooth(clamp((frac-.24)/.52));
-      if(g.raw!==raw){
-        g.raw=raw;g.lastScroll=now;
-        if(g.strip)Object.assign(g.strip.style,cell(Math.round(progress*35)));
-      }
-      const target=now-g.lastScroll>110?Math.round(raw):aim;
-      if(g.t===target) {
-        if(aim!==Math.round(raw)&&now-g.lastScroll<=110)again=true;
-        continue;
-      }
-      const delta=g.t===null?Infinity:target-g.t;
-      if(Math.abs(delta)>1.38 || Math.abs(delta)<.002)g.t=target;
-      else {g.t+=delta*(1-Math.exp(-Math.min(dt,38)/49));again=true}
-      show(g,g.t);
+  function measure(){
+    height=root.clientHeight;
+    root.style.setProperty('--port',height+'px');
+    root.toggleAttribute('data-flow',!query.matches && height>260);
+    reserve();
+    for(const item of rows){
+      const el=item.el;
+      item.y=0;
+      for(let n=el;n&&n!==root;n=n.offsetParent)item.y+=n.offsetTop;
+      item.h=el.offsetHeight;
+      item.last=null;
     }
-    if(again)schedule();
   }
-  function schedule(){if(!raf)raf=requestAnimationFrame(render)}
-  function resize(){measure=true;schedule()}
+  function draw(){
+    request=0;
+    if(dirty){dirty=false;measure()}
+    if(!root.hasAttribute('data-flow'))return;
+    const y=root.scrollTop;
+    for(const row of rows){
+      const {el,h}=row;
+      const at=row.y-y;
+      if(at>height+64||at<-h-64||row.last===at)continue;
+      row.last=at;
+      const open=clamp((height-at)/(height+h));
+      const inView=clamp((height-at)/Math.min(height*.94,h*.85+height*.27));
+      // The leading edge opens each composition. Its trailing edge changes the
+      // balance as the reader passes. There is no current slide or scroll capture.
+      el.style.setProperty('--unfold',ease(clamp((height*.82-at)/(height*.44+h*.54))).toFixed(4));
+      el.style.setProperty('--start',(1-ease(inView)).toFixed(4));
+      el.style.setProperty('--drift',(1-2*ease(open)).toFixed(4));
+      el.style.setProperty('--finish',ease(clamp((open-.48)*2)).toFixed(4));
+      if(row.film){
+        const progress=row.film.closest('.canal')
+          ?clamp((height*.36-at)/(h-height*.28))
+          :clamp((height*.63-at)/(h+height*.14));
+        const index=Math.round(progress*35);
+        if(index!==row.frame){
+          row.frame=index;
+          row.film.style.left=-(index%6)*100+'%';
+          row.film.style.top=-Math.floor(index/6)*100+'%';
+        }
+      }
+    }
+  }
+  function next(){if(!request)request=requestAnimationFrame(draw)}
+  function resize(){dirty=true;next()}
+  function reflow(){measuredWidth=-1;resize()}
+  document.fonts?.addEventListener('loadingdone',reflow);
   const ro=new ResizeObserver(resize);
-  ro.observe(scroll);
-  for(const ch of scroll.querySelectorAll('.reading-chapter'))ro.observe(ch);
-  scroll.addEventListener('scroll',schedule,{passive:true});
-  motion.addEventListener('change',resize);
-  render(performance.now());
+  ro.observe(root);
+  root.querySelectorAll('.reading-chapter').forEach(el=>ro.observe(el));
+  root.addEventListener('scroll',next,{passive:true});
+  query.addEventListener('change',resize);
+  draw();
   return ()=>{
-    ro.disconnect();
-    cancelAnimationFrame(raf);
-    scroll.removeEventListener('scroll',schedule);
-    motion.removeEventListener('change',resize);
-    scroll.removeAttribute('data-scenes');
-    scroll.style.removeProperty('--port');
-  }
+    cancelAnimationFrame(request);ro.disconnect();
+    document.fonts?.removeEventListener('loadingdone',reflow);
+    for(const el of flexible)el.style.removeProperty('min-height');
+    root.removeEventListener('scroll',next);query.removeEventListener('change',resize);
+    root.removeAttribute('data-flow');root.style.removeProperty('--port');
+  };
 }
-
 export function useChapterScroll(React,cover,slug,flat){
   React.useLayoutEffect(()=>{
-    // The flat reader, print and reduced-motion modes expose every still in order.
-    const scroll=cover.current?.closest('.reading-scroll');
-    if(!scroll||flat||typeof ResizeObserver==='undefined')return;
-    return attach(scroll);
+    const root=cover.current?.closest('.reading-scroll');
+    if(!root||flat||typeof ResizeObserver==='undefined')return;
+    return track(root,Array.from(root.querySelectorAll('.compose')));
   },[cover,slug,flat]);
 }

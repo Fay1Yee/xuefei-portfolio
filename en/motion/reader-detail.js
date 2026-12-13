@@ -1,5 +1,5 @@
-import {ChapterStory,useChapterScroll} from './scroll.js?build=story16';
-import {useUnfold,TrialFilm} from './reveal.js?build=story16';
+import {ChapterStory,useChapterScroll,headings} from './scroll.js?build=folio17';
+import {useUnfold,TrialFilm} from './reveal.js?build=folio17';
 // The chapter index belongs to the published file. Studies follow their board.
 const studyChapter = {'flowing-ink':'04',wondermates:'03',wisp:'05'};
 
@@ -51,7 +51,7 @@ export function ReaderPages({React,project,readable,enlarge,titleRef,InkStudy,Ob
       image.video?h('video',{controls:true,playsInline:true,preload:'none',
           poster:image.src,src:image.video,'aria-label':label}):zoom,
       h('figcaption',null,h('span',null,index===0?label:'Full board '+chapters[index].number),!image.video && h('span',{
-        className:'reader-zoom-hint','aria-hidden':true},flat?'Full size ↗':'Enlarge ↗'))
+        className:'reader-zoom-hint','aria-hidden':true},index?'Full board ↗':flat?'Full size ↗':'Enlarge ↗'))
     );
   }
 
@@ -67,20 +67,21 @@ export function ReaderPages({React,project,readable,enlarge,titleRef,InkStudy,Ob
   useChapterScroll(React,cover,slug,flat);
   const pages=chapters.map((chapter,index)=>h('section',{
       key:chapter.number, ref:index===0?cover:undefined, id:'chapter-'+slug+'-'+index,
-      'data-chapter':index, className:'reading-chapter'
+      'data-chapter':index,'data-volume':slug, className:index?'reading-chapter body-chapter':'reading-chapter'
     },
-    index===0?overview:h('div',{className:'reading-chapter__heading'},
-      h('span',null,chapter.number),h('h2',{tabIndex:-1},chapter.title)),
+    index===0?overview:h('div',{className:'chapter-sign'},
+      h('span',null,chapter.number),h('h2',{tabIndex:-1},headings[slug]?.[index-1] || chapter.title),
+      chapter.images.map(image=>board(image,index))),
     index===0 && chapter.images.map(image=>board(image,index)),
     index>0 && h(ChapterStory,{React,slug,part:chapter.number,image:chapter.images[0]}),
-    chapter.body && h('p',{className:'reader-outcome'},chapter.body),
+    chapter.body && index===0 && h('p',{className:'reader-outcome'},chapter.body),
     chapter.video && h('figure',null,h('video',{
         controls:true,playsInline:true,preload:'none',poster:chapter.images[0]?.src,
         src:chapter.video,'aria-label':title+' / '+chapter.title+' demonstration'
       }),h('figcaption',null,title+' / Prototype demonstration')),
     ((slug==="wisp"&&chapter.number==="06")||(slug==="wondermates"&&chapter.number==="05")) && h(TrialFilm,{React,slug,readable}),
     study(chapter.number),
-    index>0 && chapter.images.map(image=>board(image,index)),
+    chapter.body && index>0 && h('p',{className:'reader-outcome'},chapter.body),
     slug==='emotion-canvas' && ['01','colours','screen'].map(part=>
       h(ChapterStory,{key:part,React,slug,part,image:chapter.images[0]}))
   ));
