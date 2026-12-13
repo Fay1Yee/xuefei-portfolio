@@ -1,4 +1,5 @@
-import {useUnfold,TrialFilm} from './reveal.js?build=flight15';
+import {ChapterStory,useChapterScroll} from './scroll.js?build=story16';
+import {useUnfold,TrialFilm} from './reveal.js?build=story16';
 // The chapter index belongs to the published file. Studies follow their board.
 const studyChapter = {'flowing-ink':'04',wondermates:'03',wisp:'05'};
 
@@ -46,10 +47,10 @@ export function ReaderPages({React,project,readable,enlarge,titleRef,InkStudy,Ob
       : h('button',{className:'reading-image',type:'button',
           onClick:event=>enlarge(image,event.currentTarget),
           'aria-label':'Enlarge: '+label,'aria-haspopup':'dialog'},img);
-    return h('figure',{key:image.src,className:flat?'project-image':undefined},
+    return h('figure',{key:image.src,className:[flat?"project-image":"",index?"source-print":""].join(" ")},
       image.video?h('video',{controls:true,playsInline:true,preload:'none',
           poster:image.src,src:image.video,'aria-label':label}):zoom,
-      h('figcaption',null,h('span',null,index===0?label:'Plate '+chapters[index].number),!image.video && h('span',{
+      h('figcaption',null,h('span',null,index===0?label:'Full board '+chapters[index].number),!image.video && h('span',{
         className:'reader-zoom-hint','aria-hidden':true},flat?'Full size ↗':'Enlarge ↗'))
     );
   }
@@ -63,20 +64,25 @@ export function ReaderPages({React,project,readable,enlarge,titleRef,InkStudy,Ob
 
   const cover=React.useRef(null);
   useUnfold(React,cover,slug,readable,flat);
+  useChapterScroll(React,cover,slug,flat);
   const pages=chapters.map((chapter,index)=>h('section',{
       key:chapter.number, ref:index===0?cover:undefined, id:'chapter-'+slug+'-'+index,
       'data-chapter':index, className:'reading-chapter'
     },
     index===0?overview:h('div',{className:'reading-chapter__heading'},
       h('span',null,chapter.number),h('h2',{tabIndex:-1},chapter.title)),
-    chapter.images.map(image=>board(image,index)),
+    index===0 && chapter.images.map(image=>board(image,index)),
+    index>0 && h(ChapterStory,{React,slug,part:chapter.number,image:chapter.images[0]}),
     chapter.body && h('p',{className:'reader-outcome'},chapter.body),
     chapter.video && h('figure',null,h('video',{
         controls:true,playsInline:true,preload:'none',poster:chapter.images[0]?.src,
         src:chapter.video,'aria-label':title+' / '+chapter.title+' demonstration'
       }),h('figcaption',null,title+' / Prototype demonstration')),
     ((slug==="wisp"&&chapter.number==="06")||(slug==="wondermates"&&chapter.number==="05")) && h(TrialFilm,{React,slug,readable}),
-    study(chapter.number)
+    study(chapter.number),
+    index>0 && chapter.images.map(image=>board(image,index)),
+    slug==='emotion-canvas' && ['01','colours','screen'].map(part=>
+      h(ChapterStory,{key:part,React,slug,part,image:chapter.images[0]}))
   ));
   // Return siblings so the original scroll and resize observers still see each chapter.
   return flat?h('div',{className:'reader-flat'},pages):h(React.Fragment,null,pages);
