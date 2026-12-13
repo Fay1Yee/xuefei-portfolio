@@ -103,12 +103,12 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
         ];
     }
   }
-  // Percentages transcribed from NIO Route, board 02, user research.
-  // Keep the source's rounded values and give each plot the same scale.
+  // Project 3 survey, March–April 2026, Q9 and Q11. Each person could
+  // select several answers. Scale each bar by all 18 responses.
   function survey(name,items){
     return div('survey-plot',h('h4',null,name),
-      ...items.map(([text,value])=>div('survey-row',h('span',null,text),
-        h('span',{'aria-hidden':true,className:'measure'},h('i',{style:{width:2*value+'%'}})),h('b',null,value+'%'))));
+      ...items.map(([text,count])=>div('survey-row',h('span',null,text),
+        h('span',{'aria-hidden':true,className:'measure'},h('i',{style:{width:(100*count/18)+'%'}})),h('b',null,count+' / 18'))));
   }
   function route(name,drive,wait){
     return div('itinerary',div('route-key',h('strong',null,name),h('span',null,(drive+wait)+' min')),
@@ -127,11 +127,11 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
       case 1:
         return [
           section('survey',div('field-lead',heading('Planning a charging stop'),
-            copy('Drivers cared most about distance, followed by the queue. At the station, their most popular choice was a place to rest while the car charged or the battery was swapped.')),
+            copy('On unfamiliar routes, 17 of 18 respondents wanted to know the distance to the next charging or swap station. Six selected queue information.')),
             div('survey-pair',
-              survey('Route priorities',[['Distance to the next station',46],['Queue at the station',17],['Signal coverage',14],['Food, toilets and rest',9],['Emergency support',9],['Other',6]]),
-              survey('Preferred service',[['Energy and a basic rest area',47],['Energy with a short stop',24],['Energy and a local experience',18],['Services tailored to the route',12]])),
-            h('small',null,'Survey responses, rounded to whole percentages.')),
+              survey('Route information',[['Distance to the next station',17],['Queue at the station',6],['Signal coverage',5]]),
+              survey('Services while waiting',[['A clean place to rest',11],['Hot drinks or snacks',11],['Toilets and washing facilities',10]])),
+            h('small',null,'Exploratory online survey · 18 responses · March–April 2026. The charts show the three most common answers to each question. People could select more than one.')),
           section('design-question',label('Design decision'),copy('I put driving time and waiting time on the same screen, while there was still time to change course.'))
         ];
       case 2:

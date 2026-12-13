@@ -101,7 +101,7 @@ function StudioNote({R,profile,archive,catalog,id,width,height,current,select,ac
     return h(R.Fragment,null,
       box('note-signature',
         box('note-photo',h('img',{src:portrait,alt:'Faye’s pixel portrait',draggable:false})),
-        box('note-intro',h('h1',{id:title},'Faye Zhou'),p('Industrial & interaction design'))),
+        box('note-intro',h('h1',{id:title,style:{fontSize:'min(8.3cqw, 59px)'}},'Xuefei (Faye) Zhou'),p('Industrial & interaction design'))),
       box('note-bio',
         p('I study Industrial Design at China Academy of Art in Hangzhou. I make physical objects and interactive systems, and I explore how people work and play with AI.'),
         p('Sometimes I start with a sound I remember from the canal back home. Sometimes it’s a question, like how to ask for a pause during a medical exam. I build prototypes to see what people do next.')),

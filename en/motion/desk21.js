@@ -25,6 +25,11 @@ export function operateDesk({id, opening, reduced, gate, receiver, wheel, gsap, 
     move(receiver.position, 'y', .47, 0, .42, 'power2.inOut');
     move(receiver.rotation, 'z', -.075, .2, .22);
     move(wheel.rotation, 'z', reduced ? 0 : -1.24, .09, .33, 'power2.inOut');
+  } else if (receiver.position.y < .4) {
+    // An interrupted pickup should never lift a resting handset.
+    move(receiver.position, 'y', 0, 0, .18);
+    move(receiver.rotation, 'z', 0, 0, .18);
+    move(wheel.rotation, 'z', 0, 0, .18);
   } else {
     move(receiver.rotation, 'z', -.135, 0, .17);
     move(receiver.position, 'y', .095, 0, .26);
@@ -169,6 +174,50 @@ export function deskNoteComponent({React:R, portal, CanvasTexture, sRGB, gsap, V
     const reading=phase==='reading';
     const assignPrint=R.useCallback(el=>{print.current=el;if(el)invalidate()},[invalidate]);
 
+    // The printable surface is inert until reading. Listen before the first
+    // camera frame so Escape also works immediately after a keyboard activation.
+    R.useLayoutEffect(()=>{
+      function cancel(event) {
+        if (event.key!=='Escape' || event.defaultPrevented) return;
+        const note=useStore.getState();
+        if (note.id!==id || !['focusing','opening','presenting'].includes(note.phase)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        note.send('BACK');
+      }
+      document.addEventListener('keydown',cancel,true);
+      return ()=>document.removeEventListener('keydown',cancel,true);
+    },[id]);
+
+    R.useLayoutEffect(()=>{
+      if (selected!==id) return;
+      if (phase==='focusing') {
+        // Start the latch or handset during the camera approach. The paper
+        // stays in the slot until the mechanism has cleared it.
+        const engage=()=>{
+          const note=useStore.getState();
+          if (note.id!==id || note.phase!=='focusing') return;
+          scene.getState().send({type:'FOCUS_DONE'});
+          note.send('FOCUSED');
+        };
+        if (reduced) {
+          engage();
+          return;
+        }
+        const cue=gsap.delayedCall(.14,engage);
+        return ()=>cue.kill();
+      }
+      if (phase==='resetting') {
+        // Reuse the normal return flight even when cancelled before focus.
+        // The camera retreats as the object closes.
+        const view=scene.getState();
+        if (view.scene.overlay!==id) return;
+        if (view.scene.state==='focusing') view.send({type:'FOCUS_DONE'});
+        view.closeOverlay();
+        view.send({type:'OVERLAY_EXITED'});
+      }
+    },[id,selected,phase,reduced]);
+
     R.useLayoutEffect(()=>{
       const pathState=path.current;
       if (!active || reading) {
@@ -181,22 +230,25 @@ export function deskNoteComponent({React:R, portal, CanvasTexture, sRGB, gsap, V
       if (!out) scene.getState().closeOverlay();
       if (ticket) {
         // Start at the exact reel angles left by hovering or changing a track.
-        pathState.angles=reels.map((r,j)=>r.current.rotation.z-(out?0:(j?-1:1)*5.4));
+        const travel=5.4*ramp(pathState.p,0,.86);
+        pathState.angles=reels.map((r,j)=>r.current.rotation.z-(j?-travel:travel));
       }
       let live=true;
       const finish=()=>{
-        if (!live) return;
+        if (!live || useStore.getState().phase!==phase) return;
         send(out?'SURFACE_READY':'SURFACE_STOWED');
         if (out) scene.getState().send({type:'OVERLAY_ENTERED'});
       };
       const end=out?1:0;
+      // Escape reverses a partial extraction from its actual position.
+      const distance=Math.abs(end-pathState.p);
       let tween;
-      if (reduced) {
+      if (reduced || distance<.01) {
         pathState.p=end;
         invalidate();
         queueMicrotask(finish);
       } else {
-        tween=gsap.to(pathState,{p:end,duration:(out?1:.81)*(badge?1.04:ticket?1.07:.97),
+        tween=gsap.to(pathState,{p:end,duration:distance*(out ? .72 : .51)*(badge ? 1.04 : ticket ? 1.07 : .97),
           ease:'none',onUpdate:invalidate,onComplete:finish});
       }
       return ()=>{live=false;tween?.kill()};
