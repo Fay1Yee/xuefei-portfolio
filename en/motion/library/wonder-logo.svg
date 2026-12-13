@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="164" viewBox="0 0 460 164">
+<circle id="observation-field" cx="133.5" cy="48" r="18.5" fill="#FFF0A8"/>
+<g fill="none" stroke="#E84136" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+<path id="glyph-W" d="M 9 10 L 20 62 Q 22 70 30 70 Q 37 70 40 62 L 52 27 L 64 62 Q 67 70 74 70 Q 82 70 84 62 L 95 10"/>
+<path id="glyph-o" d="M 157 48 C 157 17 110 17 110 48 C 110 79 157 79 157 48 Z"/>
+<path id="glyph-lens_handle" d="M 151 65 L 166 80"/>
+<path id="glyph-n" d="M 186 70 L 186 29 M 186 48 C 186 19 230 19 230 48 L 230 70"/>
+<path id="glyph-d" d="M 300 9 L 300 70 M 300 49 C 300 18 253 18 253 49 C 253 80 300 80 300 49 Z"/>
+<path id="glyph-e" d="M 371 62 C 359 80 323 75 323 49 C 323 21 371 17 371 48 L 325 48"/>
+<path id="glyph-r" d="M 397 70 L 397 29 M 397 48 C 397 32 405 26 429 28"/>
+<path id="glyph-M" d="M 61 156 L 61 97 Q 61 91 66 95 L 96 123 L 126 95 Q 131 91 131 97 L 131 156"/>
+<path id="glyph-a" d="M 202 115 L 202 156 M 202 135 C 202 104 155 104 155 135 C 155 166 202 166 202 135 Z"/>
+<path id="glyph-t" d="M 238 99 L 238 141 Q 238 156 253 156 L 259 156 M 224 115 L 256 115"/>
+<path id="glyph-e2" d="M 328 148 C 316 166 280 161 280 135 C 280 107 328 103 328 134 L 282 134"/>
+<path id="glyph-s" d="M 392 118 C 379 107 350 109 350 123 C 350 142 394 130 394 146 C 394 160 364 165 350 152"/>
+</g>
+<path id="star-viewpoint" d="M 433 115 L 439 128 L 453 130 L 442 140 L 445 154 L 433 147 L 420 154 L 423 140 L 412 130 L 426 128 Z" fill="#FFF0A8" stroke="#E84136" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

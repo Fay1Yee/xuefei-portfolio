@@ -1,15 +1,25 @@
-import {originals} from './originals.js?build=original18';
+import {products19} from './products19.js?build=gallery19';
+import {play19} from './play19.js?build=gallery19';
+import {field19} from './field19.js?build=gallery19';
+import {library} from './library.js?build=gallery19';
+import {originals} from './originals.js?build=gallery19';
 
 const titles = {
+  'flowing-ink':['Interactive installation','Changzhou','The sound archive','On the water','Pilot and exhibition'],
+  wondermates:['Tangible interaction','Two points of view','Character design','Tabletop conversations','Prototype trials'],
+  wisp:['Physical play','Rules of play','Simulation','HALO in the hand','Engineering studies','Field tests'],
+  felo:['Pet care','Shell and inserts','Carrier training','Material studies','Physical prototype'],
+  limiplay:['Make room for play','From photo to meal','The backlog','Pixiu','The controls','Inside the case'],
+  paytag:['Wearable services','From prompt to textile','Inside the printer','Everyday use'],
+  'emotion-canvas':['Colour and materials'],
   momora: ['Gynecology care', 'At the clinic', 'The patient’s perspective', 'Before and during a visit', 'Prototype walkthrough', 'Finding the room'],
   nio: ['EV service concept', 'Driver research', 'Comparing stops', 'In the car', 'At the station']
 };
 const asset = name => new URL('./originals/'+name,import.meta.url).href;
-export const hasOriginals = slug => Object.hasOwn(titles,slug);
 
 // The board is a reference, requested only when the reader opens it.
 // Nothing in a story depends on a board's dimensions or its pixel coordinates.
-export function independentPages({React,project,cover,titleRef,enlarge}) {
+export function independentPages({React,project,cover,titleRef,enlarge,study,trial}) {
   const {slug,chapters,title,timeframe,role}=project;
   const h=React.createElement;
   const div=(className,...children)=>h('div',{className},...children);
@@ -19,13 +29,15 @@ export function independentPages({React,project,cover,titleRef,enlarge}) {
   const label=(line)=>h('span',{className:'study-label'},line);
   const caption=(name,text)=>div('field-caption',heading(name),copy(text));
   const photo=(name,alt,extra='',eager=false)=>{
-    const [width,height]=originals[name];
-    return h('img',{className:'study-asset '+extra,src:asset(name+'.webp'),alt,width,height,
+    const [width,height]=originals[name]||library[name];
+    return h('img',{className:'study-asset '+extra,src:originals[name]?asset(name+'.webp'):new URL('./library/'+name+'.webp',import.meta.url).href,alt,width,height,
       decoding:'async',loading:eager?'eager':'lazy',draggable:false});
   };
   const identity=()=>h('header',{className:'reading-title identity'},
-    h('h1',{ref:titleRef,tabIndex:-1,className:slug==='momora' && originals.wordmark?'with-wordmark':''},
+    h('h1',{ref:titleRef,tabIndex:-1,className:['momora','wondermates','wisp'].includes(slug)?'with-wordmark':''},
       slug==='momora' && originals.wordmark && photo('wordmark','','mark',true),
+      slug==='wondermates' && h('img',{src:new URL('./library/wonder-logo.svg',import.meta.url).href,width:460,height:164,alt:'',className:'study-asset mark'}),
+      slug==='wisp' && h('img',{src:new URL('./library/wisp-logo.svg',import.meta.url).href,width:620,height:154,alt:'',className:'study-asset mark'}),
       h('span',null,title)),
     h('span',{className:'byline'},role+'  ·  '+timeframe));
   const phone=(name,alt)=>photo('screen-'+name,alt,'device',name==='home');
@@ -154,6 +166,14 @@ export function independentPages({React,project,cover,titleRef,enlarge}) {
         ];
     }
   }
+  const kit={h,div,section,photo,heading,caption,copy,label,identity,project};
+  function compose(i){
+    if(slug==='momora')return momora(i);
+    if(slug==='nio')return nio(i);
+    if(slug==='limiplay')return play19(i,kit);
+    if(slug==='felo'||slug==='paytag')return products19(i,kit);
+    return field19(i,kit);
+  }
   const pages=chapters.map((chapter,i)=>{
     const image=chapter.images[0];
     const source=enlarge ? {type:'button','aria-haspopup':'dialog',onClick:e=>enlarge(image,e.currentTarget)}
@@ -162,7 +182,7 @@ export function independentPages({React,project,cover,titleRef,enlarge}) {
         className:'reading-chapter independent-page',ref:i===0?cover:undefined},
       div('study-line',h('h2',{tabIndex:-1},h('span',null,chapter.number),titles[slug][i]),
         h(enlarge?'button':'a',{...source,className:'source-link reading-image','aria-label':'View original board '+chapter.number+' for '+title},'Full board ↗')),
-      div('chapter-content',...(slug==='momora'?momora(i):nio(i))));
+      div('chapter-content',...compose(i)),study(chapter.number),trial(chapter.number));
   });
   return h(enlarge?React.Fragment:'div',enlarge?null:{className:'reader-flat'},...pages);
 }
@@ -173,7 +193,7 @@ export function useJourneyFilm(React,cover,slug,readable){
   React.useEffect(()=>{
     const root=cover.current?.closest('.reading-scroll');
     const film=root?.querySelector('.journey-film');
-    if(!film||!readable||slug!=='nio'||!window.IntersectionObserver)return;
+    if(!film||!readable||!window.IntersectionObserver)return;
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
     let played=false;
     const stop=()=>film.pause();
