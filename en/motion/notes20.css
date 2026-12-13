@@ -1,0 +1,157 @@
+/* Personal sheets use the same ink, paper and typefaces as the opening letter. */
+body .personal-card.studio-note{
+  --ink:#12263f;--paper:#fffdf6;--accent:#214dc2;--rule:#192e482b;--secondary:#485969;
+  --sans:'Instrument Sans',sans-serif;--serif:'Instrument Serif',serif;
+  background:var(--paper)!important;color:var(--ink);font:450 16px/1.5 var(--sans);
+  container:note / inline-size;letter-spacing:normal;isolation:isolate;border:1px solid #24394f45;
+  text-align:left;box-sizing:border-box;overscroll-behavior:contain
+}
+body .studio-note.pc-skills{--paper:#fffdf7;--accent:#1543af}
+body .studio-note.pc-contact{--accent:#b82a23;--paper:#fffaf3;--rule:#88241840}
+.ovh__dialog>.studio-note.flat-note{width:min(710px,100%);height:100%;pointer-events:auto;box-shadow:-15px 12px 65px #24394f1c}
+.studio-note *{box-sizing:border-box;min-width:0}
+.studio-note :is(p,h1,h2,figure,dl,dt,dd){margin:0;padding:0}
+.studio-note :is(a,button,summary){touch-action:manipulation;cursor:pointer;text-decoration:none;background:none;border:0;color:inherit;padding:0;border-radius:0;font:inherit;letter-spacing:inherit;text-transform:none}
+.studio-note :is(a,button,summary,[role=tabpanel]):focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px}
+.studio-note .note-top{display:flex;align-items:center;justify-content:space-between;flex:none;border-bottom:1px solid var(--rule);padding:7px 5.8cqw;gap:12px}
+.studio-note .note-top>span{font:580 clamp(15px,2.45cqw,18px)/1.3 var(--sans);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.studio-note .note-top>span:before{content:'';height:9px;width:9px;background:var(--accent)}
+body .personal-card.studio-note .pc-return{
+  min-height:42px!important;display:inline-flex;align-items:center;gap:10px;
+  padding:0!important;border:0!important;background:none!important;box-shadow:none!important;
+  color:var(--ink)!important;font:500 clamp(14px,2.1cqw,16px)/1.25 var(--sans)!important;letter-spacing:0!important;text-transform:none!important
+}
+body .personal-card.studio-note .pc-return:hover{color:var(--accent)!important;background:none!important}
+.studio-note .pc-return span{font-size:1.65em;font-weight:400}
+.studio-note .pc-scroll{padding:0;overflow-x:hidden;overflow-y:auto;scrollbar-color:var(--rule) transparent;position:relative;scroll-padding-block:12px}
+.studio-note .note-inner{
+  --copy:clamp(16px,2.62cqw,19px);--fine:clamp(14px,2.25cqw,16px);
+  display:flex;flex-direction:column;min-height:100%;justify-content:center;gap:clamp(18px,4cqw,33px);
+  padding:clamp(22px,5cqw,38px) 6.4cqw
+}
+.studio-note .note-inner h1{font:italic 400 clamp(50px,11.8cqw,88px)/1 var(--serif);color:var(--accent);letter-spacing:-.029em;text-transform:none;text-wrap:balance}
+.studio-note .note-inner h2{font:570 clamp(25px,4.7cqw,34px)/1.09 var(--sans);letter-spacing:-.036em;text-wrap:balance;text-transform:none;color:var(--ink)}
+.studio-note .note-inner p{font:445 var(--copy)/1.47 var(--sans);text-wrap:pretty;letter-spacing:-.012em;color:var(--ink)}
+.studio-note .note-inner p+p{margin-top:.78em}
+.studio-note .note-inner small{display:block;font:560 var(--fine)/1.35 var(--sans);color:var(--accent);margin-bottom:.76em}
+
+/* About. Keep the pixel portrait at a small natural scale and facing the name. */
+.note-signature{display:grid;grid-template-columns:minmax(0,26%) 1fr;align-items:center;gap:5.4cqw}
+.note-photo{display:flex;align-items:end;justify-content:center;background:#deedfc;aspect-ratio:1/1.13;border-radius:50% 50% 0 0/44% 44% 0 0}
+.note-photo img{display:block;width:88%;height:auto;max-height:94%;object-fit:contain;image-rendering:pixelated}
+.studio-note .note-intro h1{font-size:clamp(41px,12.3cqw,86px);white-space:nowrap}
+.studio-note .note-intro p{margin-top:1.7cqw;font-size:clamp(14px,2.85cqw,20px);font-weight:520;letter-spacing:-.025em;line-height:1.27}
+.studio-note .note-bio{max-width:56ch}
+.studio-note .note-bio p{font-size:clamp(17px,2.84cqw,20px);line-height:1.45}
+.note-more{border-top:1px solid var(--rule)}
+.note-more:last-child{border-bottom:1px solid var(--rule)}
+.studio-note .note-more summary{display:flex;justify-content:space-between;align-items:center;gap:6px;list-style:none;min-height:49px;font-size:var(--copy);font-weight:540}
+.note-more summary::-webkit-details-marker{display:none}
+.note-more summary:after{content:'+';font:400 1.45em/1 var(--sans);color:var(--accent)}
+.note-more[open]>summary:after,.note-entry[open]>summary:after{content:'−'}
+.note-more summary:hover,.note-more[open]>summary,.note-entry[open]>summary{color:var(--accent)}
+.note-history{font:440 var(--fine)/1.5 var(--sans);padding:8px 0 22px}
+.note-history article+article{padding-top:21px;margin-top:21px;border-top:1px solid var(--rule)}
+.studio-note .note-history h2{font-size:1.24em;line-height:1.21;margin:0 0 .6em}
+.studio-note .note-history p{font:inherit}
+.note-history ul{margin:.6em 0 0;padding-left:1.25em}
+.note-history li+li{margin-top:.5em}
+.note-history li::marker{color:var(--accent)}
+
+/* Skills. A single track indicator follows the tape recorder’s selected module. */
+.studio-note .note-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;border-bottom:1px solid var(--rule)}
+.note-track:after{content:'';position:absolute;bottom:-1px;left:0;width:calc(100% / 3);height:3px;background:var(--accent);transform:translateX(calc(100% * var(--track)))}
+.studio-note .note-track button{color:var(--secondary);min-height:45px;letter-spacing:-.015em;font-size:clamp(14px,2.65cqw,19px);font-weight:515}
+.studio-note .note-track button[aria-selected=true],.studio-note .note-track button:hover{color:var(--accent);font-weight:650}
+.note-focus{display:grid;align-items:center;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:4.5cqw;min-height:40cqw}
+.studio-note .note-focus h2{margin-bottom:.52em}
+.studio-note .note-focus p{font-size:clamp(16px,2.48cqw,18px)}
+.note-focus img{display:block;width:100%;height:auto;object-fit:contain;max-height:42cqw}
+.note-focus[data-track="0"] img{mix-blend-mode:multiply}
+.note-focus[data-track="2"] img{width:auto;max-width:100%;margin:auto;height:43cqw;border-radius:10%/4.6%;box-shadow:0 7px 22px #430a261a}
+.studio-note .note-page dl{margin-top:4cqw}
+.studio-note dl>div{display:grid;grid-template-columns:18% 1fr;gap:2cqw;font-size:var(--fine);line-height:1.4;padding:1.5cqw 0;border-top:1px solid var(--rule)}
+.studio-note dt{color:var(--accent);font-weight:560}
+.studio-note dd{font-weight:450}
+
+/* Contact. A dial and its lead recall the telephone on the desk. */
+.note-welcome{display:flex;align-items:center;justify-content:space-between;gap:3cqw}
+.note-welcome h1{white-space:nowrap}
+.note-dial{display:block;width:41%;color:var(--accent);overflow:visible}
+.dial-turn{transform-origin:260px 78px}
+.studio-note.pc-contact .note-inner{gap:clamp(24px,5.6cqw,44px)}
+.studio-note .note-invite p{font-size:clamp(17px,3.2cqw,22px);line-height:1.42;max-width:44ch}
+.studio-note .note-direct{border-top:1px solid var(--rule);padding-top:3.4cqw;position:relative}
+.studio-note .note-address{display:inline-block;white-space:nowrap;font-size:clamp(22px,7.25cqw,52px);letter-spacing:-.04em;font-weight:545;line-height:1.2;user-select:text;-webkit-user-select:text}
+.note-actions{display:flex;gap:2.1cqw;flex-wrap:wrap;margin-top:4.4cqw}
+.studio-note .note-actions :is(button,a){display:inline-flex;min-height:46px;padding:0 clamp(12px,3.1cqw,23px);gap:.55em;align-items:center;justify-content:center;font-size:clamp(14px,2.58cqw,18px);font-weight:530;border:1px solid var(--accent);color:var(--accent)}
+.studio-note .note-actions a{color:#fff;background:var(--accent)}
+.studio-note .note-actions button:hover{background:#ffe6df}
+.studio-note .note-address:hover{color:var(--accent)}
+.note-status{display:block;position:absolute;top:calc(100% + 6px);font-size:14px;color:var(--accent)}
+.note-from{display:flex;justify-content:space-between;align-items:baseline;gap:1em;margin-top:2cqw;border-top:1px solid var(--rule);padding-top:2.6cqw}
+.note-from em{font:italic 400 clamp(28px,5cqw,40px)/1.18 var(--serif);color:var(--accent)}
+.note-from span{font-size:var(--fine);color:var(--secondary)}
+@container note (max-width:475px){
+  .studio-note .note-inner{padding:8cqw 6.5cqw;gap:7cqw}
+  .note-signature{grid-template-columns:28% 1fr}
+  .studio-note .note-intro h1{font-size:12.25cqw}
+  .studio-note .note-bio p{font-size:clamp(16px,4.5cqw,19px)}
+  .note-focus{display:flex;flex-direction:column;gap:5cqw;min-height:0}
+  .note-focus figure{width:100%}
+  .note-focus img{height:47cqw;max-height:210px}
+  .note-focus[data-track="2"] img{height:58cqw;max-height:255px}
+  .studio-note dl>div{grid-template-columns:25% 1fr;padding:2.7cqw 0}
+  .studio-note.pc-contact .note-inner{gap:clamp(22px,8.8cqw,46px)}
+  .studio-note .note-welcome h1{font-size:13cqw}
+  .note-actions{margin-top:7cqw}
+  .studio-note .note-actions :is(button,a){flex:1 0 auto}
+  .note-from{padding-top:6cqw;margin-top:7cqw}
+}
+@container note (max-width:354px){
+  .studio-note .note-track button{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .studio-note[data-current="yes"] .note-signature,.studio-note[data-current="yes"] .note-focus,.note-more[open] .note-history{animation:note-enter .34s cubic-bezier(.2,.7,.25,1) both}
+  .studio-note[data-current="yes"] .dial-wire{animation:trace-cord .72s ease-out both}
+  .studio-note[data-current="yes"] .dial-turn{animation:dial-back 1.15s cubic-bezier(.24,.66,.27,1) both}
+  .note-track:after{transition:transform .27s cubic-bezier(.2,.7,.25,1)}
+  .note-actions a:hover span{transform:translate(2px,-2px)}
+  .note-actions a span{transition:transform .18s}
+}
+@keyframes note-enter{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes trace-cord{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes dial-back{0%{transform:rotate(0deg)}40%{transform:rotate(-62deg)}100%{transform:rotate(0deg)}}
+
+
+/* Keep the controls in place while the examples change. */
+.studio-note.pc-skills .note-inner{justify-content:flex-start}
+@container note (min-width:476px){
+  .studio-note.pc-skills .note-inner{gap:2.15cqw;padding-block:3cqw}
+  .studio-note.pc-skills .note-page dl{margin-top:1.8cqw}
+  .studio-note.pc-skills .note-focus{min-height:39cqw}
+  .studio-note.pc-skills .note-focus[data-track="2"] img{height:39cqw}
+  .studio-note.pc-contact .note-inner{gap:3.3cqw;padding-block:2.8cqw}
+  .studio-note.pc-contact .note-actions{margin-top:3.3cqw}
+  .studio-note.pc-contact .note-from{padding-top:1.8cqw;margin-top:3cqw}
+}
+@container note (max-width:475px){
+  .studio-note.pc-skills .note-inner{gap:clamp(14px,4.8cqw,22px);padding-block:clamp(20px,6.5dvh,55px)}
+  .studio-note.pc-contact .note-inner{gap:clamp(21px,4.8dvh,44px)}
+}
+@media(max-height:680px){
+  .studio-note.pc-skills .note-inner{padding-block:18px}
+}
+
+.studio-note .note-entry{border-top:1px solid var(--rule)}
+.studio-note article+.note-entry{margin-top:1.3em}
+.studio-note .note-entry summary{display:grid;grid-template-columns:27% 1fr 1em;column-gap:1em;align-items:baseline;padding:.85em 0;font-size:var(--fine);line-height:1.4}
+.studio-note .note-entry summary small{color:var(--secondary);margin:0;font-size:.91em;font-weight:450}
+.studio-note .note-entry summary:after{font-size:1.2em;align-self:center}
+.studio-note .entry-body{padding:0 1em 1.5em 0}
+.studio-note .entry-body strong{display:block;margin-bottom:.6em;font-weight:560}
+@container note (max-width:510px){
+  .studio-note .note-entry summary{grid-template-columns:1fr 1em;gap:4px 10px}
+  .studio-note .note-entry summary:after{grid-area:1/2/3/3}
+  .studio-note .note-entry summary span{grid-column:1}
+}

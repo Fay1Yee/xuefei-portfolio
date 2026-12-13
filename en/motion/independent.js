@@ -1,8 +1,8 @@
-import {products19} from './products19.js?build=gallery19';
-import {play19} from './play19.js?build=gallery19';
-import {field19} from './field19.js?build=gallery19';
-import {library} from './library.js?build=gallery19';
-import {originals} from './originals.js?build=gallery19';
+import {products19} from './products19.js?build=studio20';
+import {play19} from './play19.js?build=studio20';
+import {field19} from './field19.js?build=studio20';
+import {library} from './library.js?build=studio20';
+import {originals} from './originals.js?build=studio20';
 
 const titles = {
   'flowing-ink':['Interactive installation','Changzhou','The sound archive','On the water','Pilot and exhibition'],
@@ -140,13 +140,13 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
             copy('In this prototype journey, driving four minutes farther saves sixteen minutes overall.'),
             div('clock-key',label('Driving'),label('Waiting')),
             div('itineraries',route('Nearest station',12,24),route('Alternative station',16,4))),
-          section('decision-screen',photo('decision','Dashboard comparing a 36-minute stop with a 20-minute alternative on the route.'),label('Comparing stations in the dashboard prototype'))
+          section('decision-screen',photo('decision20','Dashboard comparing a 36-minute stop with a 20-minute alternative on the route.'),label('Comparing stations in the dashboard prototype'))
         ];
       case 3:
         return [
           section('drive-film',div('field-lead',heading('Back on the road'),
             copy('Once the driver picks a station, the map gives way to the mountain road. The interface changes with the terrain and time of day.')),
-            h('video',{className:'journey-film',src:asset('journey.mp4'),poster:asset('road.webp'),width:1440,height:960,
+            h('video',{className:'journey-film',src:asset('journey20.mp4'),poster:asset('road.webp'),width:1440,height:960,
               muted:true,controls:true,preload:'none',playsInline:true,'aria-label':'Native dashboard prototype from station selection through mountain and night navigation.'}),
             label('Dashboard prototype  ·  Screen recording at 3× speed')),
           section('regional',heading('A face for each place'),
@@ -162,7 +162,7 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
               div('engineering-figure',photo('connected','Cutaway of the expanded station and its battery racks.'),label('Connected to the station')))),
           section('arrival-scene',heading('A stop along the pass'),
             copy('While drivers wait, the station’s exterior display introduces local landscapes and stories.'),
-            div('mountain-pass',photo('passage','Mountain pass with a roadside gateway.','high-pass'),photo('station','Proposed swap station with a vehicle and glazed display wing.','station-model')))
+            div('mountain-pass',photo('mountain-pass20','Concept illustration of the proposed battery swap station and its glazed display beside a mountain road.','pass-illustration')))
         ];
     }
   }

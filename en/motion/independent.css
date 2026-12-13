@@ -165,7 +165,7 @@
 .independent-page .engineering-figure:first-child{transform:translateX(calc(8 * var(--in)))}
 .independent-page .engineering-figure:last-child{transform:translateX(calc(-8 * var(--in)))}
 .independent-page .mountain-pass{position:relative;margin:4cqw 0 calc(-1 * var(--space))}
-.independent-page .station-model{position:absolute;bottom:4%;left:11%;width:78%;transform:translateY(calc(1.8 * var(--move)))}
+.independent-page .pass-illustration{transform:scale(calc(.91 + .09 * var(--unfold)));transform-origin:center bottom}
 
 
 /* Rebalance the original photographs and phone pairs within the space

@@ -1,6 +1,6 @@
-import {independentPages,useJourneyFilm} from './independent.js?build=gallery19';
-import {useChapterScroll} from './scroll.js?build=gallery19';
-import {TrialFilm} from './reveal.js?build=gallery19';
+import {independentPages,useJourneyFilm} from './independent.js?build=studio20';
+import {useChapterScroll} from './scroll.js?build=studio20';
+import {TrialFilm} from './reveal.js?build=studio20';
 // The chapter index belongs to the published file. Keep each study with its corresponding chapter.
 const studyChapter = {'flowing-ink':'04',wondermates:'03',wisp:'05'};
 

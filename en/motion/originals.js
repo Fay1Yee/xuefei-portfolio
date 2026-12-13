@@ -8,8 +8,7 @@ export const originals = {
   "story1": [580, 387],
   "story3": [580, 387],
   "story4": [580, 387],
-  "station": [1350, 868],
-  "passage": [1400, 934],
+  "mountain-pass20": [1536, 1024],
   "wordmark": [711, 196],
   "ground": [1160, 766],
   "upper": [1160, 766],
@@ -29,6 +28,6 @@ export const originals = {
   "mountains": [1586, 992],
   "rack": [850, 850],
   "connected": [512, 512],
-  "decision": [1440, 900],
+  "decision20": [1440, 900],
   "road": [1440, 900],
 };

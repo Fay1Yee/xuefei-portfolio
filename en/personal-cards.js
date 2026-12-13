@@ -1,46 +1,130 @@
-export function PersonalCard({React:R,store,profile,projects,id,width,height}) {
-  const {phase,send,module:current,select}=store();
-  const [copyState,setCopyState]=R.useState('Copy address');
-  const ref=R.useRef(null);
-  const el=R.createElement;
-  R.useEffect(()=>{if(phase==='reading')ref.current?.querySelector('.pc-return')?.focus({preventScroll:true});},[phase]);
-  const photo='/xuefei-portfolio/en/scene/assets/profile/xuefei-portrait.webp';
-  const project=(index,cls='')=>el('figure',{className:`pc-project ${cls}`,key:index},el('img',{src:projects[index].cover,alt:projects[index].title,loading:'eager'}),el('figcaption',null,el('span',null,projects[index].no),projects[index].title));
-  const chips=items=>el('div',{className:'pc-chips'},...items.map(x=>el('span',{key:x},x)));
-  const stamp=el('span',{className:'pc-stamp','aria-hidden':true},'✳');
-  const configs=[
-    {label:'Research',title:'Find the question.',description:'Start with people, tasks and the context around them. Turn observations into a clear design direction.',methods:['Interviews','Journey mapping','System framing'],tools:['Figma','Miro'],samples:[0,1],steps:['Observe','Connect','Frame']},
-    {label:'Prototype',title:'Make it tangible.',description:'Use physical forms and working systems to explore an idea through what people can see, hold and try.',methods:['Form studies','Physical models','Hardware prototyping'],tools:['Blender','Figma','Creative coding'],samples:[4,5],steps:['Sketch','Build','Try']},
-    {label:'Interaction',title:'Give ideas a response.',description:'Connect interfaces, movement, sound and feedback. Make actions and choices visible through the interaction.',methods:['Interface design','Real-time feedback','Interaction flows'],tools:['TouchDesigner','Max/MSP','Figma'],samples:[3,2],steps:['Act','Respond','Refine']}
-  ];
-  let body;
-  if(id==='skills'){
-    const skill=configs[current]||configs[0];
-    body=el(R.Fragment,null,
-      el('div',{className:'pc-section-title'},el('div',null,el('span',{className:'pc-eyebrow'},'02 / WORKING PRACTICE'),el('h1',null,'Ways of making.')),stamp),
-      el('div',{className:'pc-tabs',role:'tablist','aria-label':'Skill areas'},...configs.map((s,index)=>el('button',{key:s.label,type:'button',role:'tab',id:`skill-tab-${index}`,'aria-selected':index===current,'aria-controls':'skill-panel',tabIndex:index===current?0:-1,onClick:()=>select(index),onKeyDown:e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const n=(current+(e.key==='ArrowRight'?1:2))%3;select(n);ref.current?.querySelector(`#skill-tab-${n}`)?.focus();}}},el('span',null,`0${index+1}`),s.label))),
-      el('div',{className:'pc-skill-panel',id:'skill-panel',role:'tabpanel','aria-labelledby':`skill-tab-${current}`},
-        el('div',{className:'pc-skill-copy'},el('h2',null,skill.title),el('p',null,skill.description),el('div',{className:'pc-process','aria-label':'Design process'},...skill.steps.map((s,index)=>el('div',{key:s},el('span',null,`0${index+1}`),el('b',null,s)))),el('span',{className:'pc-label'},'METHODS'),chips(skill.methods),el('span',{className:'pc-label'},'TOOLS'),chips(skill.tools)),
-        el('div',{className:'pc-skill-evidence'},el('span',{className:'pc-label'},'IN THE WORK'),...skill.samples.map(i=>project(i))))
-    );
-  }else if(id==='about'){
-    body=el(R.Fragment,null,
-      el('div',{className:'pc-section-title'},el('div',null,el('span',{className:'pc-eyebrow'},'01 / A PERSONAL INTRODUCTION'),el('h1',null,'Hello, I’m Faye.')),stamp),
-      el('div',{className:'pc-about-grid'},
-        el('div',{className:'pc-portrait'},el('span',{className:'pc-photo-label'},'FAYE ZHOU / HANGZHOU'),el('img',{src:photo,alt:'Portrait of Faye Zhou'}),el('span',{className:'pc-photo-sticker'},'A WORK IN PROGRESS ↗')),
-        el('div',{className:'pc-about-copy'},el('h2',null,'Objects, interfaces,\nand the people in between.'),el('p',null,'I study Industrial Design at China Academy of Art. My work moves between physical objects, interactive systems and human–AI experiences.'),el('dl',null,el('div',null,el('dt',null,'EDUCATION'),el('dd',null,'China Academy of Art')),el('div',null,el('dt',null,'FIELD'),el('dd',null,'Industrial Design')),el('div',null,el('dt',null,'BASED IN'),el('dd',null,'Hangzhou, China'))),chips(['Interaction','Physical prototyping','HCI']))),
-      el('div',{className:'pc-work-strip'},...([0,1,4].map(i=>project(i)))))
-  }else{
-    async function copy(){try{await navigator.clipboard.writeText(profile.email);setCopyState('Copied ✓');}catch{setCopyState('Use the email link');}}
-    body=el(R.Fragment,null,
-      el('div',{className:'pc-section-title'},el('div',null,el('span',{className:'pc-eyebrow'},'03 / LET’S KEEP IN TOUCH'),el('h1',null,'Start a conversation.')),stamp),
-      el('div',{className:'pc-contact-grid'},
-        el('div',{className:'pc-mail-graphic','aria-hidden':true},el('svg',{viewBox:'0 0 320 250',fill:'none'},el('rect',{x:28,y:64,width:246,height:148,rx:2,fill:'#c1edff',stroke:'#252525',strokeWidth:2}),el('path',{d:'M28 66L150 156L274 66M28 212L112 132M274 212L190 132',stroke:'#252525',strokeWidth:2}),el('circle',{cx:266,cy:45,r:35,fill:'#78a9be',stroke:'#252525',strokeWidth:2}),el('path',{d:'M248 58L283 25M255 25H283V51',stroke:'white',strokeWidth:3})),el('span',null,'DESIGN / RESEARCH / NEW POSSIBILITIES')),
-        el('div',{className:'pc-contact-copy'},el('span',{className:'pc-label'},'A DIRECT LINE'),el('a',{className:'pc-email',href:`mailto:${profile.email}`},profile.email),el('p',null,'For a question, a conversation about the work, or a new possibility — say hello.'),el('div',{className:'pc-actions'},el('a',{href:`mailto:${profile.email}`},'Write an email ↗'),el('button',{type:'button',onClick:copy},copyState)))),
-      el('div',{className:'pc-contact-proof'},el('span',{className:'pc-label'},'A FEW CONVERSATION STARTERS'),el('div',{className:'pc-work-strip'},...([0,3,4].map(i=>project(i))))))
+// A personal note, the three tracks on the recorder, and a reply address.
+// The desk and its non-WebGL alternative use the same content and controls.
+const asset=path=>new URL(path,import.meta.url).href;
+const portrait=asset('./scene/assets/profile/xuefei-portrait.webp');
+const tracks=[
+  {name:'Research',title:'Listening to a canal',project:'Flowing Ink Resonator',
+   story:'I grew up near the canal in Changzhou. With few early recordings to draw on, I read 706 texts from 85 collections, looking for clues to what people heard by the water.',
+   methods:'Interviews, journey mapping, system framing',tools:'Figma, Miro',
+   art:asset('./motion/library/ink-boat.webp'),width:1024,height:1024,alt:'A small boat glides between two banks in a canal ink study.'},
+  {name:'Prototype',title:'From a photo to a meal',project:'LIMIPLAY',
+   story:'Could sorting a photo feel like feeding a little companion? I printed a phone case and wired a controller so I could try the buttons in my hands and see Pixiu respond on a small display.',
+   methods:'Form studies, physical models, hardware prototyping',tools:'Blender, Figma, creative coding',
+   art:asset('./motion/library/play-bench.webp'),width:932,height:740,alt:'LIMIPLAY’s printed controls and display connected to a breadboard.'},
+  {name:'Interaction',title:'A way to ask for a pause',project:'Momora',
+   story:'It can be hard to speak up during an examination. I designed a screen that lets a patient ask for a pause and show what she needs without having to find the words.',
+   methods:'Interface design, real-time feedback, interaction flows',tools:'TouchDesigner, Max/MSP, Figma',
+   art:asset('./motion/originals/screen-pause.webp'),width:402,height:874,alt:'Momora’s interface for asking to pause during a visit.'}
+];
+const names={about:'About',skills:'Skills',contact:'Contact'};
+function rotary(h){
+  return h('svg',{className:'note-dial',viewBox:'0 0 340 156','aria-hidden':true,fill:'none',stroke:'currentColor',strokeWidth:2},
+    h('path',{className:'dial-wire',pathLength:1,d:'M-6 117 H20 C37 117 40 75 26 75 C10 75 20 117 49 117 C65 117 69 75 55 75 C39 75 49 117 78 117 C94 117 98 75 84 75 C68 75 78 117 107 117 C123 117 127 75 113 75 C97 75 107 117 136 117 C176 117 167 78 190 78'}),
+    h('circle',{cx:260,cy:78,r:70}),h('circle',{cx:260,cy:78,r:35}),
+    h('g',{className:'dial-turn'},...Array.from({length:10},(_,i)=>{
+      const a=(57+i*31)*Math.PI/180;
+      return h('circle',{key:i,cx:260+53*Math.cos(a),cy:78+53*Math.sin(a),r:10.4,fill:'currentColor',stroke:'none'})
+    })),
+    h('path',{d:'M285 99l27 31 10-12-31-24z',fill:'currentColor'}),
+    h('path',{strokeWidth:2.7,d:'M242 89l36-22-15 29-5-13-16 6Zm16-6 20-16',strokeLinejoin:'round'}));
+}
+
+export function PersonalCard({React:R,store,profile,archive,catalog,id,width,height}) {
+  const {phase,send,module,select}=store();
+  return R.createElement(StudioNote,{R,profile,archive,catalog,id,width,height,current:module,select,active:phase==='reading',close:()=>send('BACK')});
+}
+export function FlatNote({React:R,...props}){
+  const [current,select]=R.useState(0);
+  return R.createElement(StudioNote,{...props,R,current,select,flat:true,active:true});
+}
+function StudioNote({R,profile,archive,catalog,id,width,height,current,select,active,close,flat}){
+  const h=R.createElement;
+  const box=(className,...children)=>h('div',{className},...children);
+  const p=text=>h('p',null,text);
+  const details=(title,...children)=>h('details',{className:'note-more'},h('summary',null,title),box('note-history',...children));
+  const ref=R.useRef(null), address=R.useRef(null), timer=R.useRef(null);
+  const [status,setStatus]=R.useState('');
+  const uid=R.useId();
+  const title=uid+'-title';
+  R.useEffect(()=>{
+    if(active&&!flat)ref.current?.querySelector('.pc-return')?.focus({preventScroll:true});
+    return ()=>clearTimeout(timer.current);
+  },[active,flat]);
+  const field=(name,value)=>h('div',{key:name},h('dt',null,name),h('dd',null,value));
+  function about(){
+    return h(R.Fragment,null,
+      box('note-signature',
+        box('note-photo',h('img',{src:portrait,alt:'Faye’s pixel portrait',draggable:false})),
+        box('note-intro',h('h1',{id:title},'Faye Zhou'),p('Industrial & interaction design'))),
+      box('note-bio',
+        p('I study Industrial Design at China Academy of Art in Hangzhou. I make physical objects and interactive systems, and I explore how people work and play with AI.'),
+        p('Sometimes I start with a sound I remember from the canal back home. Sometimes it’s a question, like how to ask for a pause during a medical exam. I build prototypes to see what people do next.')),
+      box('note-more-list',
+        details('Education & experience',
+          h('article',null,h('h2',null,archive.education.school),p(archive.education.programme),
+            h('ul',null,...archive.education.facts.map(f=>h('li',{key:f},f)))),
+          ...archive.experience.map(job=>h('details',{className:'note-entry',key:job.id},
+            h('summary',null,h('small',null,job.period),h('span',null,job.title)),
+            box('entry-body',h('strong',null,job.role),p(job.description),job.result&&p(job.result))))),
+        details('Recognition',h('ul',null,...archive.awards.map(a=>h('li',{key:a},a))))));
   }
-  return el('section',{ref,className:`spatial-sheet personal-card pc-${id}`,style:{width,height},role:'dialog','aria-modal':true,'aria-label':`${id} card`,tabIndex:-1,onKeyDown:e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();send('BACK');}}},
-    el('header',{className:'pc-top'},el('span',null,'FAYE ZHOU / PORTFOLIO 2026'),el('button',{className:'pc-return',type:'button',onClick:()=>send('BACK')},'Return card ×')),
-    el('div',{className:'pc-scroll'},body),
-    el('footer',{className:'pc-bottom'},el('span',null,'INDUSTRIAL DESIGN · INTERACTION · HCI'),el('span',null,'01 — 03 / PERSONAL COLLECTION')));
+  function skills(){
+    const item=tracks[current]||tracks[0];
+    function tabKey(e){
+      const next={ArrowRight:(current+1)%3,ArrowLeft:(current+2)%3,Home:0,End:2}[e.key];
+      if(next===undefined)return;
+      e.preventDefault();e.stopPropagation();select(next);
+      ref.current.querySelectorAll('[role=tab]')[next].focus({preventScroll:true});
+    }
+    return h(R.Fragment,null,
+      h('h1',{id:title},'How I work'),
+      h('div',{className:'note-track',role:'tablist','aria-label':'Skills',style:{'--track':current}},
+        ...tracks.map((t,k)=>h('button',{type:'button',role:'tab',key:t.name,'aria-selected':k===current,'aria-controls':uid+'-panel',id:uid+'-tab'+k,
+          tabIndex:k===current?0:-1,onKeyDown:tabKey,onClick:()=>select(k)},t.name))),
+      h('div',{className:'note-page',role:'tabpanel',tabIndex:0,id:uid+'-panel','aria-labelledby':uid+'-tab'+current},
+        h('div',{className:'note-focus',key:current,'data-track':current},
+          box('note-story',h('small',null,item.project),h('h2',null,item.title),p(item.story)),
+          h('figure',null,h('img',{src:item.art,width:item.width,height:item.height,alt:item.alt}))),
+        h('dl',null,field('Methods',item.methods),field('Tools',item.tools))),
+      flat&&details('All skills & tools',...catalog.map(t=>h('article',{key:t.no},h('h2',null,t.title),p(t.desc),h('dl',null,...t.rows.map(r=>field(r.k,r.v)))))));
+  }
+  function contact(){
+    const href='mailto:'+profile.email;
+    async function copy(){
+      clearTimeout(timer.current);
+      try{
+        await navigator.clipboard.writeText(profile.email);
+        setStatus('Address copied');
+      }catch{
+        const selection=window.getSelection();
+        if(selection&&address.current){
+          const range=document.createRange();range.selectNodeContents(address.current);
+          selection.removeAllRanges();selection.addRange(range);
+          setStatus('Address selected. Use Copy on your device.');
+        }else setStatus('Select the address to copy it.');
+      }
+      timer.current=setTimeout(()=>setStatus(''),3500);
+    }
+    return h(R.Fragment,null,
+      box('note-welcome',h('h1',{id:title},'Say hello'),rotary(h)),
+      box('note-invite',p('I’d love to hear what caught your eye. If you have a question about a project or an idea we could explore together, write to me.')),
+      box('note-direct',
+        h('a',{className:'note-address',href,ref:address},profile.email),
+        box('note-actions',h('a',{href},'Write an email',h('span',{'aria-hidden':true},' ↗')),
+          h('button',{'data-copy':'',type:'button',onClick:copy},'Copy address')),
+        h('span',{className:'note-status',role:'status','aria-live':'polite'},status)),
+      box('note-from',h('em',null,'Faye Zhou'),h('span',null,'Hangzhou, China')));
+  }
+  function onKeyDown(e){
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return}
+    if(e.key!=='Tab'||flat)return;
+    const all=[...ref.current.querySelectorAll('button,a[href],summary,[tabindex="0"]')].filter(n=>n.tabIndex>=0&&n.getClientRects().length);
+    if(e.shiftKey&&e.target===all[0]){e.preventDefault();all.at(-1)?.focus()}
+    else if(!e.shiftKey&&e.target===all.at(-1)){e.preventDefault();all[0]?.focus()}
+  }
+  const attrs=flat?{}:{role:'dialog','aria-modal':true};
+  return h('section',{className:'personal-card studio-note pc-'+id+(flat?' flat-note':' spatial-sheet'),ref,style:{width,height},...attrs,'aria-labelledby':title,
+    tabIndex:-1,onKeyDown,'data-current':active?'yes':'no'},
+    h('header',{className:'note-top'},h('span',null,names[id]),h('button',{className:'pc-return',type:'button',onClick:close},'Back to studio',h('span',{'aria-hidden':true},' ×'))),
+    box('pc-scroll',box('note-inner',id==='about'?about():id==='skills'?skills():contact())));
 }
