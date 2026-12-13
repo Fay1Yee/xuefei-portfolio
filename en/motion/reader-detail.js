@@ -1,3 +1,4 @@
+import {useUnfold,TrialFilm} from './reveal.js?build=flight15';
 // The chapter index belongs to the published file. Studies follow their board.
 const studyChapter = {'flowing-ink':'04',wondermates:'03',wisp:'05'};
 
@@ -60,8 +61,10 @@ export function ReaderPages({React,project,readable,enlarge,titleRef,InkStudy,Ob
     return h(GuardComparison,{React,readable,ObjectStudy});
   }
 
+  const cover=React.useRef(null);
+  useUnfold(React,cover,slug,readable,flat);
   const pages=chapters.map((chapter,index)=>h('section',{
-      key:chapter.number, id:'chapter-'+slug+'-'+index,
+      key:chapter.number, ref:index===0?cover:undefined, id:'chapter-'+slug+'-'+index,
       'data-chapter':index, className:'reading-chapter'
     },
     index===0?overview:h('div',{className:'reading-chapter__heading'},
@@ -72,6 +75,7 @@ export function ReaderPages({React,project,readable,enlarge,titleRef,InkStudy,Ob
         controls:true,playsInline:true,preload:'none',poster:chapter.images[0]?.src,
         src:chapter.video,'aria-label':title+' / '+chapter.title+' demonstration'
       }),h('figcaption',null,title+' / Prototype demonstration')),
+    ((slug==="wisp"&&chapter.number==="06")||(slug==="wondermates"&&chapter.number==="05")) && h(TrialFilm,{React,slug,readable}),
     study(chapter.number)
   ));
   // Return siblings so the original scroll and resize observers still see each chapter.

@@ -1,0 +1,21 @@
+/* The rule travels with the row, including when the row pans on a phone. */
+.reading-surface .reading-chapters[data-reader-rule] {
+  position: relative;
+}
+.reading-surface .reading-chapters[data-reader-rule]::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  bottom: 2px;
+  left: var(--reader-rule-left);
+  width: var(--reader-rule-width);
+  height: 3px;
+  background: var(--file-ink, #1648cd);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reading-surface .reading-chapters[data-reader-rule="move"]::after {
+    transition: left 185ms cubic-bezier(.21,.75,.23,1), width 165ms cubic-bezier(.21,.75,.23,1);
+  }
+}
+/* Leave its exact space in the page underneath the moving physical plate. */
+.reading-surface [data-reader-origin] { opacity: 0; }

@@ -1,0 +1,110 @@
+/* Leave the letter and reading area at rest. The objects and their
+   matching index entries carry the movement when a destination changes. */
+body .stage .natural-hero .scene-heading h1,
+body .stage .work-hud__identity h1,
+body .stage .work-selection h2 {
+  font-family:'Instrument Sans',sans-serif!important;
+  letter-spacing:-.045em!important;
+}
+body .stage .natural-hero .scene-heading h1 em,body .stage .work-hud__identity h1 em {
+  font:italic 400 1.17em/1 'Instrument Serif',Georgia,serif!important;
+  letter-spacing:0!important;
+}
+body .stage .work-selection .work-selection__no b, body .stage .work-selection .work-kicker {color:var(--file-ink)!important}
+body .stage .work-hud .work-selection .work-read{
+  background:var(--file-ink)!important;color:#fff!important;border-color:var(--file-ink)!important;
+}
+body .stage .work-hud .work-selection .work-read b {color:inherit!important}
+body .stage .work-file-strip button strong,
+body .stage .work-selection :is(.work-selection__summary,.work-read),
+body .stage .scene-heading p {font-family:'Instrument Sans',sans-serif!important}
+body .stage .work-hud .work-file-strip button {position:relative;isolation:isolate}
+body .stage .work-hud .work-file-strip button::after{
+  content:"";display:block;position:absolute;inset:-1px -1px auto;height:4px;
+  background:var(--file-ink);scale:0 1;transform-origin:left center;pointer-events:none;
+}
+body .stage .work-hud .work-file-strip button[aria-pressed=true]::after {scale:1 1}
+body .stage .work-hud .work-file-strip button[aria-pressed=true] {
+  background:#fffdf5!important;border-color:var(--file-ink)!important;color:var(--file-ink)!important;
+}
+body .stage .work-hud .work-file-strip button[aria-pressed=true] :is(span,strong,small){color:var(--file-ink)!important}
+body .stage .work-hud:is([data-work-phase=extracting],[data-work-phase=retracting]) .work-hud__header{
+  opacity:0!important;pointer-events:none!important
+}
+body :is(.stage,.mobile-reader) .reading-surface .reading-top > span > b{
+  background:#ffde3c!important;border:0!important;color:#162a3f!important;
+  display:inline-flex!important;align-items:center;justify-content:center;
+  min-height:24px;min-width:30px;
+  font:650 13px/1 'Instrument Sans',sans-serif!important;
+}
+body :is(.stage,.mobile-reader) .reading-surface .reading-chapters button[aria-current=step]{
+  color:var(--file-ink)!important;background:#fff!important;border-color:var(--file-ink)!important
+}
+body :is(.stage,.mobile-reader) .reading-title p:first-child,
+body :is(.stage,.mobile-reader) .reading-bottom span:last-child{color:var(--file-ink)!important}
+body .reading-chapter figure > .reading-image + canvas.opening-print{
+  display:block!important;position:absolute!important;inset:0 0 auto!important;
+  width:100%!important;height:var(--plate-h)!important;pointer-events:none!important;
+  z-index:2!important;margin:0!important;transform:none!important;
+}
+.reading-chapter .trial-film{
+  container-type:inline-size;margin:20px 0 6px;display:grid;align-items:center;gap:16px;
+  grid-template-columns:minmax(0,1fr);font:400 15px/1.52 "Instrument Sans",sans-serif;
+}
+.reading-chapter .trial-wisp{grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(16px,3vw,42px);background:#edf2e9}
+body .reading-chapter .trial-film video{display:block;object-fit:contain;width:100%;height:auto;max-height:52dvh;background:#0b0e11}
+body .reading-chapter .trial-wisp video{width:min(29dvh,37vw);max-height:52dvh;aspect-ratio:9/16}
+body .reading-chapter .trial-film video:fullscreen {width:100%;height:100%;max-height:none}
+body .reading-chapter .trial-film div{padding:14px 18px 14px 0;max-width:55ch}
+body .reading-chapter .trial-film p{font:400 15px/1.5 "Instrument Sans",sans-serif;margin:0;color:#304352}
+body .reading-chapter .trial-film h3{font:560 clamp(19px,2vw,29px)/1.12 "Instrument Sans",sans-serif;margin:.45em 0;letter-spacing:-.03em;text-wrap:balance}
+body .reading-chapter .trial-film p.trial-take{font-size:12px;letter-spacing:.065em;text-transform:uppercase;color:var(--file-ink,#235b48);font-weight:630}
+@media(max-width:700px){
+  .reading-chapter .trial-wisp{grid-template-columns:1fr}
+  body .reading-chapter .trial-wisp video{width:100%}
+  body .reading-chapter .trial-wisp div{padding:0 14px 15px}
+  body .reading-chapter .trial-film p{font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .stage .entrance-scroll-cue,.stage .work-read,.stage .nav__item{transition:scale .14s ease,background-color .2s ease!important}
+  .stage .work-read b,.stage .entrance-tools button {transition:translate .2s cubic-bezier(.21,.78,.26,1)!important}
+  .stage :is(.entrance-scroll-cue,.work-read,.nav__item):active {scale:.965}
+  body .stage .work-hud .work-file-strip button{
+    transition:background-color .18s ease,border-color .18s ease,translate .235s cubic-bezier(.18,.77,.24,1)!important;
+  }
+  body .stage .work-hud .work-file-strip button::after{transition:scale .235s cubic-bezier(.18,.77,.24,1)}
+  body .stage .work-hud[data-work-phase=browse] .work-file-strip{animation:none}
+  .stage .work-hud__header{transition:opacity .15s ease}
+  .stage:has(.site-footer) .natural-hero .scene-heading,
+  .stage .site-footer {animation:landUI .38s cubic-bezier(.18,.77,.24,1) both}
+  .reading-surface[data-readable=true] .reading-title{animation:none}
+  .reading-surface[data-readable=true] .reading-title > :is(h1,p,dl){animation:register .32s cubic-bezier(.18,.77,.25,1) both}
+  .reading-surface[data-readable=true] .reading-title h1{animation-delay:40ms}
+  .reading-surface[data-readable=true] .reading-title > p:nth-child(3){animation-delay:75ms}
+  .reading-surface[data-readable=true] .reading-title > dl{animation-delay:100ms}
+  .reading-surface[data-readable=true] .reading-top b{animation:tabLock .28s cubic-bezier(.12,.8,.25,1)}
+  .stage .work-hud[data-work-phase=browse] .work-selection{transition:border-color .2s ease!important}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .stage .work-hud .work-file-strip button:hover{translate:0 -5px}
+  .stage .work-hud .work-file-strip button:hover::after{scale:1 1}
+  .stage .work-read:hover b{translate:3px -3px}
+  .stage .entrance-tools button:hover{translate:0 -2px}
+}
+@keyframes register{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+@keyframes tabLock{from{translate:0 -14px;rotate:-6deg}to{translate:0 0;rotate:0deg}}
+@keyframes landUI{from{opacity:.1;translate:0 12px}to{opacity:1;translate:0 0}}
+body .stage .entrance-scroll[data-exit] .entrance-viewport :is(.entrance-tools,.entrance-footer){opacity:0!important;pointer-events:none!important;transition:opacity .12s ease-out!important}
+body .reading-surface[data-readable=false] .reading-chapter:first-child .reading-image img{visibility:hidden}
+body .reading-surface[data-readable=false] .reading-chapter:first-child .reading-image{background:var(--print)}
+body .reading-surface[data-readable=false] .reading-title{visibility:hidden}
+/* Clear the paper edges of the ticker for the duration of a reading. */
+body:has(.work-hud:is([data-work-phase=extracting],[data-work-phase=reading],[data-work-phase=retracting])) .studio-frame.ad-frame {
+  opacity:0;pointer-events:none!important
+}
+body:has(.work-hud:not([data-work-phase=browse])) .ad-frame .ad-track{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){
+  .studio-frame.ad-frame{transition:opacity .19s ease-out}
+}
+body :is(.stage,.mobile-reader) .reading-surface .reading-title p:nth-child(3),
+body :is(.stage,.mobile-reader) .reading-surface .reading-title dl :is(dt,dd){font-family:"Instrument Sans",sans-serif!important}

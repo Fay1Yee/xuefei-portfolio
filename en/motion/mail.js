@@ -28,6 +28,7 @@ export function Letter({React, D, entrance, finish, reduced, animate}) {
     if(!el||phase.current==='done')return;
     entrance.getState().setProgress(progress);
     el.style.setProperty('--entrance-progress',String(progress));
+    el.toggleAttribute('data-exit',progress>.463);
     el.dataset.step=progress<.38?'ready':progress<.605?'read':'land';
     if(progress>=.999)arrive();
   }
@@ -46,7 +47,7 @@ export function Letter({React, D, entrance, finish, reduced, animate}) {
     else {
       const driver={value:0};
       pose(0);
-      animation.current=animate.to(driver,{value:reading,delay:.12,duration:1.14,ease:'power1.inOut',
+      animation.current=animate.to(driver,{value:reading,delay:.06,duration:1.08,ease:'none',
         onUpdate:()=>pose(driver.value),onComplete:hold});
     }
     return cancel;
@@ -59,7 +60,7 @@ export function Letter({React, D, entrance, finish, reduced, animate}) {
     const start=entrance.getState().progress;
     phase.current='leaving';
     const driver={value:start};
-    animation.current=animate.to(driver,{value:1,duration:Math.max(.4,(1-start)*2.75),ease:'power2.inOut',
+    animation.current=animate.to(driver,{value:1,duration:Math.max(.18,(1-start)*2.04),ease:'none',
       onUpdate:()=>{
         if(!frame.current)return;
         frame.current.scrollTop=distance()*Math.max(0,(driver.value-reading)/(1-reading));
@@ -134,5 +135,23 @@ export function letterArt() {
     t.beginPath();t.moveTo(-98,i*31);t.bezierCurveTo(-158,32+i*31,-200,-32+i*31,-257,i*31);t.stroke();
   }
   t.restore();
+  return page;
+}
+
+// Back of the lower leaf, visible only as the paper folds.
+export function reverseArt(){
+  const page=document.createElement('canvas');
+  page.width=1120;page.height=626;
+  const ctx=page.getContext('2d');
+  ctx.fillStyle='#fffdf6';ctx.fillRect(0,0,1120,626);
+  ctx.strokeStyle='#acbcc8';ctx.lineWidth=2;
+  ctx.strokeRect(40,40,1040,546);
+  ctx.fillStyle='#1746bb';
+  ctx.textAlign='center';ctx.font='italic 400 139px "Instrument Serif",Georgia,serif';
+  ctx.fillText('Faye Zhou',560,346);
+  ctx.fillStyle='#132a4a';
+  ctx.font='530 24px "Instrument Sans",sans-serif';ctx.letterSpacing='5px';
+  ctx.fillText('INDUSTRIAL DESIGN   /   2026',560,418);
+  ctx.fillStyle='#ffda33';ctx.fillRect(547,155,26,26);
   return page;
 }
