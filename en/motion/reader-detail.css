@@ -4,7 +4,7 @@
 .reading-surface .reading-scroll { overflow-x:hidden; }
 :where(.reading-scroll,.reader-flat) .reading-chapter {
   --reader-ink:#1b3341; --reader-muted:#455e6b; --reader-rule:#c8d8df;
-  --reader-type:'Anonymous Pro',monospace;
+  --reader-type:'Instrument Sans',sans-serif;
   min-width:0;
   color:var(--reader-ink);
 }
@@ -13,14 +13,14 @@
 }
 .reader-flat > .reading-chapter { padding-inline:0!important; }
 .reading-chapter > .reading-title { padding:0; margin:0 0 16px; }
-.reading-chapter .reading-title > p { margin:0; max-width:65ch; font:400 15px/1.45 Arial,sans-serif; color:var(--reader-muted); }
+.reading-chapter .reading-title > p { margin:0; max-width:65ch; font:400 15px/1.45 'Instrument Sans',sans-serif; color:var(--reader-muted); }
 .reading-chapter .reading-title > p:first-child {
   font:400 12px/1.4 var(--reader-type)!important;
   color:#31566b; letter-spacing:.055em;
 }
 .reading-chapter .reading-title h1 {
-  font:600 clamp(27px,3.1vw,39px)/1.07 Arial,sans-serif!important;
-  letter-spacing:-.045em!important;
+  font:600 clamp(27px,3.1vw,39px)/1.07 'Instrument Sans',sans-serif!important;
+  letter-spacing:-.035em!important;
   text-transform:none!important;
   color:var(--reader-ink);
   margin:7px 0 9px!important;
@@ -62,7 +62,7 @@
 .reading-chapter .reader-zoom-hint { white-space:nowrap; color:#214f67; pointer-events:none; }
 .reading-chapter .reading-image:is(:hover,:focus-visible) + figcaption .reader-zoom-hint { color:#1548bb; }
 .reading-chapter .reader-outcome {
-  margin:14px 0 0; color:#314d5c; font:400 15px/1.57 Arial,sans-serif!important;
+  margin:14px 0 0; color:#314d5c; font:400 15px/1.57 'Instrument Sans',sans-serif!important;
 }
 .reading-chapter .guard-comparison { margin-top:12px; }
 .reading-chapter .guard-comparison > summary {
@@ -95,4 +95,13 @@
 .reading-chapter figure > .reading-image { position:static; }
 .reading-chapter figure > .reading-image::after {
   content:""; position:absolute; inset:0; z-index:1; cursor:zoom-in;
+}
+
+.reading-chapter .reading-chapter__heading h2,
+.reading-surface .reading-chapters button,
+.reader-flat .reading-chapter .reading-title,
+.reading-chapter .os-study button {font-family:"Instrument Sans",sans-serif!important}
+body :is(.stage,.mobile-reader) .reading-surface :is(.reading-top,.reading-chapters,.reading-progress) :is(button,span,small),
+body :is(.stage,.mobile-reader) .reading-surface .reading-chapters button {
+  font-family:"Instrument Sans",sans-serif!important;
 }

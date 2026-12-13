@@ -100,28 +100,33 @@ export function letterArt() {
   const page=document.createElement('canvas');
   page.width=1400;page.height=1560;
   const t=page.getContext('2d');
-  const ink='#142844', blue='#1648cd', mono='"Anonymous Pro",monospace';
+  const ink='#182e47', blue='#1746bb';
+  const serif='"Instrument Serif", Georgia, serif', sans='"Instrument Sans", sans-serif';
   const text=(s,y,font,color=ink,x=94)=>{
-    t.fillStyle=color;t.font=font;t.fillText(s,x,y,1212);
+    t.fillStyle=color; t.font=font;
+    while(t.measureText(s).width>1210 && /[0-9]+px/.test(font)){
+      font=font.replace(/([0-9]+)px/,(_,n)=> (Number(n)-1)+'px');t.font=font;
+    }
+    t.fillText(s,x,y);
   };
-  t.fillStyle='#fffef8';t.fillRect(0,0,1400,1560);
-  t.fillStyle='#ffda33';t.fillRect(94,78,34,34);
-  text('A LETTER TO YOU',112,'700 48px '+mono,ink,158);
-  t.fillStyle='#9caeb5'; t.fillRect(94,159,1212,3);
-  t.letterSpacing='-9px';
-  text('Hello,',361,'bold 191px Arial,sans-serif');
-  text('I’m Faye.',562,'bold 194px Arial,sans-serif',blue);
+  t.fillStyle='#fffdf6';t.fillRect(0,0,1400,1560);
+  t.fillStyle='#ffda33';t.fillRect(94,84,31,31);
+  t.letterSpacing='5px';
+  text('A LETTER TO YOU',115,'560 42px '+sans,ink,155);
   t.letterSpacing='0px';
-  text('I study Industrial Design at the',683,'63px Arial,sans-serif');
-  text('China Academy of Art.',757,'63px Arial,sans-serif');
-  text('I explore interaction, physical',885,'63px Arial,sans-serif');
-  text('objects and human–AI experiences.',959,'63px Arial,sans-serif');
-  text('Here are a few things I have been',1080,'63px Arial,sans-serif');
-  text('making. Take your time.',1156,'63px Arial,sans-serif');
-  t.fillStyle='#a1afba';t.fillRect(94,1270,1212,3);
-  text('Faye Zhou',1435,'700 68px '+mono,ink);
+  t.fillStyle='#a1b1bc'; t.fillRect(94,167,1212,2);
+  text('Hello, I’m Faye.',422,'italic 400 204px '+serif,blue,90);
+  const body='430 66px '+sans;
+  text('I study Industrial Design at the',603,body);
+  text('China Academy of Art.',687,body);
+  text('I explore interaction, physical',873,body);
+  text('objects and human–AI experiences.',957,body);
+  text('Here are a few things I have been',1090,body);
+  text('making. Take your time.',1174,body);
+  t.fillStyle='#a1b1bc';t.fillRect(94,1260,1212,2);
+  text('Faye Zhou',1434,'italic 400 103px '+serif,ink,94);
   // A small air-mail cancellation ties the paper to its envelope.
-  t.save();t.translate(1165,1385);t.rotate(-.20);t.lineWidth=5;t.strokeStyle=blue;
+  t.save();t.translate(1187,1402);t.rotate(-.20);t.scale(.89,.89);t.lineWidth=5;t.strokeStyle=blue;
   t.beginPath();t.arc(0,0,114,0,Math.PI*2);t.stroke();
   t.beginPath();t.moveTo(-72,-18);t.lineTo(66,-31);t.lineTo(0,53);t.lineTo(-8,15);
   t.lineTo(-72,-18);t.moveTo(-8,15);t.lineTo(66,-31);t.stroke();
