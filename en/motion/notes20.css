@@ -112,16 +112,16 @@ body .personal-card.studio-note .pc-return:hover{color:var(--accent)!important;b
   .studio-note .note-track button{font-size:13px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .studio-note[data-current="yes"] .note-signature,.studio-note[data-current="yes"] .note-focus,.note-more[open] .note-history{animation:note-enter .34s cubic-bezier(.2,.7,.25,1) both}
-  .studio-note[data-current="yes"] .dial-wire{animation:trace-cord .72s ease-out both}
-  .studio-note[data-current="yes"] .dial-turn{animation:dial-back 1.15s cubic-bezier(.24,.66,.27,1) both}
+  .flat-note .note-signature,.studio-note .note-focus,.note-more[open] .note-history{animation:note-enter .34s cubic-bezier(.2,.7,.25,1) both}
+  .flat-note .dial-wire,.desk-print[data-linked] .dial-wire{animation:trace-cord .72s ease-out both}
+  .flat-note .dial-turn,.desk-print[data-linked] .dial-turn{animation:dial-back .52s cubic-bezier(.24,.66,.27,1) both}
   .note-track:after{transition:transform .27s cubic-bezier(.2,.7,.25,1)}
   .note-actions a:hover span{transform:translate(2px,-2px)}
   .note-actions a span{transition:transform .18s}
 }
 @keyframes note-enter{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:none}}
 @keyframes trace-cord{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
-@keyframes dial-back{0%{transform:rotate(0deg)}40%{transform:rotate(-62deg)}100%{transform:rotate(0deg)}}
+@keyframes dial-back{0%{transform:rotate(-12deg)}68%{transform:rotate(2deg)}100%{transform:rotate(0deg)}}
 
 
 /* Keep the controls in place while the examples change. */
@@ -155,3 +155,10 @@ body .personal-card.studio-note .pc-return:hover{color:var(--accent)!important;b
   .studio-note .note-entry summary:after{grid-area:1/2/3/3}
   .studio-note .note-entry summary span{grid-column:1}
 }
+
+@media(prefers-reduced-motion:no-preference){.desk-print:not([data-linked]) .pc-contact .dial-wire{stroke-dasharray:1;stroke-dashoffset:1}}
+@media(prefers-reduced-motion:no-preference){.desk-print:not([data-linked]) .pc-contact .dial-turn{transform:rotate(-12deg)}}
+/* Printed layer follows the surface. Keep focus and pointer events off until seated. */
+.desk-print{opacity:0;backface-visibility:hidden}
+.desk-print.mobile-reader{transform-origin:0 0;box-sizing:border-box}
+.desk-print[inert],.desk-print[inert] *{pointer-events:none!important}

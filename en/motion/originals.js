@@ -8,7 +8,7 @@ export const originals = {
   "story1": [580, 387],
   "story3": [580, 387],
   "story4": [580, 387],
-  "mountain-pass20": [1536, 1024],
+  "mountain-pass21": [1536, 1024],
   "wordmark": [711, 196],
   "ground": [1160, 766],
   "upper": [1160, 766],

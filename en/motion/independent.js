@@ -1,8 +1,8 @@
-import {products19} from './products19.js?build=studio20';
-import {play19} from './play19.js?build=studio20';
-import {field19} from './field19.js?build=studio20';
-import {library} from './library.js?build=studio20';
-import {originals} from './originals.js?build=studio20';
+import {products19} from './products19.js?build=gesture21';
+import {play19} from './play19.js?build=gesture21';
+import {field19} from './field19.js?build=gesture21';
+import {library} from './library.js?build=gesture21';
+import {originals} from './originals.js?build=gesture21';
 
 const titles = {
   'flowing-ink':['Interactive installation','Changzhou','The sound archive','On the water','Pilot and exhibition'],
@@ -162,7 +162,7 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
               div('engineering-figure',photo('connected','Cutaway of the expanded station and its battery racks.'),label('Connected to the station')))),
           section('arrival-scene',heading('A stop along the pass'),
             copy('While drivers wait, the station’s exterior display introduces local landscapes and stories.'),
-            div('mountain-pass',photo('mountain-pass20','Concept illustration of the proposed battery swap station and its glazed display beside a mountain road.','pass-illustration')))
+            div('mountain-pass',photo('mountain-pass21','Concept illustration of the proposed battery swap station and its glazed display beside a mountain road.','pass-illustration')))
         ];
     }
   }
