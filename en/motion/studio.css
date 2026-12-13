@@ -1,20 +1,7 @@
-/* Native buttons track the projected corners of the three printed photographs. */
-.print-targets { position:absolute; inset:0; pointer-events:none; }
-.print-targets button {
-  appearance:none; position:absolute; padding:0; margin:0; width:0; height:0;
-  border:0; background:transparent; pointer-events:auto; cursor:pointer;
-  color:#20354a; touch-action:pan-y pinch-zoom;
-}
-.print-targets button:nth-child(2) { z-index:1; }
-.print-targets button:focus-visible { background:#fff2; outline:0; }
-.print-targets button:focus-visible::after {
-  content:"↗"; position:absolute; top:32%; left:40%; display:grid; place-items:center;
-  width:40px; height:40px; background:#173c9e; color:white; font:22px Arial;
-}
 body .stage .entrance-scroll .entrance-viewport .entrance-tools button {
   min-height:42px!important; padding-inline:14px!important; font-size:13px!important;
 }
-body .stage .entrance-scroll .entrance-viewport .entrance-tools button:first-child { background:var(--control-active)!important; }
+
 body .stage .entrance-scroll .entrance-viewport .entrance-tools button:hover { background:white!important; border-color:var(--control-ink)!important; }
 body .stage .entrance-scroll .entrance-viewport .entrance-tools > span {
   font-size:13px!important; padding:10px 12px!important;
@@ -262,4 +249,23 @@ body .stage .work-file-strip button:is(:focus-visible,:hover) {
   body .stage .work-file-strip button {padding:5px 6px}
   body .stage .work-hud__hint {font-size:9px}
   body .stage .work-back {min-width:118px;padding-inline:4px!important}
+}
+
+body .stage .entrance-scroll .entrance-track {height:195dvh}
+body .stage .entrance-scroll .entrance-viewport button.entrance-scroll-cue {
+  pointer-events:auto;cursor:pointer; min-height:46px!important; min-width:180px;
+  justify-content:center; border:1px solid #92aab8!important;
+  background:#fffef8!important; color:#142844!important;
+  box-shadow:0 4px 10px #00184120!important;
+}
+body .stage .entrance-scroll .entrance-viewport button.entrance-scroll-cue:hover {background:#d5f4ff!important}
+body .stage .entrance-scroll button:focus-visible {outline:3px solid #f4c733!important;outline-offset:3px}
+body .stage .entrance-scroll[data-step=land] .entrance-viewport .entrance-footer {opacity:clamp(0,calc((.91 - var(--entrance-progress))*5),1)!important}
+.fb .letter-text {padding:clamp(14px,2.3vw,30px);background:#fffef8;color:#142844;border-top:3px solid #1648cd}
+.fb .letter-text h1 {font:700 clamp(26px,3.5vw,48px)/1.12 Arial,sans-serif;letter-spacing:-.05em;color:#1648cd;margin:0 0 16px}
+.fb .letter-text p {font:16px/1.45 Arial,sans-serif;margin:10px 0}
+@media (max-height:490px) {
+  body .stage .entrance-scroll .entrance-viewport .entrance-tools {top:24px!important}
+  body .stage .entrance-scroll .entrance-viewport .entrance-footer {bottom:20px!important}
+  body .stage .entrance-scroll .entrance-viewport button.entrance-scroll-cue {min-height:38px!important}
 }

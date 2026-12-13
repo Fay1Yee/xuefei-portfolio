@@ -1,0 +1,79 @@
+// The chapter index belongs to the published file. Studies follow their board.
+const studyChapter = {'flowing-ink':'04',wondermates:'03',wisp:'05'};
+
+function GuardComparison({React,readable,ObjectStudy}) {
+  const h=React.createElement;
+  const [open,setOpen]=React.useState(false);
+  return h('details',{
+    className:'guard-comparison',
+    onToggle:event=>setOpen(event.currentTarget.open)
+  },
+    h('summary',null,'Compare guard shapes'),
+    open && h(ObjectStudy,{React,project:'wisp',readable})
+  );
+}
+
+export function ReaderPages({React,project,readable,enlarge,titleRef,InkStudy,ObjectStudy}) {
+  const h=React.createElement;
+  const {slug,title,chapters,role,timeframe,status,document:paper,presentation}=project;
+  const links=paper?[paper]:(project.links||[]);
+  const flat=!enlarge;
+  const facts=[['Role',role],['Period',timeframe],['Context',status!==role?status:null]];
+  const overview=h('header',{className:'reading-title'},
+    h('p',null,project.eyebrow||project.type),
+    h('h1',{ref:titleRef,tabIndex:-1,className:flat?'project-title':undefined},title),
+    h('p',null,project.summary),
+    h('dl',null,facts.map(([label,value])=>value && h('div',{key:label},
+      h('dt',null,label),h('dd',null,value)))),
+    links.map(link=>h('p',{className:'reading-document',key:link.href},
+      h('a',{href:link.href,target:'_blank',rel:'noreferrer'},link.label+' ↗'))),
+    presentation && h('p',{className:'reading-document'},
+      h('a',{href:presentation.href,target:'_blank',rel:'noreferrer'},
+        'Read in full screen '+presentation.pages+' pages ↗'),
+      h('a',{href:presentation.download},'Download original presentation ↓'))
+  );
+
+  function board(image,index) {
+    const img=h('img',{
+      src:image.src, alt:image.alt, width:1684, height:595,
+      loading:index===0?'eager':'lazy', decoding:'async'
+    });
+    const label=image.caption||image.alt;
+    const zoom=flat
+      ? h('a',{className:'reading-image',href:image.src,target:'_blank',rel:'noreferrer',
+          'aria-label':'Open full-size image: '+label},img)
+      : h('button',{className:'reading-image',type:'button',
+          onClick:event=>enlarge(image,event.currentTarget),
+          'aria-label':'Enlarge: '+label,'aria-haspopup':'dialog'},img);
+    return h('figure',{key:image.src,className:flat?'project-image':undefined},
+      image.video?h('video',{controls:true,playsInline:true,preload:'none',
+          poster:image.src,src:image.video,'aria-label':label}):zoom,
+      h('figcaption',null,h('span',null,index===0?label:'Plate '+chapters[index].number),!image.video && h('span',{
+        className:'reader-zoom-hint','aria-hidden':true},flat?'Full size ↗':'Enlarge ↗'))
+    );
+  }
+
+  function study(number) {
+    if (studyChapter[slug]!==number) return null;
+    if (slug==='flowing-ink') return h(InkStudy,{React,readable});
+    if (slug==='wondermates') return h(ObjectStudy,{React,project:slug,readable});
+    return h(GuardComparison,{React,readable,ObjectStudy});
+  }
+
+  const pages=chapters.map((chapter,index)=>h('section',{
+      key:chapter.number, id:'chapter-'+slug+'-'+index,
+      'data-chapter':index, className:'reading-chapter'
+    },
+    index===0?overview:h('div',{className:'reading-chapter__heading'},
+      h('span',null,chapter.number),h('h2',{tabIndex:-1},chapter.title)),
+    chapter.images.map(image=>board(image,index)),
+    chapter.body && h('p',{className:'reader-outcome'},chapter.body),
+    chapter.video && h('figure',null,h('video',{
+        controls:true,playsInline:true,preload:'none',poster:chapter.images[0]?.src,
+        src:chapter.video,'aria-label':title+' / '+chapter.title+' demonstration'
+      }),h('figcaption',null,title+' / Prototype demonstration')),
+    study(chapter.number)
+  ));
+  // Return siblings so the original scroll and resize observers still see each chapter.
+  return flat?h('div',{className:'reader-flat'},pages):h(React.Fragment,null,pages);
+}

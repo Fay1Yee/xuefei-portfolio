@@ -56,7 +56,7 @@ function Study({ React, readable, star }) {
       if (!live || token !== ticket) return;
       if (!img) {
         stop();
-        setMessage('View unavailable. Select Replay to retry.');
+        setMessage('View unavailable. Select Play to retry.');
         return;
       }
       context.drawImage(img, 0, 0);
@@ -86,7 +86,7 @@ function Study({ React, readable, star }) {
     const enter = visible => {
       inView = visible;
       if (!visible) return stop();
-      if (!seen.current && !reduced.matches && !navigator.connection?.saveData && !document.hidden) play();
+      if (star && !seen.current && !reduced.matches && !navigator.connection?.saveData && !document.hidden) play();
       else show(current.current);
     };
     const pause = () => { if (running) stop(); };
@@ -146,7 +146,7 @@ function Study({ React, readable, star }) {
         onClick: () => action.current?.seek(star ? i * 36 : i * views + index % views)
       }, label))),
     h('div', { className: 'os-transport' },
-      h('button', { type: 'button', onClick: () => action.current?.toggle() }, playing ? 'Pause' : 'Replay'),
+      h('button', { type: 'button', onClick: () => action.current?.toggle() }, playing ? 'Pause' : seen.current ? 'Replay' : 'Play'),
       h('input', { type: 'range', min: 0, max: last, step: 1, value: index,
         'aria-label': star ? 'Scrub Star’s assembly' : 'Scrub the guard comparison',
         'aria-valuetext': choices[active] + ' · ' + Math.round(100 * index / last) + '%',

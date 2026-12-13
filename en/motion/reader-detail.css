@@ -1,0 +1,98 @@
+/* Give offsetTop a stable parent for chapter navigation and reading progress. */
+.reading-surface .reading-scroll,
+.reading-surface .reading-chapters { position:relative; }
+.reading-surface .reading-scroll { overflow-x:hidden; }
+:where(.reading-scroll,.reader-flat) .reading-chapter {
+  --reader-ink:#1b3341; --reader-muted:#455e6b; --reader-rule:#c8d8df;
+  --reader-type:'Anonymous Pro',monospace;
+  min-width:0;
+  color:var(--reader-ink);
+}
+.reading-scroll > .reading-chapter, .reader-flat > .reading-chapter {
+  padding:24px clamp(18px,2.2vw,32px) 20px!important;
+}
+.reader-flat > .reading-chapter { padding-inline:0!important; }
+.reading-chapter > .reading-title { padding:0; margin:0 0 16px; }
+.reading-chapter .reading-title > p { margin:0; max-width:65ch; font:400 15px/1.45 Arial,sans-serif; color:var(--reader-muted); }
+.reading-chapter .reading-title > p:first-child {
+  font:400 12px/1.4 var(--reader-type)!important;
+  color:#31566b; letter-spacing:.055em;
+}
+.reading-chapter .reading-title h1 {
+  font:600 clamp(27px,3.1vw,39px)/1.07 Arial,sans-serif!important;
+  letter-spacing:-.045em!important;
+  text-transform:none!important;
+  color:var(--reader-ink);
+  margin:7px 0 9px!important;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+.reading-chapter .reading-title dl {
+  display:flex; flex-wrap:wrap; gap:5px 20px;
+  border:0; border-top:1px solid var(--reader-rule);
+  margin:14px 0 0; padding:11px 0 0;
+}
+.reading-chapter .reading-title dl > div { display:flex; align-items:baseline; gap:7px; }
+.reading-chapter .reading-title dl :is(dt,dd) {
+  margin:0; font:400 12px/1.4 var(--reader-type);
+  letter-spacing:0; color:var(--reader-ink);
+}
+.reading-chapter .reading-title dl dt { color:var(--reader-muted); }
+.reading-chapter .reading-title .reading-document { margin-top:8px; }
+.reading-chapter .reading-title .reading-document a { color:#174c89; font:normal 13px/1.45 var(--reader-type); text-underline-offset:3px; }
+.reading-chapter .reading-chapter__heading { padding-bottom:10px!important; border-color:var(--reader-rule); }
+.reading-chapter .reading-chapter__heading > span {
+  padding:4px; text-align:center; font:600 14px/1.1 var(--reader-type)!important;
+}
+.reading-scroll .reading-chapter > figure,
+.reader-flat .reading-chapter > figure { margin:15px 0 0!important; width:100%; }
+.reading-chapter .reading-image {
+  display:block; width:100%; margin:0; padding:0; cursor:zoom-in;
+  border:0; outline-offset:3px; background:#eef3f5;
+}
+.reading-chapter figure :is(video,.reading-image img) {
+  display:block; width:100%; height:auto!important; max-height:none!important; object-fit:contain!important;
+}
+.reading-chapter .reading-image:hover img { filter:none; }
+.reading-chapter figure figcaption {
+  display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  color:var(--reader-muted); margin:0; padding:8px 0; border-color:var(--reader-rule);
+  font:400 12px/1.45 var(--reader-type)!important;
+}
+.reading-chapter .reader-zoom-hint { white-space:nowrap; color:#214f67; pointer-events:none; }
+.reading-chapter .reading-image:is(:hover,:focus-visible) + figcaption .reader-zoom-hint { color:#1548bb; }
+.reading-chapter .reader-outcome {
+  margin:14px 0 0; color:#314d5c; font:400 15px/1.57 Arial,sans-serif!important;
+}
+.reading-chapter .guard-comparison { margin-top:12px; }
+.reading-chapter .guard-comparison > summary {
+  cursor:pointer; padding:12px 0; font:600 14px/1.45 var(--reader-type); color:#245069;
+}
+.reading-chapter .guard-comparison > summary:is(:hover,:focus-visible) { color:#143fb8; }
+.reading-chapter .guard-comparison .os-study { margin-top:2px; }
+.reading-chapter :is(.os-study,.ink-study) { margin-bottom:0; }
+.reading-surface :is(.reading-image,.reading-chapters button,.guard-comparison summary):focus-visible {
+  outline:2px solid #245790; outline-offset:2px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .reading-surface[data-readable=true] .reading-title,
+  .guard-comparison[open] > .os-study { animation:reader-reveal .2s ease-out both; }
+  .reading-surface .reading-chapters button { transition:background-color .15s,border-color .15s; }
+  .reading-chapter .reader-zoom-hint { transition:transform .16s ease-out; }
+  .reading-chapter .reading-image:is(:hover,:focus-visible) + figcaption .reader-zoom-hint { transform:translateY(-2px); }
+}
+@keyframes reader-reveal { from { opacity:.65; translate:0 4px; } to { opacity:1; translate:0 0; } }
+@media (max-width:700px) {
+  .reading-scroll > .reading-chapter { padding:18px 15px 15px!important; }
+  .reading-chapter .reading-title dl { margin-top:11px; padding-top:8px; gap:3px 12px; }
+  .reading-chapter .reading-title dl :is(dt,dd) { font-size:11px; }
+  .reading-chapter figure figcaption { font-size:11px!important; }
+  .reading-chapter .reader-outcome { font-size:14px!important; }
+  .mobile-reader .reading-surface .reading-chapters button { min-height:38px!important; }
+}
+/* Extend the same keyboard-accessible artwork control over its caption. */
+.reading-chapter figure { position:relative; }
+.reading-chapter figure > .reading-image { position:static; }
+.reading-chapter figure > .reading-image::after {
+  content:""; position:absolute; inset:0; z-index:1; cursor:zoom-in;
+}
