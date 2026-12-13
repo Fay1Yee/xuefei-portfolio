@@ -63,12 +63,18 @@ body .personal-card.studio-note .pc-return:hover{color:var(--accent)!important;b
 .note-track:after{content:'';position:absolute;bottom:-1px;left:0;width:calc(100% / 3);height:3px;background:var(--accent);transform:translateX(calc(100% * var(--track)))}
 .studio-note .note-track button{color:var(--secondary);min-height:45px;letter-spacing:-.015em;font-size:clamp(14px,2.65cqw,19px);font-weight:515}
 .studio-note .note-track button[aria-selected=true],.studio-note .note-track button:hover{color:var(--accent);font-weight:650}
-.note-focus{display:grid;align-items:center;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:4.5cqw;min-height:40cqw}
+.note-focus{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:4cqw;min-height:40cqw}
 .studio-note .note-focus h2{margin-bottom:.52em}
 .studio-note .note-focus p{font-size:clamp(16px,2.48cqw,18px)}
 .note-focus img{display:block;width:100%;height:auto;object-fit:contain;max-height:42cqw}
-.note-focus[data-track="0"] img{mix-blend-mode:multiply}
-.note-focus[data-track="2"] img{width:auto;max-width:100%;margin:auto;height:43cqw;border-radius:10%/4.6%;box-shadow:0 7px 22px #430a261a}
+.note-focus[data-track="2"]{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.robot-trial video,.note-focus .robot-trial img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.robot-trial video:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.robot-trial figcaption{display:grid;gap:.38em;margin-top:.72em;font-size:clamp(13px,2.07cqw,15px);line-height:1.32}
+.robot-trial figcaption>span{display:grid;grid-template-columns:4.1em 1fr;gap:.4em;color:var(--secondary)}
+.robot-trial figcaption b{font-weight:600}
+.robot-trial [data-speaking=true] b{color:var(--accent)}
+.robot-trial figcaption [data-speaking=true]{color:var(--ink);font-weight:540}
 .studio-note .note-page dl{margin-top:4cqw}
 .studio-note dl>div{display:grid;grid-template-columns:18% 1fr;gap:2cqw;font-size:var(--fine);line-height:1.4;padding:1.5cqw 0;border-top:1px solid var(--rule)}
 .studio-note dt{color:var(--accent);font-weight:560}
@@ -99,8 +105,8 @@ body .personal-card.studio-note .pc-return:hover{color:var(--accent)!important;b
   .studio-note .note-bio p{font-size:clamp(16px,4.5cqw,19px)}
   .note-focus{display:flex;flex-direction:column;gap:5cqw;min-height:0}
   .note-focus figure{width:100%}
-  .note-focus img{height:47cqw;max-height:210px}
-  .note-focus[data-track="2"] img{height:58cqw;max-height:255px}
+  .note-focus img{height:auto;max-height:min(60cqw,248px)}
+  .robot-trial figcaption{font-size:14px}
   .studio-note dl>div{grid-template-columns:25% 1fr;padding:2.7cqw 0}
   .studio-note.pc-contact .note-inner{gap:clamp(22px,8.8cqw,46px)}
   .studio-note .note-welcome h1{font-size:13cqw}
@@ -130,17 +136,38 @@ body .personal-card.studio-note .pc-return:hover{color:var(--accent)!important;b
   .studio-note.pc-skills .note-inner{gap:2.15cqw;padding-block:3cqw}
   .studio-note.pc-skills .note-page dl{margin-top:1.8cqw}
   .studio-note.pc-skills .note-focus{min-height:39cqw}
-  .studio-note.pc-skills .note-focus[data-track="2"] img{height:39cqw}
+  .studio-note.pc-skills .note-focus img{max-height:39cqw}
+  .studio-note.pc-skills .note-focus h2{font-size:clamp(24px,4.48cqw,33px);text-wrap:balance}
   .studio-note.pc-contact .note-inner{gap:3.3cqw;padding-block:2.8cqw}
   .studio-note.pc-contact .note-actions{margin-top:3.3cqw}
   .studio-note.pc-contact .note-from{padding-top:1.8cqw;margin-top:3cqw}
 }
 @container note (max-width:475px){
-  .studio-note.pc-skills .note-inner{gap:clamp(14px,4.8cqw,22px);padding-block:clamp(20px,6.5dvh,55px)}
+  .studio-note.pc-skills .note-inner{gap:clamp(14px,4.5cqw,22px);padding-block:clamp(20px,4dvh,40px)}
   .studio-note.pc-contact .note-inner{gap:clamp(21px,4.8dvh,44px)}
 }
 @media(max-height:680px){
   .studio-note.pc-skills .note-inner{padding-block:18px}
+}
+
+/* Keep the full trial and both evidence rows in the 3D reader on laptops. */
+@media (max-height:790px){
+  @container note (min-width:476px){
+    .studio-note.pc-skills .note-inner{gap:1.45cqw;padding-block:1.8cqw}
+    .studio-note.pc-skills .note-inner h1{font-size:9.6cqw}
+    .studio-note.pc-skills .note-focus{min-height:36cqw}
+    .studio-note.pc-skills .note-focus img{max-height:36cqw}
+    .studio-note.pc-skills .note-focus p{font-size:clamp(16px,2.33cqw,17px)}
+    .studio-note.pc-skills .note-page dl{margin-top:1.45cqw}
+    .studio-note.pc-skills dl>div{padding-block:1.08cqw}
+  }
+}
+@media (min-height:900px){
+  @container note (min-width:476px) and (max-width:620px){
+    .studio-note.pc-skills .note-inner{padding-block:6cqw;gap:4cqw}
+    .studio-note.pc-skills .note-focus{min-height:49cqw}
+    .studio-note.pc-skills .note-page dl{margin-top:4cqw}
+  }
 }
 
 .studio-note .note-entry{border-top:1px solid var(--rule)}

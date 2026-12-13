@@ -3,19 +3,55 @@
 const asset=path=>new URL(path,import.meta.url).href;
 const portrait=asset('./scene/assets/profile/xuefei-portrait.webp');
 const tracks=[
-  {name:'Research',title:'Listening to a canal',project:'Flowing Ink Resonator',
-   story:'I grew up near the canal in Changzhou. With few early recordings to draw on, I read 706 texts from 85 collections, looking for clues to what people heard by the water.',
-   methods:'Interviews, journey mapping, system framing',tools:'Figma, Miro',
-   art:asset('./motion/library/ink-boat.webp'),width:1024,height:1024,alt:'A small boat glides between two banks in a canal ink study.'},
-  {name:'Prototype',title:'From a photo to a meal',project:'LIMIPLAY',
-   story:'Could sorting a photo feel like feeding a little companion? I printed a phone case and wired a controller so I could try the buttons in my hands and see Pixiu respond on a small display.',
-   methods:'Form studies, physical models, hardware prototyping',tools:'Blender, Figma, creative coding',
-   art:asset('./motion/library/play-bench.webp'),width:932,height:740,alt:'LIMIPLAY’s printed controls and display connected to a breadboard.'},
-  {name:'Interaction',title:'A way to ask for a pause',project:'Momora',
-   story:'It can be hard to speak up during an examination. I designed a screen that lets a patient ask for a pause and show what she needs without having to find the words.',
-   methods:'Interface design, real-time feedback, interaction flows',tools:'TouchDesigner, Max/MSP, Figma',
-   art:asset('./motion/originals/screen-pause.webp'),width:402,height:874,alt:'Momora’s interface for asking to pause during a visit.'}
+  {name:'Research',title:'What does rowing add?',project:'Flowing Ink Resonator',
+   story:'In our pilot, six people shaped the same sounds by rowing and by pressing keys. They described feeling more immersed when rowing. Keys made it easier to repeat a sound.',
+   methods:'Paired trials, interviews, thematic analysis',tools:'TouchDesigner, Max/MSP, MIDI keyboard',
+   art:asset('./motion/skills/rowing-and-keys.jpg'),width:761,height:670,
+   alt:'Two setups from our study. A participant faces the canal projection, then uses a keyboard to control the same sounds.'},
+  {name:'Prototype',title:'A controller for my phone',project:'LIMIPLAY',
+   story:'I printed the case and wired the joystick, dial and button to a breadboard. Then I programmed the tiny screen above the controls to animate Pixiu, my pixel companion.',
+   methods:'3D printing, circuit assembly, firmware',tools:'ESP32-C6, Arduino, TFT display',
+   art:asset('./motion/library/play-bench.webp'),width:932,height:740,
+   alt:'Two printed LIMIPLAY cases, with a joystick, dial and button wired up on my workbench.'},
+  {name:'Interaction',title:'Who’s speaking?',project:'WonderMates',
+   story:'I paired each line with a gesture. Star swivels as it imagines a train track. Wizard backs up and turns to explain the hook.',
+   methods:'Motion design, turn-taking, projection mapping',tools:'Overhead camera, projector, two wheeled robots',
+   art:asset('./motion/skills/wondermates-turns.jpg'),film:asset('./motion/skills/wondermates-turns.mp4'),
+   width:1280,height:720,alt:'Star, in yellow, swivels. Wizard, in blue, backs away and turns. The projected line follows the speaker.'}
 ];
+
+// Original tabletop take, frames 258–408 at 30 fps. The dialogue comes from
+// the simultaneous projection recording. Wizard starts at source frame 334.
+function RobotTrial({R,item,active}){
+  const h=R.createElement;
+  const film=R.useRef(null);
+  const [speaker,setSpeaker]=R.useState(0);
+  const [failed,setFailed]=R.useState(false);
+  R.useEffect(()=>{
+    const el=film.current;
+    if(!el||!active||failed)return;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pause=()=>{if(reduced.matches||document.hidden)el.pause()};
+    if(!reduced.matches&&!document.hidden)el.play().catch(()=>{});
+    reduced.addEventListener('change',pause);
+    document.addEventListener('visibilitychange',pause);
+    return ()=>{
+      reduced.removeEventListener('change',pause);
+      document.removeEventListener('visibilitychange',pause);
+      el.pause();
+    };
+  },[active,failed]);
+  const sync=e=>setSpeaker(e.currentTarget.currentTime<(334-258)/30?0:1);
+  const line=(id,name,words)=>h('span',{'data-speaking':!failed&&speaker===id},h('b',null,name),h('span',null,words));
+  return h('figure',{className:'robot-trial'},
+    failed?h('img',{src:item.art,width:item.width,height:item.height,alt:item.alt}):
+      h('video',{ref:film,src:item.film,poster:item.art,width:item.width,height:item.height,
+        playsInline:true,preload:'auto',muted:true,controls:true,tabIndex:0,
+        'aria-label':item.alt,onTimeUpdate:sync,onSeeked:sync,onError:()=>setFailed(true)}),
+    h('figcaption',null,
+      line(0,'Star','It looks like a little train track!'),
+      line(1,'Wizard','I think the hook helps you start at an edge.')));
+}
 const names={about:'About',skills:'Skills',contact:'Contact'};
 function rotary(h){
   return h('svg',{className:'note-dial',viewBox:'0 0 340 156','aria-hidden':true,fill:'none',stroke:'currentColor',strokeWidth:2},
@@ -84,7 +120,8 @@ function StudioNote({R,profile,archive,catalog,id,width,height,current,select,ac
       h('div',{className:'note-page',role:'tabpanel',tabIndex:0,id:uid+'-panel','aria-labelledby':uid+'-tab'+current},
         h('div',{className:'note-focus',key:current,'data-track':current},
           box('note-story',h('small',null,item.project),h('h2',null,item.title),p(item.story)),
-          h('figure',null,h('img',{src:item.art,width:item.width,height:item.height,alt:item.alt}))),
+          item.film?h(RobotTrial,{R,item,active}):
+            h('figure',null,h('img',{src:item.art,width:item.width,height:item.height,alt:item.alt}))),
         h('dl',null,field('Methods',item.methods),field('Tools',item.tools))),
       flat&&details('All skills & tools',...catalog.map(t=>h('article',{key:t.no},h('h2',null,t.title),p(t.desc),h('dl',null,...t.rows.map(r=>field(r.k,r.v)))))));
   }
