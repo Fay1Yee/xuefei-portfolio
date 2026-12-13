@@ -1,0 +1,78 @@
+.os-study {
+  box-sizing: border-box;
+  position: relative;
+  container-type: inline-size;
+  margin: 18px 0 22px;
+  border: 1px solid #cad8de;
+  background: white;
+  font: 13px/1.4 Arial, sans-serif;
+  color: #1c2a32;
+  text-align: left;
+}
+.os-study * { box-sizing: border-box }
+.os-study .os-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 15px;
+  margin: 0 16px;
+  padding: 13px 0 8px;
+}
+.os-study .os-head strong { font: bold 16px/1.35 Arial, sans-serif }
+.os-study .os-head span { font: 12px/1.4 "Anonymous Pro", monospace; color: #516571 }
+.os-study .os-frame {
+  display: block;
+  margin: auto;
+  width: 100%;
+  max-height: 338px;
+  object-fit: contain;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.os-study .os-message {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: max-content;
+  max-width: 92%;
+  transform: translate(-50%,-50%);
+  background: #fff;
+  color: #364b55;
+  text-align: center;
+  pointer-events: none;
+}
+.os-study .os-select,
+.os-study .os-transport { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 14px 0 }
+.os-study .os-transport { gap: 12px; margin-top: 7px }
+.os-study button {
+  min-width: 60px;
+  min-height: 36px;
+  padding: 5px 14px;
+  margin: 0;
+  background: #fff;
+  border: 1px solid #bacbd5;
+  border-radius: 0;
+  color: #1b303b;
+  cursor: pointer;
+  font: 13px/1.25 "Anonymous Pro", monospace;
+  box-shadow: none;
+}
+.os-study .os-select button[aria-pressed="true"] { background: #d9f3fe; border-color: #628b9d; color: #0f303d }
+.os-study .os-transport button { min-width: 60px; padding: 0; border: 0; text-decoration: underline; text-underline-offset: 3px }
+.os-study button:hover { color: #0c4963; border-color: #4d7d91 }
+.os-study input[type=range] {
+  flex: 1; width: 0; min-width: 0; margin: 0;
+  background: transparent; height: 38px;
+  cursor: ew-resize; accent-color: #365b6d;
+}
+.os-study :is(button,input):focus-visible { outline: 2px solid #206388; outline-offset: 2px }
+.os-study .os-notes { margin: 2px 16px 14px; color: #425a65; font: 13px/1.5 Arial,sans-serif }
+@container (max-width: 420px) {
+  .os-study .os-head { flex-direction: column-reverse; gap: 4px; margin: 0 11px }
+  .os-study .os-select, .os-study .os-transport { margin-inline: 10px; gap: 6px }
+  .os-study .os-select button { flex: 1; min-width: 0; min-height: 40px; padding: 4px 6px }
+  .os-study .os-notes { margin-inline: 12px; font-size: 12px }
+}
