@@ -1,5 +1,6 @@
-import {ChapterStory,useChapterScroll,headings} from './scroll.js?build=folio17';
-import {useUnfold,TrialFilm} from './reveal.js?build=folio17';
+import {hasOriginals,independentPages,useJourneyFilm} from './independent.js?build=original18';
+import {ChapterStory,useChapterScroll,headings} from './scroll.js?build=original18';
+import {useUnfold,TrialFilm} from './reveal.js?build=original18';
 // The chapter index belongs to the published file. Studies follow their board.
 const studyChapter = {'flowing-ink':'04',wondermates:'03',wisp:'05'};
 
@@ -63,8 +64,11 @@ export function ReaderPages({React,project,readable,enlarge,titleRef,InkStudy,Ob
   }
 
   const cover=React.useRef(null);
-  useUnfold(React,cover,slug,readable,flat);
+  const standalone=hasOriginals(slug);
+  useUnfold(React,cover,standalone?null:slug,readable,flat);
+  useJourneyFilm(React,cover,slug,readable);
   useChapterScroll(React,cover,slug,flat);
+  if(standalone)return independentPages({React,project,cover,titleRef,enlarge});
   const pages=chapters.map((chapter,index)=>h('section',{
       key:chapter.number, ref:index===0?cover:undefined, id:'chapter-'+slug+'-'+index,
       'data-chapter':index,'data-volume':slug, className:index?'reading-chapter body-chapter':'reading-chapter'

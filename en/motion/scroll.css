@@ -5,9 +5,7 @@
   --face:#182833;--tone:#315c70;--sheet:#fcfaf6;--margin:clamp(20px,4.8cqw,68px);
   --gap:clamp(20px,4cqw,64px);--scale:clamp(14.5px,1.76cqw,19px);
 }
-.reading-chapter[data-volume=momora]{--sheet:#fff8f8;--face:#38212d;--tone:#ab2453}
 .reading-chapter[data-volume=flowing-ink]{--sheet:#080c0a;--face:#fff9ee;--tone:#e4c080}
-.reading-chapter[data-volume=nio]{--sheet:#e8f4f2;--face:#102831;--tone:#00695e}
 .reading-chapter[data-volume=wondermates]{--sheet:#fff2cd;--face:#31241f;--tone:#ad331b}
 .reading-chapter[data-volume=wisp]{--sheet:#08110c;--face:#f3fff1;--tone:#b4f961}
 .reading-chapter[data-volume=felo]{--sheet:#faf8ed;--face:#1f3530;--tone:#89501a}
@@ -134,78 +132,8 @@
 .folio .installation .original {grid-column:1/11;grid-row:1;transform-origin:left;transform:scale(calc(.98 - .14 * var(--drift)))}
 .folio .installation .narration {grid-column:8/-1;grid-row:1;align-self:end;background:var(--sheet);padding:3cqw 0 0 3cqw;transform:translateY(calc(5cqw + 6 * var(--dx)))}
 
-/* Momora. A care path opens like a fan of notes and climbs the two floors. */
-[data-volume=momora][data-chapter="3"].reading-chapter.body-chapter{--sheet:#cf6086;--tone:#fff6ee;--face:white}
-.folio .threshold{grid-template-columns:1fr 34%;gap:6%;padding-inline:2%}
-.folio .threshold .questions .original{margin-top:3cqw;transform:translateX(calc(6 * var(--arrival)))}
-.folio .threshold .door{transform:translateY(calc(-4 * var(--dx)))}
-.folio .care {grid-template-columns:54% 1fr;gap:5%}
-.folio .care .original {transform:translateX(calc(-9 * var(--arrival))) rotate(calc(-3deg * var(--drift)))}
-.folio .private .small {margin-top:2.8cqw;color:var(--tone)}
-.folio .handover {width:77%;margin-left:auto}
-.folio .handover .original{transform-origin:right;transform:scale(calc(1 - .22 * var(--start)))}
-.folio .care-sketch{grid-template-columns:1fr 43%;align-items:start;gap:8%}
-.folio .care-sketch .original,.folio .pause .original{mix-blend-mode:lighten}
-.folio .diary .original{width:77%;transform:translateX(calc(10 * var(--dx)))}
-.folio .sharing .original{width:65%;transform:rotate(calc(9deg * var(--drift)))}
-.folio .pause{grid-template-columns:37% 1fr}
-.folio .pause .original{transform:translateX(calc(6 * var(--arrival)))}
-.folio .paper-trail{grid-template-columns:34% 1fr;gap:3%;margin-block:6cqw}
-.folio .fan,.folio .duet {display:flex;align-items:center;justify-content:center;gap:1.15cqw}
-.folio .fan .original,.folio .duet .original{margin:0!important;border-radius:11% / 5%;overflow:hidden;box-shadow:0 6px 26px #6c1b3718}
-.folio .fan .original{width:30%;transform-origin:50% 96%}
-.folio .fan .original:first-child {transform:translateX(calc(13 * var(--arrival))) rotate(calc(-3deg - 13deg * var(--start)))}
-.folio .fan .original:nth-child(2){transform:translateY(calc(-2cqw + var(--dx) * 3))}
-.folio .fan .original:last-child{transform:translateX(calc(-13 * var(--arrival))) rotate(calc(3deg + 13deg * var(--start)))}
-.folio .hospital {grid-template-columns:1fr 47%;gap:9%;margin-top:9cqw}
-.folio .duet .original{width:44%}
-.folio .voice-memo{transform:translateY(calc(4 * var(--dx)))}
-.folio .arrival .original{transform:translateY(calc(-3 * var(--dx)))}
-.folio .floors{grid-template-columns:49% 1fr;gap:4%;padding-block:2cqw 4cqw}
-.folio .floors .annotation {color:var(--tone);font-size:clamp(24px,4.6cqw,65px)!important;letter-spacing:-.06em}
-.folio .downstairs {margin-top:10cqw;transform:translateY(calc(-6 * var(--dx)))}
-.folio .upstairs {transform:translateY(calc(5 * var(--dx)))}
-.folio .wayfinding {grid-template-columns:41% 1fr;align-items:start;gap:8%}
-.folio .walk {margin-top:4cqw}
-.folio .signs .original{margin-top:2em}
-
-/* NIO. Narrow stretches of road expand into two offset journey maps. */
-.reading-chapter.body-chapter[data-volume=nio]:is([data-chapter="2"],[data-chapter="4"]){--sheet:#102831;--face:#edf9fb;--tone:#88e2d6}
-.folio .altitude{grid-template-columns:45% 1fr}
-.folio .horizon{transform:translateX(calc(8 * var(--arrival)))}
-.folio .priorities{grid-template-columns:27% 21% 1fr;gap:3.2%;margin-top:6cqw}
-.folio .stat .verse,.folio .drive .verse {font-size:clamp(45px,8.5cqw,112px)!important;letter-spacing:-.08em!important;color:var(--tone)!important}
-.folio .routes{gap:5cqw;padding-block:1cqw}
-.folio .journey {display:grid;grid-template-columns:27% 1fr;align-items:center;gap:1.6cqw 4cqw}
-.folio .journey-graphic {grid-column:2;grid-row:1}
-.folio .journey .duration{grid-column:2}
-.folio .journey .duration .voice{max-width:52ch}
-.folio .journey:last-child {grid-template-columns:1fr 27%}
-.folio .journey:last-child :is(.journey-graphic,.duration){grid-column:1}
-.folio .journey:first-child .journey-graphic{transform:translateX(calc(-6 * var(--dx)))}
-.folio .journey:last-child .journey-graphic{transform:translateX(calc(6 * var(--dx)))}
-.folio .minutes{grid-column:1;grid-row:1;display:flex;align-items:baseline;justify-content:center;gap:1cqw}
-.folio .minutes strong{font:480 clamp(62px,14cqw,176px)/1 'Instrument Sans',sans-serif;letter-spacing:-.085em}
-.folio .minutes .annotation{font-size:clamp(16px,2.55cqw,34px)!important}
-.folio .journey:last-child .minutes{grid-column:2;color:var(--tone)}
-.folio .windshield {grid-template-columns:1.1fr 1fr;gap:2.8cqw;align-items:start}
-.folio .windshield .original{border-radius:1cqw;box-shadow:0 12px 30px #142e3a16}
-.folio .city .original{transform-origin:0 0;transform:translateY(calc(2 * var(--dx))) scale(calc(1 + .39 * var(--start)));z-index:2}
-.folio .terrain{margin-top:6cqw;transform:translateY(calc(14 * var(--arrival)))}
-.folio .terrain .original{margin-top:2.5cqw}
-.folio .nomi{margin-block:7cqw 2cqw}
-.folio .nomi .narration,.folio .bands .narration,.folio .specimen .narration {display:grid;grid-template-columns:46% 1fr;gap:4%;align-items:center}
-.folio .waypoints {display:flex;justify-content:space-between}
-.folio .stop{width:15%;text-align:center}
-.folio .stop .original {clip-path:circle(48%);transform:rotate(calc(17deg * var(--drift)))}
-.folio .stop .annotation{margin-top:.6em}
-.folio .stop:nth-child(even){transform:translateY(calc(7 * var(--arrival)))}
-.folio .stop:first-child{transform:translateX(calc(14 * var(--arrival)))}
-.folio .stop:last-child{transform:translateX(calc(-14 * var(--arrival)))}
-.folio .charging {grid-template-columns:32% 1fr;gap:6%}
-.folio .pod {grid-template-columns:56% 1fr;align-items:start}
-.folio .mechanism{margin-top:5cqw}
-.folio .mountains .original{transform:translateY(calc(-5 * var(--arrival)))}
+.folio .drive .verse {font-size:clamp(45px,8.5cqw,112px)!important;letter-spacing:-.08em!important;color:var(--tone)!important}
+.folio .bands .narration,.folio .specimen .narration {display:grid;grid-template-columns:46% 1fr;gap:4%;align-items:center}
 
 /* WonderMates is arranged like objects and replies on the tabletop. */
 .reading-chapter.body-chapter[data-volume=wondermates][data-chapter="3"]{--sheet:#ffe080}
@@ -357,13 +285,6 @@
   .folio .corpus .archive-words{max-width:35ch}
   .folio .collection {grid-template-columns:calc(39% - 13% * var(--unfold)) 1fr;min-height:min(42cqw,390px)}
   .folio .collection .library{max-width:540px}
-  .folio .paper-trail {grid-template-columns:calc(43% - 17% * var(--unfold)) 1fr;min-height:42cqw}
-  .folio .nomi .waypoints{padding-inline:calc(9% * (1 - var(--unfold)));min-height:16cqw}
-  .folio .nomi .stop:first-child{transform:translateX(calc(6 * var(--arrival)))}
-  .folio .nomi .stop:last-child{transform:translateX(calc(-6 * var(--arrival)))}
-  .folio .routes .journey{grid-template-columns:calc(36% - 13% * var(--unfold)) 1fr}
-  .folio .routes .journey:last-child{grid-template-columns:1fr calc(23% + 13% * var(--unfold))}
-  .folio .routes {min-height:59cqw}
   .folio .tabletop{grid-template-columns:calc(41% - 14% * var(--unfold)) 1fr;min-height:47cqw}
   .folio .tabletop .star .original {transform:rotate(calc(-5deg * var(--drift))) translateX(calc(4 * var(--arrival)))}
   .folio .rules {grid-template-columns:calc(50% - 9% * var(--unfold)) 1fr;min-height:54cqw}
@@ -399,7 +320,7 @@
   .reading-scroll .reading-chapter.body-chapter{padding-bottom:9cqw!important}
   .body-chapter .chapter-sign .source-print .reading-image{width:32px!important}
   .body-chapter .chapter-sign .source-print figcaption {font-size:11.5px!important}
-  .folio .compose:is(.pilot,.care,.paper-trail,.routes,.altitude,.windshield,.duologue,.parts,.wizard,.arena,.grip,.bench,.enclosure,.passageway,.fabric,.pressure,.guardian,.cook,.workbench,.printer,.tear,.ticket,.compose-colour,.smart-back,.crossing,.sound-score,.circuit,.colour-ribbon,.installation,.charging,.pod){grid-template-columns:minmax(0,1fr)}
+  .folio .compose:is(.pilot,.duologue,.parts,.wizard,.arena,.grip,.bench,.enclosure,.passageway,.fabric,.pressure,.guardian,.cook,.workbench,.printer,.tear,.ticket,.compose-colour,.smart-back,.crossing,.sound-score,.circuit,.colour-ribbon,.installation){grid-template-columns:minmax(0,1fr)}
   .folio .tributary{grid-template-columns:1fr 38%;margin-inline:0}
   .folio .tributary .lead .verse {font-size:clamp(34px,9.6cqw,55px)!important}
   .folio .recollection .voice{font-size:15px!important}
@@ -408,11 +329,10 @@
   .folio .corpus .archive-words{grid-area:1/1/2/-1}
   .folio .readings{gap:3cqw}
   .folio .collection{grid-template-columns:1fr}
-  .folio .inventory,.folio .stat {display:grid;grid-template-columns:35% 1fr;align-items:center;gap:4cqw}
+  .folio .inventory {display:grid;grid-template-columns:35% 1fr;align-items:center;gap:4cqw}
   .folio .collection .inventory .verse{font-size:17cqw!important;line-height:.95!important}
-  .folio .priorities .stat .verse{font-size:12cqw!important}
   .folio .pressure .drive .verse{font-size:17cqw!important}
-  .folio .inventory .voice,.folio .stat .voice{margin:0!important}
+  .folio .inventory .voice{margin:0!important}
   .folio .projection-plan {grid-template-columns:41% 1fr;width:100%}
   .folio .projection-plan .verse{font-size:25px!important}
   .folio .crossing{gap:1em}
@@ -429,48 +349,7 @@
   .folio .installation{margin-block:12cqw 1cqw}
   .folio .installation .original,.folio .installation .narration{grid-area:auto;transform:none;padding:0}
   .folio .installation .narration {margin:0!important;width:89%;margin-left:auto!important}
-  .folio .threshold{padding:0;grid-template-columns:1fr 37%}
-  .folio .threshold .questions .original{margin-top:2em}
-  .folio .threshold .door .small .verse{font-size:19px!important}
-  .folio .care .private{display:grid;gap:4cqw}
-  .folio .private .small{margin:0}
-  .folio .handover{width:100%}
-  .folio .care-sketch{grid-template-columns:1.08fr 1fr}
-  .folio .care-sketch .original{width:90%}
-  .folio .pause{grid-template-columns:1fr}
-  .folio .pause .original{width:85%;margin-left:auto}
-  .folio .hospital {grid-template-columns:1fr;gap:7cqw}
-  .folio .hospital .voice-memo {display:grid;grid-template-columns:49% 1fr;gap:5%;align-items:center}
-  .folio .hospital .arrival .original{width:76%}
-  .folio .fan {justify-content:space-around}
-  .folio .fan .original{width:31%}
-  .folio .floors{grid-template-columns:1fr}
-  .folio .floors > div{width:86%}
-  .folio .floors .annotation{font-size:28px!important}
-  .folio .upstairs{margin-left:auto}
-  .folio .downstairs{margin-top:0}
-  .folio .wayfinding{grid-template-columns:1fr}
-  .folio .wayfinding .walk{margin:0}
-  .folio .wayfinding .signs{display:flex;flex-direction:column-reverse;gap:15px}
-  .folio .altitude .horizon{width:92%;margin-left:auto}
-  .folio .priorities{grid-template-columns:33% 1fr}
-  .folio .priorities .stat {grid-column:1/-1}
-  .folio .journey,.folio .journey:last-child{grid-template-columns:24% minmax(0,1fr)}
-  .folio .journey:last-child{grid-template-columns:minmax(0,1fr) 24%}
-  .folio .journey .duration,.folio .journey:last-child .duration{grid-column:1/-1;max-width:35ch}
-  .folio .journey .journey-graphic{transform:translateX(calc(2 * var(--dx)))}
-  .folio .journey:last-child .duration{margin-left:auto;text-align:right}
-  .folio .minutes{display:block;text-align:center}
-  .folio .minutes strong{font-size:15cqw}
-  .folio .windshield{gap:6cqw}
-  .folio .city .original{transform:scale(calc(1 - .21 * var(--start)))}
-  .folio .terrain{margin:0;display:flex;flex-direction:column-reverse;gap:1em;transform:translateY(calc(4 * var(--arrival)))}
-  .folio .terrain .original{transform:scale(calc(1 - .18 * var(--start)));transform-origin:right}
-  .folio .nomi .narration,.folio .bands .narration{display:block}
-  .folio .stop{width:18%}
-  .folio .stop .annotation{font-size:clamp(10px,2.8cqw,13px)!important;letter-spacing:-.025em}
-  .folio .stop:first-child,.folio .stop:last-child{transform:none}
-  .folio .mechanism{margin:0}.folio .mountains{width:78%;margin:3cqw 0 0 auto}
+  .folio .bands .narration{display:block}
   .folio .specimen{grid-template-columns:31% 1fr}
   .folio .duologue .two-voices{display:flex;flex-direction:column-reverse;gap:12px}
   .folio .parts .base{display:grid;grid-template-columns:52% 1fr;gap:5cqw;align-items:center}
@@ -545,10 +424,6 @@
      and alignment of the artwork inside its own reserved area. */
   .folio .corpus{grid-template-columns:calc(44% + 12% * var(--unfold)) 1fr;align-items:center}
   .folio .corpus .readings{min-height:48cqw;align-content:center}
-  .folio .fan {min-height:59cqw;gap:calc(3cqw * var(--unfold));justify-content:center}
-  .folio .fan .original {width:calc(25% + 5% * var(--unfold))}
-  .folio .routes .journey{grid-template-columns:calc(32% - 10% * var(--unfold)) minmax(0,1fr);grid-template-rows:23cqw auto}
-  .folio .routes .journey:last-child{grid-template-columns:minmax(0,1fr) calc(22% + 10% * var(--unfold))}
   .folio .tabletop .star{width:100%}
   .folio .tabletop .star .original{width:calc(73% + 23% * var(--unfold));margin-inline:auto 0}
   .folio .rules .handheld{width:calc(76% + 20% * var(--unfold));margin-inline:auto}
@@ -564,12 +439,7 @@
 
 }
 @container paper (max-width:375px){
-  .folio .threshold{grid-template-columns:1fr}
-  .folio .threshold .questions .original{margin-top:1em}
-  .folio .threshold .door{display:grid;grid-template-columns:36% 1fr;gap:5cqw;align-items:center;transform:none}
-  .folio .threshold .door .narration{margin-top:0}
   .folio .corpus .quantity strong{font-size:25px}
-  .folio .stop .annotation{font-size:9.5px!important}
 }
 @media(prefers-reduced-motion:reduce){
   .folio .compose{--start:0!important;--drift:0!important;--finish:0!important;--unfold:.5!important}

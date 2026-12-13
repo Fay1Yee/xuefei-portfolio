@@ -1,31 +1,5 @@
 // [x, y, width, height, heading, text, alt] on the current 1684px-wide chapter artwork.
 export const sequences = {
-  'momora': {
-    '02': [
-      [647, 122, 277, 267, "An open door", "At the clinic, an open door meant that another patient could walk in during an examination.", "Clinic floor plan marking the open consulting room and corridor."],
-      [1174, 90, 491, 186, "Two kinds of pressure", "Patients worried about judgement. Clinicians had little time to explain. Questions could go unasked on both sides.", "Patient and doctor accounts of a difficult conversation."],
-    ],
-    '03': [
-      [23, 190, 549, 372, "Before the conversation", "A patient can arrive with a question and still find it difficult to say out loud.", "Illustrated patient journey from concern to the start of a consultation."],
-      [1070, 191, 600, 250, "Notes she controls", "I gave the patient a place to prepare privately, then choose which notes enter the conversation.", "Momora’s three stages and the notes a patient can show a clinician."],
-    ],
-    '04': [
-      [976, 98, 255, 223, "A private first draft", "She can write down a worry while it’s fresh. At this point, only she can see it.", "A woman writes in her phone beside a locked diary."],
-      [1233, 98, 192, 230, "Choose what to show", "Symptoms and questions are separate choices. The diary stays private even when she shares both.", "A hand selects symptoms and questions for a visit."],
-      [1222, 373, 415, 205, "A way to pause", "She can hold up the screen or ask aloud. She and the clinician agree on what happens next.", "The patient shows a pause request to her clinician."],
-    ],
-    '05': [
-      [836, 96, 296, 205, "Keeping a choice", "I tested what happened when a patient chose to share only questions. The prototype remembered that choice.", "Preparing for the visit, reviewing the summary and choosing which notes to share."],
-      [737, 342, 196, 205, "What did we agree?", "With permission, the patient can record the visit and replay the explanation afterwards.", "Recording and playback screens from the Momora prototype."],
-      [1282, 84, 364, 455, "Finding the next room", "I brought the same guidance into the corridor. A sign on the phone points towards Room 1.", "A hand holds a phone showing Room 1 over the hospital corridor."],
-    ],
-    '06': [
-      [321, 325, 483, 255, "From reception", "On the first floor, the route starts at check-in and leads past reception to the lift.", "First-floor model with the route to the lift marked in pink."],
-      [427, 109, 377, 214, "To the waiting area", "Upstairs, signs at the junction and the door help patients find the room and check where to wait.", "Second-floor model showing the corridor and examination rooms."],
-      [1239, 82, 287, 91, "Walking it through", "Two women and a healthcare worker tried the walkthrough. Their feedback supported gentle wording and clearer explanations of terms.", "Two people trying the phone interface during the walkthroughs."],
-      [853, 118, 333, 142, "Checking the details", "In a separate written review, two clinicians flagged the need to clarify directions and confirm medication details.", "Directional sign to Rooms 1 and 2 and the examination room."],
-    ],
-  },
   'flowing-ink': {
     '02': [
       [28, 87, 184, 235, "A sound I remember", "I grew up beside a canal in Changzhou. When I think of the water, I hear boats and birds.", "A map of the Grand Canal, with a tributary picked out in white."],
@@ -45,27 +19,6 @@ export const sequences = {
       [692, 166, 190, 258, "At the keyboard", "Each of the six participants tried both versions of the same sound events.", "A participant controls the projected scene with a keyboard."],
       [887, 166, 189, 258, "In the scene", "The second setup gave the same participants room to row, pull and stand still in front of the projection.", "A participant moves in front of the projection."],
       [1104, 68, 541, 303, "On the gallery wall", "At the exhibition, one visitor could steer the journey while others watched the same stretch of water.", "A visitor faces the projected ink landscape with the bow of a boat in the foreground."],
-    ],
-  },
-  'nio': {
-    '02': [
-      [32, 473, 403, 108, "Planning a mountain drive", "On the Sichuan–Tibet route, I looked at how drivers plan energy stops and where they can rest.", "Three reference images showing a lounge, a roadside station and a dashboard screen."],
-      [465, 305, 196, 238, "How far to go", "Distance to the next charging or swap station led the list of route priorities, ahead of queue length.", "Route priorities chart showing distance at 46%, queues at 17% and signal coverage at 14%."],
-      [869, 304, 391, 238, "Room to rest", "In the survey, 47% preferred a stop that prioritises charging or swapping and offers a simple place to rest.", "A circular chart of swap and rest value beside four service preferences."],
-    ],
-    '03': [
-      [437, 429, 408, 137, "A queue on arrival", "The nearer station is a 12-minute drive away. A 24-minute queue makes the stop longer than it looks.", "Three white cars queue at a swap station in a drawing of the original journey."],
-      [848, 429, 408, 137, "A choice before arrival", "In the dashboard example, driving 16 minutes to a station with a four-minute wait saves 16 minutes overall.", "A single white car follows a highlighted route to an alternative station."],
-    ],
-    '04': [
-      [8, 89, 520, 305, "A decision on the map", "I put the drive and the queue side by side, so the driver can compare total time before changing course.", "An in-car map compares wait times and the drive to two swap stations."],
-      [543, 107, 540, 295, "Back on the road", "Once the driver chooses a stop, the route sits alongside speed and a view of the terrain ahead.", "An in-car display with a mountain road, speed and the next station."],
-      [552, 439, 523, 86, "A face for each place", "I gave NOMI five expressions with colours and motifs drawn from stops between West Lake and Lhasa.", "Five round NOMI faces for West Lake, Kangding, Litang, Nyingchi and Lhasa."],
-    ],
-    '05': [
-      [13, 91, 516, 177, "When the queue grows", "I proposed adding a temporary battery rack to increase swap capacity during periods of peak demand.", "A queue at the station and a diagram of an expansion pod sliding into place."],
-      [15, 319, 548, 245, "How the pod connects", "Guide rails line up the compartments so the station’s stacker can reach the extra battery racks.", "Two cutaway station drawings flank a detail of the alignment and electrical connection."],
-      [1365, 47, 307, 240, "A station in context", "The proposed station uses its exterior display to share regional motifs and stories with travellers during a stop.", "A station rendering set against snow-covered mountains on the Sichuan–Tibet route."],
     ],
   },
   'wondermates': {

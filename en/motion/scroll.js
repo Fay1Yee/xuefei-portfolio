@@ -1,10 +1,8 @@
-import {sequences} from './details.js?build=folio17';
-import {artwork} from './artwork.js?build=folio17';
+import {sequences} from './details.js?build=original18';
+import {artwork} from './artwork.js?build=original18';
 
 export const headings = {
-  momora:['Clinic observations','Patient notes','A consultation','Prototype','Two floors of care'],
   'flowing-ink':['Changzhou','The archive','Along the water','From pilot to exhibition'],
-  nio:['On the Sichuan–Tibet route','Choosing a station','In the car','At the station'],
   wondermates:['Imaginary companions','A kit of parts','The shared table','Two tabletop trials'],
   wisp:['The proposed game','Simulation','HALO in the hand','Engineering studies','Physical trials'],
   felo:['The shared shell','Access at home','Materials','Prototype in use'],
@@ -77,39 +75,6 @@ export function ChapterStory({React,slug,part,image}) {
             box('voices',tag('Exploratory pilot'),title('Six people, two ways to play'),text(0),text(1))),
           row('installation',art(2),note(2,'feature'))
         ];
-      case 'momora-02':
-        return [row('threshold',box('questions',note(0,'lead'),art(1)),box('door',art(0),note(1,'small')))];
-      case 'momora-03':
-        return [row('care',art(0),box('private',note(0,'feature'),note(1,'small'))),row('handover',art(1))];
-      case 'momora-04':
-        return [row('care-sketch',box('diary',art(0),note(0)),box('sharing',note(1),art(1))),
-          row('pause',note(2,'lead'),art(2))];
-      case 'momora-05': {
-        const screens=['Visit summary','Choose what to share','Ask for a pause','Record with consent','Replay the visit'];
-        const screen=i=>photo('notes-'+i,screens[i],'phone-note');
-        return [row('paper-trail',note(0,'feature'),box('fan',screen(0),screen(1),screen(2))),
-          row('hospital',box('voice-memo',box('duet',screen(3),screen(4)),note(1,'small')),
-            box('arrival',art(2),note(2)))];
-      }
-      case 'momora-06':
-        return [row('floors',box('downstairs',tag('1F'),art(0),note(0)),box('upstairs',tag('2F'),art(1),note(1))),
-          row('wayfinding',box('walk',art(2),note(2,'small')),box('signs',note(3,'small'),art(3)))];
-      case 'nio-02':
-        return [row('altitude',title('How far to the next stop?','wide-title'),box('horizon',art(0),text(0))),
-          row('priorities',box('stat',title('46%'),text(1)),art(1),box('rest',art(2),text(2)))];
-      case 'nio-03':
-        return [row('routes',...frames.map((f,i)=>box('journey',box('journey-graphic',art(i)),
-          box('minutes',h('strong',null,i?'20':'36'),tag('min')),box('duration',tag(i?'16 min driving + 4 min waiting':'12 min driving + 24 min waiting'),text(i)))))];
-      case 'nio-04': {
-        const places=['West Lake','Kangding','Litang','Nyingchi','Lhasa'];
-        return [row('windshield',box('city',photo('nio-city',frames[0][6]),note(0)),
-          box('terrain',note(1),photo('nio-route',frames[1][6]))),
-          row('nomi',note(2,'feature'),box('waypoints',...places.map(place=>box('stop',
-            photo(place.toLowerCase().replace(' ','-'),place+' NOMI expression'),tag(place)))))];
-      }
-      case 'nio-05':
-        return [row('charging',note(0,'feature'),art(0)),row('pod',box('mechanism',art(1),note(1,'small')),
-          box('mountains',art(2),note(2,'small')))];
       case 'wondermates-02':
         return [row('specimen',art(0),note(0,'lead')),row('duologue',box('profiles',art(1),note(1)),box('two-voices',note(2),art(2)))];
       case 'wondermates-03':
@@ -187,7 +152,7 @@ function track(root,blocks){
   // Reserve the taller arrangement once at each paper width. Text wrapping
   // in a moving column must not push the next section out from under the reader.
   const flexible=blocks.filter(el=>el.matches(
-    '.paper-trail,.tributary,.corpus,.collection,.routes,.nomi,.tabletop,.rules,.physical,.play-loop,.printer,.bands,.colour-ribbon'));
+    '.care-strip,.clinic-log,.engine,.tributary,.corpus,.collection,.tabletop,.rules,.physical,.play-loop,.printer,.bands,.colour-ribbon'));
   let measuredWidth=-1;
   function reserve(){
     const width=root.hasAttribute('data-flow') ? root.clientWidth : 0;
