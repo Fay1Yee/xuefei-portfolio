@@ -1,3 +1,4 @@
+import {filmButton} from './intro/player.js?build=rack27';
 // One native scroll range, with the unfolded letter as its resting position.
 const reading = .46;
 const bio = 'I study Industrial Design at the China Academy of Art.';
@@ -89,7 +90,7 @@ export function Letter({React, D, entrance, finish, reduced, animate}) {
     h('div',{className:'entrance-track'},h('div',{className:'entrance-viewport'},
       h('header',{className:'entrance-tools'},
         h('span',null,'FAYE ZHOU / 2026'),
-        h('div',null,h('button',{type:'button',onClick:()=>proceed(true)},'View all work ↗'))),
+        h('div',{className:'rack-letter-actions'},filmButton(h,'letter'),h('button',{type:'button',onClick:()=>proceed(true)},'View all work ↗'))),
       h('div',{className:'entrance-copy'},introduction(React,D)),
       h('footer',{className:'entrance-footer'},
         h('button',{className:'entrance-scroll-cue',type:'button',onClick:enter},
