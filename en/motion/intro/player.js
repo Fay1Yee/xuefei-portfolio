@@ -1,3 +1,4 @@
+import {showLayer,hideLayer} from '../navigation.js?build=nav31';
 // One on-demand player shared by the letter, the 3D desk and the flat reader.
 const movie = new URL('./after-hours-720.mp4', import.meta.url).href;
 const original = new URL('./after-hours.mp4', import.meta.url).href;
@@ -51,6 +52,7 @@ function install() {
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
   dialog.addEventListener('keydown',e=>e.stopPropagation());
   dialog.addEventListener('close',()=>{
+    hideLayer('intro');
     delete document.body.dataset.introOpen;
     video.pause();
     video.removeAttribute('src');
@@ -66,6 +68,7 @@ function openFilm(button) {
   if(dialog.open)return;
   opener=button;
   dialog.showModal();
+  if(button)showLayer('intro',()=>dialog.close(),()=>openFilm(button));
   document.body.dataset.introOpen="";
   video.src=movie;
   if(button)video.play().catch(()=>{}); // Native controls remain available if autoplay is blocked.
