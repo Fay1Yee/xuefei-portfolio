@@ -79,7 +79,16 @@ export function field19(i,kit){
         section('wm-lineup',lead('A hat changes the conversation','I compared six characters in a questionnaire about shape, ability and personality. Three of them show how a different headpiece and tool can suggest a different way of looking.'),
           div('wm-trio',mate('Star','Find a detail'),mate('Wizard','Try a change'),mate('Ask','Question an idea'))),
         section('wm-parts',photo('wonder-parts','A hat, tool and wheeled body separated for assembly.'),
-          caption('One body, many roles','The headpiece suggests a point of view. A hand suggests an action. In the proposed editor, a child could pair printable parts with a character profile.'))
+          caption('One body, many roles','The headpiece suggests a point of view. A hand suggests an action. In the proposed editor, a child could pair printable parts with a character profile.')),
+        section('wm-store',heading('In-store concept'),
+          h('ol',null,...[
+            ['choose','Choose a robot','Star beside a pencil and order slip'],
+            ['assemble','Fit the parts','A star and heart plug into the robot'],
+            ['pay','Check and pay','A contactless card and reader'],
+            ['collect','Collect the order','A packed robot with its receipt']
+          ].map(([name,title,alt],index)=>h('li',{key:name},
+            h('img',{className:'study-asset',src:file('wonder-'+name+'.svg'),width:320,height:240,alt,loading:'lazy'}),
+            label((index+1)+'. '+title)))))
       ];
       case 3:return [
         section('wm-bridge',heading('Can a fold make a bridge stronger?'),

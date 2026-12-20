@@ -241,3 +241,7 @@ body .independent-page .trial-wondermates div{max-width:64ch}
     [data-flow] .wm-experiment{grid-template-columns:1fr 1fr;align-items:start}
   }
 }
+
+.independent-page .wm-store ol{list-style:none;padding:0;margin:3cqw 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,45%),1fr));gap:3cqw}
+.independent-page .wm-store li{text-align:center;min-width:0}
+.independent-page .wm-store img.study-asset{width:100%;max-width:190px;height:auto;margin:0 auto 1em}
