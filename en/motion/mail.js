@@ -1,4 +1,4 @@
-import {filmButton} from './intro/player.js?build=rack27';
+import {filmButton} from './intro/player.js?build=rack28';
 // One native scroll range, with the unfolded letter as its resting position.
 const reading = .46;
 const bio = 'I study Industrial Design at the China Academy of Art.';

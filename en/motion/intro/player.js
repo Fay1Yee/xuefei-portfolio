@@ -1,5 +1,6 @@
 // One on-demand player shared by the letter, the 3D desk and the flat reader.
-const movie = new URL('./after-hours.mp4', import.meta.url).href;
+const movie = new URL('./after-hours-720.mp4', import.meta.url).href;
+const original = new URL('./after-hours.mp4', import.meta.url).href;
 const poster = new URL('./after-hours.jpg', import.meta.url).href;
 const captions = new URL('./after-hours.en.vtt', import.meta.url).href;
 const hash = '#after-hours';
@@ -42,7 +43,7 @@ function install() {
   video.poster=poster;
   video.querySelector('track').src=captions;
   const fallback=dialog.querySelector('.rack-film-fallback');
-  fallback.querySelector('a').href=movie;
+  fallback.querySelector('a').href=original;
   video.addEventListener('error',()=>{if(dialog.open && video.hasAttribute('src'))fallback.hidden=false;});
   video.addEventListener('playing',()=>dialog.classList.add('is-playing'));
   video.addEventListener('pause',()=>dialog.classList.remove('is-playing'));
@@ -50,6 +51,7 @@ function install() {
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
   dialog.addEventListener('keydown',e=>e.stopPropagation());
   dialog.addEventListener('close',()=>{
+    delete document.body.dataset.introOpen;
     video.pause();
     video.removeAttribute('src');
     video.load();
@@ -64,6 +66,7 @@ function openFilm(button) {
   if(dialog.open)return;
   opener=button;
   dialog.showModal();
+  document.body.dataset.introOpen="";
   video.src=movie;
   if(button)video.play().catch(()=>{}); // Native controls remain available if autoplay is blocked.
 }
