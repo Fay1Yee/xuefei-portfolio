@@ -25,12 +25,12 @@ export function field19(i,kit){
     ];
   }
   if(project.slug==='flowing-ink'){
-    const paper=project.document;
+    const paper=project.document ?? project.links?.find(link=>link.href?.startsWith("https://doi.org/"));
     switch(i){
       case 0:return [
         section('ink-arrival',identity(),photo('ink-hero','A visitor faces a projected canal scene and a line of verse.','',true),
           div('ink-citation',copy('What might the Grand Canal have sounded like? I built an installation where a stroke of the arms changes the sound and the ink projected around you.'),
-            h('a',{href:paper.href,target:'_blank',rel:'noreferrer'},paper.label+' ↗')))
+            paper && h('a',{href:paper.href,target:'_blank',rel:'noreferrer'},paper.label+' ↗')))
       ];
       case 1:return [
         section('ink-place',photo('ink-boat','An ink boat on a long stretch of canal.'),
