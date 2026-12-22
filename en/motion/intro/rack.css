@@ -102,7 +102,7 @@
   .rack-play:active i{transform:translateY(1px);box-shadow:0 0 0 2px #121212,inset 0 2px #b58711}
   .rack-play:focus-visible,.stage>.nav button:focus-visible,.stage .zoomc button:focus-visible,.site-footer button:focus-visible,.rack-film button:focus-visible{outline:3px solid #138494!important;outline-offset:2px!important}
 
-  /* Four inputs on a single front panel. */
+  /* Five inputs on a single front panel. */
   .stage>.nav .nav__list:not([hidden]){
     position:relative;gap:0!important;padding:0 15px!important;
     background:var(--alloy)!important;overflow:visible!important;
@@ -121,6 +121,7 @@
   }
   .stage>.nav .nav__item[data-nav-id=skills]{--plug:#b072ea}
   .stage>.nav .nav__item[data-nav-id=work]{--plug:#ffdc26}
+  .stage>.nav .nav__item[data-nav-id=shorts]{--plug:#ff8a26}
   .stage>.nav .nav__item[data-nav-id=contact]{--plug:#ff4372}
   .stage>.nav .nav__rule,.stage>.nav .nav__caret{display:none!important}
   .stage>.nav .nav__item .nav__label{
@@ -205,7 +206,7 @@
 .rack-film-fallback a{color:var(--rack-c);text-decoration:underline}
 html:has(.rack-film[open]){overflow:hidden}
 @layer rack{
-  @media(max-width:958px){
+  @media(max-width:1080px){
     .stage>.nav .nav__item{gap:7px!important;padding:9px 10px!important}
     .stage>.nav .nav__item .nav__label{font-size:11px!important}
     .stage>.nav .nav__item:before{width:21px!important;height:21px!important}

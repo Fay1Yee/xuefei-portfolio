@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Shorts — Faye Zhou</title>
+<style>
+@font-face{font-family:Mono;src:url(../scene/fonts/AnonymousPro-Regular.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#141518;color:#fffaf0;font:16px/1.45 system-ui;display:grid;grid-template-rows:64px 1fr;height:100dvh}
+header,main{display:flex;align-items:center}header{justify-content:space-between;border-bottom:1px solid #48494a;padding:0 4vw}header,b,button,small{font:15px Mono,monospace}b,small{color:#ffda40}button{color:inherit;cursor:pointer;background:none;border:none;padding:12px 0}button:hover{color:#ffda40}
+main{gap:4vw;padding:3vh 4vw;min-height:0}aside{width:30%;max-width:390px}h1{font:normal clamp(36px,4.5vw,86px)/1 Georgia;margin:18px 0;letter-spacing:-.04em}p{color:#ccc;max-width:36ch}nav{margin-top:6vh}nav button{display:block;text-align:left;width:100%;border-top:1px solid #474749}button[aria-pressed=true]{color:#ffda40}section{flex:1;height:100%;min-width:0}video{display:block;width:100%;height:100%;border:0;object-fit:contain;background:#090a0c}
+@media(max-width:760px),(max-height:540px){body{display:block}header{height:46px;font-size:12px}main{display:grid;grid-template-rows:64dvh auto;padding:0;gap:0}aside{display:flex;flex-direction:column;width:auto;max-width:none;padding:16px 5vw 24px}section{grid-row:1}nav{order:-1;margin:0 0 10px;display:flex;gap:10px}nav button{font-size:13px}h1{font-size:30px;margin:8px 0}p{font-size:14px;margin:8px 0 16px;max-width:60ch}small{font-size:12px}}
+</style>
+<header>FAYE ZHOU　/　STUDIO SHORTS<button id="exit">Back to studio ×</button></header>
+<main><aside><small></small><h1></h1><p></p><nav aria-label="Xiaohongshu experiments"></nav></aside><section></section></main>
+<script>
+const works=[
+ ['Midnight for Two','3D ANIMATION · FILM','A music box opens onto a table set for two on New Year’s Eve. The last ten seconds of the year unfold in miniature, with cake, candlelight and a letter.','midnight'],
+ ['Words in the Wind','DATA ART · FILM','I wove a year of conversations with an AI into a scarf. Each day has a pair of stars. Listen to the exchange as two voices, with the length of each message setting its pitch.','wind'],
+ ['A Change of Course','WEREAD · AI SKILL · FILM','We built a skill that cuts a year of WeRead highlights into a poem. Each scrap links back to the sentence it came from. The final two lines come from different books. “My younger self / is walking towards me.”','poem']]
+const $=q=>document.querySelector(q)
+function closeStudio(){const d=window.frameElement?.closest('dialog');if(d)d.close();else location.href='../'}
+$('#exit').onclick=closeStudio
+function show(i){
+ const [title,type,copy,id]=works[i]
+ $('small').textContent='XIAOHONGSHU / '+type
+ $('h1').textContent=title
+ $('p').textContent=copy
+ const media=document.createElement('video')
+ media.title=title
+ media.controls=true
+ media.playsInline=true
+ media.poster=id+'.jpg'
+ media.preload='metadata'
+ media.src=id+'.mp4'
+ $('section').replaceChildren(media)
+ document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
+ window.scrollTo(0,0)
+}
+works.forEach(([title],i)=>{const b=document.createElement('button');b.textContent='0'+(i+1)+'  '+title;b.onclick=()=>show(i);$('nav').append(b)})
+show(0)
+</script></html>
