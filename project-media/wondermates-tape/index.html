@@ -15,7 +15,7 @@
 <details hidden id="typing"><summary>改用文字</summary><form class="row" id="typeform"><input id="words" maxlength="400" placeholder="说说你看到了什么" autocomplete="off" aria-label="实验观察"><button type="button" id="silent">先听讨论</button><button class="solid">发送</button></form></details>
 <details hidden id="tools"><summary>研究员工具</summary><nav><button id="cast">投屏窗口</button><button id="share">复制链接</button><button id="submit" hidden>详细记录</button></nav><footer><select id="mode" aria-label="交互模式"><option value="B">B · 双机互相讨论</option><option value="A">A · 双机分别回应</option></select><div class="row"><button id="reset">重新开始</button><button id="save">下载记录</button></div></footer>
 <details><summary>试走记录 <span id="count">0</span></summary><div id="log"></div></details>
-<details><summary>如何试走与投屏</summary><p>成人试走 v0.5。建议使用带麦克风的耳机和桌面 Chrome，开启后说“等一下”可打断，说“继续”可续播。说话时可能有识别延迟，外放回声也可能打断。识别失败时可输入同一句话。模型只读转写文字，看不到实物。慢慢收回尺带。</p><p>小星和小奇由同一个本地语言模型生成。回复可能误解你的意思。追问后的结果须与主动报告分开分析。投屏只显示角色对话，操作者可关麦后手动记录。不要输入身份信息。识别文字仅留在本页内存，下载后由你保管。关麦或离开页面停止识别，十分钟自动关闭。</p></details></details>
+<details><summary>如何试走与投屏</summary><p>成人试走 v0.6。建议使用带麦克风的耳机和桌面 Chrome，开启后说“等一下”可打断，说“继续”可续播。说话时可能有识别延迟，外放回声也可能打断。识别失败时可输入同一句话。模型只读转写文字，看不到实物。慢慢收回尺带。</p><p>先用模型短句或口述片段确认观察，再由本地模型结合前文核对依据。首句字幕、朗读开始和后续核对分别记录。回复可能误解你的意思。追问后的结果须与主动报告分开分析。投屏只显示角色对话，操作者可关麦后手动记录。不要输入身份信息。识别文字仅留在本页内存，下载后由你保管。关麦或离开页面停止识别，十分钟自动关闭。</p></details></details>
 <dialog id="form"><h2>刚才观察到了什么？</h2><small>由操作者填写 · 参与者窗口保持静默</small>
 <label>现场情况<select id="kind"><option value="none">只有想法，或还没有结果</option><option value="single">只有一次观察</option><option value="pair">有两次可比较的记录</option><option value="unclear">没有看清，或存在争议</option></select></label>
 <div id="checks" hidden><label><input type="checkbox" id="length"> 同一把尺，伸出读数相同</label><label><input type="checkbox" id="support"> 支点和起始方向相同，前端均悬空</label><label>前端下垂<select id="result"><option value="?">无法辨认</option><option value="equal">看起来差不多</option><option value="diff">有明显差异</option></select></label></div>
@@ -48,20 +48,21 @@ function stop(){version++;clearTimeout(timer);if(voice&&speech)speech.cancel()}
 function turn(i,t,opening=false,update=false){return {i,t,opening,update}}
 function play(){
  stop();const key=version;
+ if(!seq.length&&generating){$('stage').dataset.s='';state("thinking","");return}
  if(!seq.length){$('stage').dataset.s='';state('wait','双方会一直等。动手或说完后，点击「提供观察」或按空格。');log('等待介入');return}
  const {i,t,opening,update}=seq[0];$('stage').dataset.s=String(i);
  $('who').textContent=names[i]+' → '+(mode==='B'?names[1-i]:'你');$('line').textContent=t;
- state('talk','点击「我要介入」或按空格，可随时打断。');log('开始发言',{角色:names[i],台词:t});
+ markResponse('首句字幕');state('talk','点击「我要介入」或按空格，可随时打断。');log('开始发言',{角色:names[i],台词:t});
  function done(){
  if(key!==version)return;version++;clearTimeout(timer);
  remember(names[i],t);if(opening)said[i]=true;if(update)rev=true;
  log('说完',{角色:names[i],立场:rev?'已修正':'初始',补充:!opening&&i===1});seq.shift();
  if(!seq.length){play();return}
- $('stage').dataset.s='';state('gap','现在也可以介入。');timer=setTimeout(play,1100)
+ $('stage').dataset.s='';state('gap','现在也可以介入。');timer=setTimeout(play,320)
  }
  const ms=Math.max(2700,t.length*155);
  if(voice&&speech){recent=[{t:norm(t),at:performance.now()},...recent.slice(0,2)];let u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.95;u.pitch=i?0.91:1.12;
- u.onend=done;u.onerror=()=>{if(key===version){clearTimeout(timer);log('朗读不可用，转字幕');timer=setTimeout(done,ms)}};
+ u.onstart=()=>{if(key===version)markResponse('首次朗读开始')};u.onend=done;u.onerror=()=>{if(key===version){clearTimeout(timer);log('朗读不可用，转字幕');timer=setTimeout(done,ms)}};
  timer=setTimeout(done,ms+7000);speech.speak(u)
  }else timer=setTimeout(done,ms)
 }
@@ -106,8 +107,20 @@ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 let active=false,rec=null,retry,failures=0,commitTimer,buffer='',pending={},recent=[],idleTimer;
 function norm(s){return s.toLowerCase().replace(/[\s，。！？、,.!？?~～“”]/g,'')}
 let model,modelID='',generating=0,serial=Promise.resolve(),loading=false,thread=[],requestNo=0;
-const field={type:'string',enum:['未知','相同','不同']};
-const outputSchema=JSON.stringify({type:'object',properties:{长度原话:{type:'string'},支撑原话:{type:'string'},结果原话:{type:'string'},长度:field,支撑:field,下垂:field,判断:{type:'string',enum:['追问','讨论','反例','撤回','相符']},小星:{type:'string'},小奇:{type:'string'}},required:['长度原话','支撑原话','结果原话','长度','支撑','下垂','判断','小星','小奇'],additionalProperties:false});
+let latency=null,finalAt=0,endAt=0;
+function markResponse(key){
+ const l=latency;
+ if(!l||l[key])return;
+ const now=performance.now();l[key]=now;if(key==='首次朗读开始')latencyCold=false;
+ log(key,{距确认文本毫秒:Math.round(now-l.text),距浏览器停讲话事件毫秒:l.end?Math.round(now-l.end):'未报告',来源:l.origin});
+}
+const fastOpts={extra_body:{enable_thinking:false},temperature:.18,max_tokens:60,stream:true};
+async function warm(){
+ $('load').textContent='预热对话…';
+ const it=await model.chat.completions.create({...fastOpts,max_tokens:2,messages:[{role:'user',content:'你好'}]});
+ for await (const part of it){}
+}
+const outputSchema=JSON.stringify({type:'object',properties:{长度:{type:'string'},支撑:{type:'string'},下垂:{type:'string'},判断:{type:'string',enum:['追问','讨论','反例','撤回','相符']},回复:{type:'string'}},required:['长度','支撑','下垂','判断','回复'],additionalProperties:false});
 async function prepare(){
  if(model||loading)return;loading=true;
  $('load').disabled=true;$('load').textContent='连接模型…';$('bar').hidden=false;
@@ -125,72 +138,109 @@ async function prepare(){
  };
  const spec=mlc.prebuiltAppConfig.model_list.find(x=>x.model_id===modelID);
  const appConfig={...mlc.prebuiltAppConfig,model_list:[{...spec,model_lib:spec.model_lib.replace('raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main','cdn.jsdelivr.net/gh/mlc-ai/binary-mlc-llm-libs@main'),model:'https://modelscope.cn/models/mlc-ai/'+modelID+'/resolve/master/'}]};
- model=await mlc.CreateMLCEngine(modelID,{initProgressCallback,appConfig});
+ model=await mlc.CreateMLCEngine(modelID,{initProgressCallback,appConfig});await warm();
  $('setup').hidden=true;$('live').hidden=false;$('typing').hidden=false;$('tools').hidden=false;
  $('info').textContent='Qwen3.5 · 2B 已就绪　/　对话在本机生成';$('tip').hidden=false;
  }catch(err){
- console.warn('模型初始化失败',stage,String(err).slice(0,160));
+ model=null;console.warn('模型初始化失败',stage,String(err).slice(0,160));
  $('bar').hidden=true;$('load').disabled=false;$('load').textContent='重新加载';
  $('info').textContent=stage==='WebGPU'?'本机没有可用的 WebGPU，请使用开启硬件加速的新版桌面 Chrome。':stage+'加载失败。请检查网络、浏览器可用存储与显存后重试。本轮未启动。'
  }finally{loading=false}
 }
 function cancelReply(){
- ++requestNo;
+ clearTimeout(fastTimer);++requestNo;
  if(generating){try{model.interruptGenerate()}catch{}generating=0}
 }
-function promptForTurn(){
-return `你是给8到10岁孩子配音的两位科学伙伴。孩子在玩卷尺。先从孩子的话逐字摘录长度、拿法或支点、下垂变化的短语（各少于12个字），没有提到的原话必须填空字符串。再判断两次实验的长度、支撑、下垂是否相同。听懂生活化表达，没说填未知。重点读最后一句。后来的更正覆盖旧说法，不能擅自否认孩子报告的现象。不从翻面推断长度和握法。
-小星原先猜一样长就弯得一样多，小奇不确定。请以他们的第一人称接着聊，输出中文JSON。孩子证据不足时选追问，小星只问一个没说过的条件，小奇填空字符串。只有长度相同且支撑相同而下垂不同才选反例，小星必须用孩子的发现改口，小奇接着说这个发现的局限，不猜原因。孩子更正两次长短不一则撤回前次结论。同样弯只算相符。孩子问为什么或聊想法则讨论，优先回答问题。
-对话亲切口语，用孩子刚说的词，每句不超过30字。不写角色名前缀，不复述规则，不编造现象或数值，不建议危险操作，不收集个人信息。`+(mode==='B'?'两位可以回应彼此。':'各自回应孩子，不互相交谈。')
+function anchor(raw){
+ const t=norm(raw);
+ if(/为什么|为啥|怎么会|是什么原因|怎么办|能不能|你觉得|怎么做|吗$/.test(t))return '';
+ if(/看错|量错|说错|不是刚才|读错|记错/.test(t))return '那先不算刚才那次。';
+ if(/没试|没看清|还没|不确定|可能|猜/.test(t))return '';
+ const parts=raw.split(/[，、。！？,!?；]/).map(x=>x.trim()).filter(x=>x.length>=3&&x.length<=16);
+ let part=parts.find(x=>/厘米|公分|刻度|毫米|cm/.test(x))||parts.find(x=>/垂|弯|塌|耷拉|翘|直了|翻|没动|掉|塌/.test(x));
+ if(!part)part=parts.find(x=>/^我(想|打算|要|把|刚|试|拿|准|发现|用)/.test(x));
+ if(!part||/你|小星|小奇|说错|以为|射|砍|打人|割|甩|刺/.test(part))return '';
+ if(/翻|反过来/.test(t)&&/耷拉|垂|弯|塌/.test(t)&&!/不|没/.test(t))return '一翻面，尺头就往下弯了？';
+ if(/换.{0,3}手/.test(t)&&/弯|垂/.test(t))return '换手前后，尺头差了多少？';
+ if(/^我(想|打算|要)/.test(part))return part.replace(/^我/,'你')+'，你猜会怎样？';
+ return part.replace(/^我/,'你').replace(/[啦啊呀]$/,'')+'，对吗？'
 }
 function remember(who,text){thread.push({发言:who,内容:text.slice(0,260)});thread=thread.slice(-16)}
+let fastTimer,latencyCold=true;
 function think(raw){
  cancelReply();stop();seq=[];const ticket=requestNo;
- remember('参与者',raw);$('who').textContent='小星 × 小奇';$('line').textContent='正在想你刚才说的话…';$('stage').dataset.s='';
+ const before=thread.slice(-5).map(x=>x.发言+'：'+x.内容).join('\n').slice(-260);
+ remember('参与者',raw);$('who').textContent='小星 × 小奇';$('line').textContent='正在听你的发现…';$('stage').dataset.s='';
  state('thinking','');$('submit').hidden=true;
- const input='孩子刚刚说：'+raw.slice(-320)+'\n参考此前的记录：'+thread.slice(0,-1).map(r=>r.发言+'说'+r.内容).join('\n').slice(-1000)+'\n请回应孩子刚刚的发言：'+raw.slice(-320);
+ const focus=anchor(raw),firstRole=/小奇/.test(raw)?1:0;
+ const correcting=/看错|说错|读错|记错|量错|弄错/.test(raw);
+ const question=/为什么|怎么会|为啥|什么原因|怎么办|能不能|你觉得|怎么做|吗[？?]?$/.test(raw);
+ const push=(i,t,source,update=false)=>{
+  if(ticket!==requestNo||!t)return;
+  log('回复方式',{方式:source});seq.push(turn(i,t,false,update));if(phase==='thinking'||phase==='wait')play()
+ };
+ let opened='';
+ const open=(t,source)=>{
+ if(opened||!t||ticket!==requestNo)return;
+ clearTimeout(fastTimer);opened=t;if(correcting)rev=false;
+ push(firstRole,t,source)
+ };
+ const physics=question&&/为什么|为啥|怎么会/.test(raw)&&/撑住|不弯|弯下|耷拉|下垂|挺直/.test(raw);
+ if(focus||physics)fastTimer=setTimeout(()=>open(physics?'尺带横着有道弧，能帮它撑住。':focus,physics?'卷尺原理':'原话确认'),latencyCold?1040:1420);
  serial=serial.then(async()=>{
- if(ticket!==requestNo)return;
- generating=ticket;const t=performance.now();
+ if(ticket!==requestNo)return;generating=ticket;
  try{
- await model.resetChat?.();if(ticket!==requestNo)return;const ans=await model.chat.completions.create({messages:[{role:'system',content:promptForTurn()},{role:'user',content:input}],temperature:0.25,max_tokens:220,extra_body:{enable_thinking:false},response_format:{type:'json_object',schema:outputSchema}});
+ const it=await model.chat.completions.create({...fastOpts,max_tokens:28,messages:[
+ {role:'system',content:question?'用十个字直接回答小朋友。钢卷尺能撑住是因为横截面呈弧形。':'陪孩子玩卷尺。用一个五到八字的短问句确认他说的细节。只说一句。不要评价。'},
+ {role:'user',content:raw.slice(-240)}]});
+ let answer='';
+ for await(const chunk of it){
+ if(ticket!==requestNo){model.interruptGenerate();continue}
+ answer+=chunk.choices[0]?.delta?.content||'';
+ const clean=answer.split('</think>').pop().replace(/<[^>]*$/,'').trim().replace(/^(小星|小奇)[：:]/,'');
+ const line=clean.match(/^(.{4,32}?[。！？?!])/u)?.[1];
+ if(opened||line){
+ if(!opened){
+ let safe=line;
+ if(/你翻.{0,2}跟头/.test(safe)&&/尺|铁皮/.test(raw)&&focus)open(focus,'原话确认');
+ if(/换只手后，|换只手后[？。]/.test(safe)&&focus)safe=focus;
+ if(physics&&!/弧|横截面/.test(safe))open('尺带横着有道弧，能帮它撑住。','卷尺原理');
+ else if(focus&&(correcting||/错|改口|说明|肯定|一定|因为|证明|弹簧|自动|所以/.test(safe)||!Array.from(norm(raw)).some((_,n)=>n>0&&norm(safe).includes(norm(raw).slice(n-1,n+1)))))open(focus,'原话确认');
+ else if(safe&&!/说错|你错|读错|改主意|证明|打人|弹回|划伤|自动变长|纤维|对齐刻度/.test(safe))open(!question&&safe.endsWith('。')?safe.slice(0,-1)+'？':safe,'模型短句')
+ }
+ if(opened)model.interruptGenerate()
+ }
+ }
  if(ticket!==requestNo)return;
- const text=ans.choices[0].message.content.replace(/^[\s\S]*?<\/think>/,'').trim();
- const data=JSON.parse(text),lines=[];const quotes=[data.长度原话,data.支撑原话,data.结果原话].map(t=>norm(t||''));
- const reports=thread.filter(r=>r.发言==='参与者').slice(-4).map(r=>norm(r.内容));
- const valid=quotes.map(q=>q.length>=2&&reports.some(t=>t.includes(q)));
- const claims=data.判断==='反例'||data.判断==='相符'||/改口|改主意|我猜错|看来我错/.test(data.小星+data.小奇);
- const correction=/看错|说错|记错|读错|弄错|量错|不对.{0,4}刚/.test(raw);
- log('模型依据',{判断:data.判断,长度:data.长度原话,支撑:data.支撑原话,结果:data.结果原话,核对:valid.join('/')});
- const guard=(text)=>{log('保留判断',{说明:text});seq=[turn(0,text)];play()};
- if(correction&&data.判断!=='撤回'&&data.判断!=='追问'){
- rev=false;
- return guard('我先收回刚才的判断。那两次的长度还一样吗？')
+ if(!opened&&focus)open(focus,'原话确认');
+ if(!opened&&!question&&answer.includes('</think>')){
+ const s=answer.split('</think>').pop().trim().split(/[。？！\n]/)[0];
+ if(s.length>3&&s.length<=18&&!/改口|说明|肯定|一定|因为|证明|错|所以|弹回|划伤|自动|只有/.test(s))open(s+'？','模型短句')
  }
- if(data.判断==='撤回')rev=false;
- if(claims){
- if(!valid[0]||data.长度!=='相同'||quotes[0]===quotes[1]||quotes[0]===quotes[2])return guard('这两回，你把尺子分别拉到了哪儿？');
- if(!valid[1]||data.支撑!=='相同'||quotes[0]===quotes[1])return guard('你两次是怎么拿住卷尺的？');
- if(!valid[2]||quotes[1]===quotes[2]||data.下垂==='未知'||(data.判断==='反例'&&data.下垂!=='不同'))return guard('我还没弄清两次的尺头分别是什么样子。');
+ if((question||/^我(想|要|打算)/.test(raw))&&opened)return;
+ if(opened&&/哪|多少|怎么样|为什么|有没有|是怎么|怎么拿|什么地方/.test(opened))return;
+ const reports=thread.filter(r=>r.发言==='参与者').slice(-4).map(x=>x.内容);
+ const other=1-firstRole;
+ const system='你是'+names[other]+'，陪孩子研究卷尺伸出一样长时下垂是否一样。'+(mode==='B'?'回应同伴和孩子。':'只回应孩子。')+'先摘录孩子原话中长度、支撑、下垂变化的依据，各不超过10字，没说填空串。只有同长、握法相同、下垂不同才是反例。更正优先。用一句20字以内的自然口语回应，不重复同伴。条件不明只追问一项。不要编造测量或原因，不收集个人信息。';
+ const input=before+'\n孩子最新说：'+raw.slice(-240)+'\n同伴刚说：'+opened;
+ const ans=await model.chat.completions.create({messages:[{role:'system',content:system},{role:'user',content:input}],temperature:.18,max_tokens:115,extra_body:{enable_thinking:false},response_format:{type:'json_object',schema:outputSchema}});
+ if(ticket!==requestNo)return;
+ const d=JSON.parse(ans.choices[0].message.content.split('</think>').pop().trim());
+ const q=[d.长度,d.支撑,d.下垂].map(x=>norm(x||''));
+ const ok=q.map((v,i)=>v.length>=2&&q.indexOf(v)===i&&reports.some(r=>norm(r).includes(v)));
+ const counter=d.判断==='反例';
+ const valid=ok.every(Boolean)&&!correcting&&!/不一样长|不相同|不一致|不同|变了/.test(q[0]+q[1])&&!/不同长度|不一样长|支点变了|握法不同|长短不同/.test(raw);
+ log('模型依据',{判定耗时毫秒:Math.round(performance.now()-latency.text),判断:d.判断,长度:q[0],支撑:q[1],下垂:q[2],核对:ok.join('/')});
+ let text=d.回复.trim().replace(/^(小星|小奇)[：:]/,'');
+ if(correcting||d.判断==='撤回'){rev=false;if(counter||!text||/改口|证明|猜对|肯定|一定|说错/.test(text))text='更正以后，两次分别拉到哪儿了？'}
+ else if(counter&&valid){text='一样长也能弯得不同，看来光看长度不够。'}
+ else if(counter||/改口|猜错|改主意|一定|证明|猜对|不够|说错|你错|看错/.test(text)){
+ text=!ok[0]?'两次分别拉到哪儿了？':!ok[1]?'两次是怎么拿住尺子的？':'两次的尺头有什么不同？'
  }
- if(/你.{0,3}(说错|看错|错了|胡说|骗人)|你不对/.test([data.小星,data.小奇].join(''))){log('拦下未经证实的指责');seq=[turn(0,'我还没弄明白，你能再说说刚才发生了什么吗？')];play();return}
- for(let i=0;i<2;i++){
- const words=data[names[i]]?.trim().replace(/^(小星|小奇)[：:]\s*/,'');
- if(words&&words.length<=130)lines.push(turn(i,words,false,i===0&&data.判断==='反例'))
- }
- if(data.判断==='反例'&&(!/改口|改主意|猜错|不够|不一定|不能只|不只是|原来.{0,10}错/.test(data.小星)||reports.some(t=>t.includes(norm(data.小星))))){
- const detail=quotes[0].replace(/^我/,'').slice(0,22);
- lines.splice(0,lines.length,turn(0,'你说“'+detail+'”，弯得却不同。看来我的猜法得改了。',false,true));
- const elaboration=data.小奇.trim();
- lines.push(turn(1,elaboration&&!/不确定|小奇|小星说|变短了|变长了/.test(elaboration)&&elaboration.length<45?elaboration:(mode==='B'?'小星，那我们还不知道是什么让它弯得不一样。':'光看长度，确实还猜不准。')));
- log('改口补充',{说明:'使用已核对的口述片段'})
- }
- if(!lines.length)throw Error('empty');
- log('本地模型回应',{模型:modelID,模型判断:data.判断,秒数:((performance.now()-t)/1000).toFixed(1)});
- seq=lines;play()
- }catch(err){
- if(ticket!==requestNo)return;console.warn(String(err).slice(0,160));log('模型未能生成');$('who').textContent='本地模型';$('line').textContent='这次没生成完整回复。可以再说一次，或重新加载页面。';state('wait','')
- }finally{if(generating===ticket)generating=0}
+ if(text&&norm(text)!==norm(opened)&&text.length<=80)push(counter&&valid?0:other,text,counter&&valid?'核对后修正':'模型后续',counter&&valid)
+ }catch(e){
+ if(ticket!==requestNo)return;log('模型未完成');console.warn('生成中断',String(e).slice(0,120));clearTimeout(fastTimer);if(!opened){$('line').textContent='没听明白，能换个说法吗？';state('wait','')}
+ }finally{if(generating===ticket){generating=0;if(phase==="thinking"&&!seq.length){$('stage').dataset.s='';state("wait","")}}}
  });
 }
 function hear(raw,source){
@@ -200,6 +250,7 @@ function hear(raw,source){
  if(/^(请|你们)?(继续|接着说|继续说|继续讨论|往下说)(吧|啊)?$/.test(t)){if(phase==='hold'&&seq.length)play();return}
  if(phase==='talk'||phase==='gap'||phase==='thinking')hold();
  if(/^(等一下|等一等|等等|停|先停一下|停一下|我来说|让我说|你们先别说了|暂停|我有话说|我试试)(啊|吧)?$/.test(t))return;
+ const now=performance.now();latency={text:source==='语音'&&finalAt?finalAt:now,end:source==='语音'&&endAt&&now-endAt<5000?endAt:0,origin:source};finalAt=0;endAt=0;
  think(raw)
 }
 function micState(s){$('micstate').textContent=s;$('mic').textContent=active?'关闭麦克风':'打开麦克风'}
@@ -214,7 +265,8 @@ function listen(){
  let r;try{r=new Recognition()}catch{return off('识别不可用，可用文字加入')}
  rec=r;r.lang='zh-CN';r.interimResults=true;r.continuous=true;
  r.onstart=()=>{if(r!==rec)return;micState('● 正在听');if(phase==='idle')begin()};
- r.onspeechstart=()=>{if(r!==rec||$('form').open)return;clearTimeout(commitTimer);if(buffer)commitTimer=setTimeout(flush,4500);if(phase==='talk'||phase==='gap'||phase==='thinking')hold();micState('● 在听你说')};
+ r.onspeechend=()=>{if(r===rec)endAt=performance.now()};
+ r.onspeechstart=()=>{endAt=0;if(r!==rec||$('form').open)return;clearTimeout(commitTimer);if(buffer)commitTimer=setTimeout(flush,1300);if(phase==='talk'||phase==='gap'||phase==='thinking')hold();micState('● 在听你说')};
  r.onresult=ev=>{
  if(r!==rec||$('form').open)return;failures=0;
  let final='',tmp='';
@@ -223,8 +275,8 @@ function listen(){
  if(!h)return;
  if(h.length>6&&recent.some(o=>performance.now()-o.at<13000&&o.t.includes(h))){micState('疑似回声，请戴耳机');return}
  if(phase==='talk'||phase==='gap'||phase==='thinking')hold();
- buffer+=final;$('heard').textContent='你说　'+buffer+tmp;clearTimeout(commitTimer);
- if(buffer)commitTimer=setTimeout(flush,tmp?4000:1050);
+ if(final)finalAt=performance.now();buffer+=final;$('heard').textContent='你说　'+buffer+tmp;clearTimeout(commitTimer);
+ if(buffer)commitTimer=setTimeout(flush,tmp?1000:160);
  micState('● 正在听')
  };
  r.onerror=ev=>{if(r!==rec)return;if(ev.error==='no-speech'){failures=0;return}off(({'not-allowed':'麦克风未获准','service-not-allowed':'语音服务不可用','audio-capture':'找不到麦克风',network:'语音服务连接失败'}[ev.error]||'语音识别中断')+'，可改用文字');if(phase==='idle')$('typing').open=true};
@@ -246,7 +298,7 @@ function begin(){
  if(!active)micState('麦克风已关');
 
  mode=$('mode').value;$('mode').disabled=true;began=performance.now();
- log('开始',{版本:'0.5',朗读:voice});
+ log('开始',{版本:'0.6',朗读:voice});
  document.querySelectorAll('.eyes').forEach((g,i)=>g.setAttribute('transform','translate('+(mode==='A'?0:i?-9:9)+' 0)'));
  seq=[turn(0,'我猜，卷尺伸出来一样长，前头就会弯得一样多。',true),turn(1,(mode==='B'?'小星，我的猜法不同。':'我的猜法是这样的。')+'一样长的时候，前头也可能弯得不一样。',true)];play()
 };
@@ -263,7 +315,7 @@ $('form').onchange=preview;$('cancel').onclick=()=>$('form').close();$('send').o
 document.addEventListener('keydown',ev=>{if(!model||ev.code!=='Space'||ev.target.closest('#tools,#typing,#mic,#audio')||$('form').open||ev.target.tagName==='SELECT')return;ev.preventDefault();if(ev.repeat)return;if(phase==='hold')play();else hold()});
 $('cast').onclick=()=>{win=window.open(location.href.split('#')[0]+'#stage','wmstage','width=1040,height=760');if(!win)$('tip').textContent='请允许浏览器弹出投屏窗口。';else {win.focus();sync()}};
 window.addEventListener('message',e=>{if(e.source===win&&e.data==='ready')sync()});
-$('share').onclick=async()=>{const url='https://fay1yee.github.io/xuefei-portfolio/project-media/wondermates-tape/?v=05';try{await navigator.clipboard.writeText(url);$('share').textContent='已复制';setTimeout(()=>$('share').textContent='复制链接',1600)}catch{prompt('复制空白试走页链接',url)}};
+$('share').onclick=async()=>{const url='https://fay1yee.github.io/xuefei-portfolio/project-media/wondermates-tape/?v=06';try{await navigator.clipboard.writeText(url);$('share').textContent='已复制';setTimeout(()=>$('share').textContent='复制链接',1600)}catch{prompt('复制空白试走页链接',url)}};
 $('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(history,null,2)],{type:'application/json'}));a.download='WonderMates-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $('reset').onclick=()=>{if(history.length&&!confirm('重新开始会清空本轮记录。已下载或无需保留？'))return;off();cancelReply();stop();if(win&&!win.closed)win.close();location.reload()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&active){off('页面切到后台，麦克风已关闭');hold()}});window.addEventListener('pagehide',()=>{off();cancelReply();stop();if(win&&!win.closed)win.close()});
