@@ -224,7 +224,7 @@ async function selectLine(w,lines){
  busy=true;
  try{
  const res=await model.chat.completions.create({messages:[{role:'user',content:'选一句自然的回应，只输出1或2。前句：'+lines[0]+' 1 '+lines[1]+' 2 '+lines[2]}],temperature:0,max_tokens:8,extra_body:{enable_thinking:false}});
- const v=res.choices[0].message.content.split('</think>').pop().trim();
+ const v=res.choices[0].message.content.split('</think>').pop().trim().match(/^([12])(?:\s|[、.。]|$)/)?.[1];
  if(!ended&&!w.done&&elapsed()<w.second&&/^[12]$/.test(v))w.variant=Number(v)
  }catch{if(!ended)log('模型不可用，使用固定台词')}finally{busy=false}
 }
