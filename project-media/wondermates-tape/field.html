@@ -1,0 +1,263 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>WonderMates · 卷尺现场</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f2;color:#193c3b;font:16px/1.6 system-ui,"PingFang SC",sans-serif}main{max-width:980px;margin:auto;padding:20px}header,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}header{margin:4px 0 21px}strong{font-size:23px;letter-spacing:-1px}strong i{color:#e9a015;font-style:normal}small,footer,.hint{font-size:13px;color:#52716d}button,select,textarea{font:inherit;color:inherit;border-radius:14px;border:1px solid #cedbd5;background:white;padding:10px 16px}button,select{cursor:pointer}button{font-weight:600}button:hover{border-color:#237365;background:#f1fbf7}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}.solid,.solid:hover{background:#145e52;color:white;border-color:#145e52}nav button,footer button{font-size:14px;padding:7px 12px}#stage{position:relative;isolation:isolate;background:radial-gradient(#b0cfc5 0.85px,transparent 1px) 0 0/19px 19px,#e3f1ea;border-radius:30px;padding:20px 24px 13px;overflow:hidden;border:1px solid #cde2d9}#stage:before{content:'';position:absolute;background:#d3e8da;z-index:-1;inset:72% -25% -100%;border-radius:50%}#top{display:flex;justify-content:space-between;font-size:14px;font-weight:600}#status{color:#176755}#bubble{background:white;padding:17px 24px;border-radius:21px;max-width:610px;margin:22px auto 6px;text-align:center;box-shadow:0 5px #193c3b0b;position:relative}#line{font-weight:650;font-size:clamp(19px,2.4vw,25px);line-height:1.45;min-height:2.9em;display:grid;place-items:center}#who{font-size:14px;font-weight:bold;color:#357368}#stage[data-s="0"] #who{color:#9a5c00}#stage[data-s="1"] #who{color:#276ab0}#pair{display:flex;justify-content:space-evenly;align-items:flex-end;margin:auto;max-width:680px}.bot{width:34%;text-align:center;font-weight:700;transition:transform .3s}.bot svg{display:block;width:100%}.bot span{display:inline-block;background:#fff9;padding:3px 20px;border-radius:30px;font-size:14px}#stage[data-s="0"] #star,#stage[data-s="1"] #wiz{transform:translateY(-8px)}#stage[data-s="0"] #star span{background:#ffda77}#stage[data-s="1"] #wiz span{background:#abcfff}#tape{width:24%;margin-bottom:30px}.bar{margin:18px 0 10px;justify-content:center}.bar button{min-width:142px}#tip{text-align:center;min-height:26px;margin:4px 0 18px}footer{border-top:1px solid #dde4db;padding-top:14px}details{margin:16px 0}summary{cursor:pointer;font-weight:650}p{margin:8px 0}dialog{width:min(580px,95%);background:#fbfcf8;border:1px solid #d9e2dd;border-radius:24px;color:inherit;padding:22px;max-height:92dvh}dialog::backdrop{background:#102f2da6}dialog h2{margin:0;font-size:21px}label{display:block;margin:9px 0}input{accent-color:#145e52}select,textarea{width:100%}textarea{resize:vertical}#decision{background:#e2f2e9;border-radius:14px;padding:10px 14px;margin:12px 0}#log{max-height:280px;overflow:auto;font-size:14px}#log div{padding:7px;border-bottom:1px solid #dde5df;white-space:pre-wrap;overflow-wrap:anywhere}#mode{width:auto;font-size:14px}#ops{justify-content:center}body.screen main>*:not(#stage){display:none}body.screen main{max-width:1200px}body.screen #stage{margin-top:5vh}body.screen #pair{max-width:850px}body.screen #line{font-size:clamp(20px,3vw,32px)}[hidden]{display:none!important}
+@media(max-width:650px){main{padding:13px}header{margin:0 0 13px}strong{font-size:20px}nav{gap:5px}nav button{padding:6px 9px;font-size:13px}#stage{padding:15px 10px;border-radius:22px}#bubble{padding:12px;margin:15px 2px 12px}#line{min-height:4.35em}.bot{width:39%}.bot span{padding:2px 12px}#tape{width:22%}.bar button{min-width:0;padding:12px 14px}.bar{gap:6px}#top{font-size:12px}footer{gap:7px}#mode{padding:8px}dialog{padding:16px}}
+#tools,#typing{border-top:1px solid #d9e6de;padding-top:10px;font-size:14px;color:#506c66}#tools nav{margin:14px 0}#tools summary,#typing summary{font-weight:400}#start{padding:13px 34px}#heard,#micstate{text-align:center;overflow-wrap:anywhere}#micstate{font-weight:bold;color:#176755}#heard{margin:8px auto;max-width:560px}#words{font:inherit;min-width:0;flex:1;padding:13px;border:1px solid #bcd3c9;border-radius:12px}#typeform{margin-top:10px}#tip{max-width:540px;margin:8px auto}#tools footer{border:0}#setup,#info{text-align:center}#setup{margin-top:18px}#info{margin:10px auto;color:#426762;font-size:14px;max-width:580px}#bar{display:block;accent-color:#145e52;width:70%;margin:14px auto}#load{padding-inline:34px}body.screen #setup{display:none} 
+main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;letter-spacing:0;font-weight:400}h1{font-size:27px;line-height:1.3;margin:0 0 10px}h2{font-size:18px;margin:0 0 10px}p{margin:8px 0}.panel{padding:19px;border:1px solid #d3dfd6;background:#fff;border-radius:20px;margin-bottom:14px}button,select{font-size:15px;padding:9px 14px;border-radius:12px}button:disabled{cursor:not-allowed}.sub{font-size:14px;color:#52716d}#net{background:#e4eee8;padding:6px 14px;border-radius:30px;font-size:14px}.grid{display:grid;grid-template-columns:1.16fr 1fr;gap:16px}#monitor{background:#163a38;position:relative;border-radius:20px;overflow:hidden;display:grid;place-items:center;color:#dcece5}video{width:100%;display:block;object-fit:contain;max-height:56vh}#monitor video{aspect-ratio:4/3}#standby{position:absolute;text-align:center;padding:18px}#caption{font-weight:600;font-size:18px;margin:10px 0}#journal{height:185px;overflow:auto;font-size:14px;line-height:1.65}#journal div{border-bottom:1px solid #edf2ee;padding:6px 0;overflow-wrap:anywhere}label{display:block;font-size:14px}#invite{width:100%;border-radius:10px;background:#f5f8f4;border:1px solid #dae6dc;font-size:14px;padding:11px;color:#315a52}#actions{display:flex;flex-wrap:wrap;gap:7px}#control select{width:100%;padding:8px;margin:3px 0 8px}#note{width:100%;padding:8px;font-size:14px;resize:vertical}#exit{color:#a44432}#guest{max-width:800px;margin:auto}#guest #stage{padding:16px}#camera{background:#183534;max-height:33vh;border-radius:16px;margin-top:12px}#guest.live #camera{width:min(165px,38%);max-height:100px;margin:14px auto}#alert{font-size:14px;color:#96432b;white-space:pre-wrap}#setup progress{width:100%}#guest footer{justify-content:center}#guest .row{justify-content:center}#host #setup{margin:0}#host .panel>.row{gap:8px}#guest #line{min-height:2.9em}.warn{color:#99522c}#joinpanel{max-width:800px;margin:auto}#joinpanel .row{margin:10px 0}#host #info{text-align:left;font-size:13px}#logbar{justify-content:space-between}#leftTools{margin-top:14px}#startbox{border-left:4px solid #e5b543}#clock{font-variant-numeric:tabular-nums}button:focus-visible{outline:3px solid #77b5ac}#privacy{max-width:720px;margin:35px auto;padding:26px}#privacy .row{margin-top:14px}#guestNote{text-align:center}.row{gap:8px}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:0}.panel{padding:15px}#guest #stage{padding:12px}header small{display:none}#guest #line{min-height:4.3em}#privacy{padding:18px;margin-top:20px}#net{font-size:12px}h1{font-size:23px}#guest #top{gap:8px}#guest #bubble{margin:12px 0}}
+@media(min-width:781px){.grid>div:first-child{align-self:start;position:sticky;top:12px}#monitor video{max-height:44vh}#journal{height:135px}}
+</style></head><body><main><header><strong><i>✦</i> WonderMates<small id="tag">卷尺现场　/　成人预实验</small></strong><span id="net">未连接</span></header>
+<p id="alert" role="alert"></p>
+<section id="host" hidden>
+<div class="grid"><div>
+<div id="monitor"><video id="remote" muted autoplay playsinline></video><div id="standby"><b>等候桌面画面</b><br>从斜侧面拍到手、尺身刻度和悬空的尺头</div></div>
+<div class="panel" id="leftTools"><div class="row" id="logbar"><b id="talker">等待开始</b><small id="clock">00:00</small></div><div id="caption">只有对方确认共享后，这里才会有画面。</div><p id="transcript" class="sub">对方可以全程不说话。</p>
+<div class="row"><button id="go" class="solid" disabled>开始讨论</button><button id="hold" disabled>暂停</button><button id="next" disabled>继续</button><button id="exit" disabled>结束本场</button></div></div>
+<div class="panel"><div class="row" style="justify-content:space-between"><b>事件记录</b><button id="export">下载记录</button></div><div id="journal"></div><small>只导出事件与文字，含口述转写。刷新前请下载。</small></div>
+</div><div>
+<section class="panel" id="startbox"><h1>邀请一位试走者</h1><p class="sub">先在电脑创建本场链接，私发给对方。对方用另一部手机打开，准备一把带锁卷尺。研究员可先观察，再手动开始讨论。</p>
+<div class="row"><button class="solid" id="create">创建专属链接</button><select id="mode" aria-label="交流模式"><option value="B">B · 相互讨论</option><option value="A">A · 分别回应</option></select></div>
+<div id="linkbox" hidden><input readonly id="invite" aria-label="本场邀请链接"><div class="row"><button id="copy">复制邀请</button><button id="open">本机另开参与页</button></div><small>仅限本场一人。请勿公开转发，结束即失效。</small></div>
+<div id="approval" hidden><p>确认对方页面也显示 <b id="code"></b> 后允许接入。</p><div class="row"><button id="accept" class="solid">允许接入</button><button id="decline">拒绝</button></div></div>
+<p class="sub">使用 PeerJS 协助配对，桌面画面通过 WebRTC 传输。先取得成人同意。本页不录制视频，不收集姓名。</p></section>
+<section class="panel" id="brain"><div class="row"><b>回应方式</b><select id="engine" aria-label="回应方式"><option value="ai">本地模型</option><option value="basic">脚本联调</option></select></div><div id="setup"><button id="load">加载 Qwen3.5</button><progress hidden id="bar" max="1"></progress></div><p id="info" class="sub">仅研究员电脑加载，首次约 1.1 GB。也可先用脚本联调检查画面和事件。</p></section>
+<section id="control" class="panel"><h2>你看到了什么？</h2><div id="actions"></div>
+<p class="sub" id="last">动作只记入时间线，不代表参与者想验证什么。</p>
+<label>两次伸出读数<select id="length"><option value="?">还没比较或看不清</option><option value="same">同一把尺，读数相同</option><option value="diff">读数不同</option></select></label>
+<label>支撑条件<select id="support"><option value="?">还没比较或看不清</option><option value="same">支点与起始方向相同，前端都悬空</option><option value="diff">支点、方向或托举有变化</option></select></label>
+<label>前端下垂<select id="drop"><option value="?">还没比较或看不清</option><option value="same">两次相似</option><option value="diff">两次明显不同</option></select></label>
+<textarea id="note" maxlength="160" rows="2" placeholder="可选，记录读数或新现象，不写身份信息" aria-label="观察补充"></textarea>
+<div class="row"><button id="pass" class="solid" disabled>让它们接着聊</button><button id="only" disabled>仅记录</button></div>
+<p class="sub">只记你看清的事实。动作可以单独触发回应，无需参与者开口。若要给孩子留出主动解释的机会，先选「仅记录」。</p></section>
+</div></div></section>
+<section id="guest" hidden>
+<section id="privacy" class="panel"><h1>把卷尺放到桌上吧</h1><p>这是成人试走。小星和小奇的部分回应由研究员观察桌面后触发。你可以只看，也可以动手或说话。</p><p>先预览，只拍手和桌面，避开人脸及私人信息。确认共享后，一位研究员会看到实时画面。网页不录制视频。请扶住卷尺慢慢收回。</p>
+<p class="sub">使用 PeerJS 协助建立连接。不开麦也能试走。开启语音时，浏览器可能把声音发送给识别服务商，转写文字会发送给研究员并可被导出。请勿透露个人信息。</p>
+<label><input type="checkbox" id="consent"> 我是成人，了解以上安排并同意试走</label><div class="row"><button id="preview" class="solid" disabled>预览我的桌面</button></div></section>
+<div id="show" hidden><section id="stage"><div id="top"><span>01　卷尺实验室</span><span id="status">准备中</span></div>
+<div id="bubble" aria-live="polite"><div id="who">小星 × 小奇</div><div id="line">一把卷尺，两个猜想。<br>你可以随时加入。</div></div>
+<div id="pair"><div id="star" class="bot"></div>
+<svg id="tape" viewBox="0 0 160 115" aria-label="卷尺"><ellipse cx="80" cy="102" rx="73" ry="8" fill="#aac9b7"/><g stroke="#203f3e" stroke-width="3.5" stroke-linejoin="round"><path d="M81 83H8v14h73" fill="#ffdb75"/><path d="M8 81v20m12-18v9m10-9v5m10-5v9m10-9v5m10-5v9"/><path d="M60 96V54Q60 16 101 16H110Q148 16 148 58V85Q148 99 132 99H60Z" fill="#ff9867"/><path d="M58 97V60Q58 22 95 22Q132 22 132 60V97Z" fill="#ffbf71"/><circle cx="95" cy="59" r="24" fill="#254646"/><circle cx="95" cy="59" r="16" fill="#fff2cb"/><path d="M69 26l13-8 4 8-13 8z" fill="#214440"/></g></svg>
+<div id="wiz" class="bot"></div></div></section>
+</div>
+<video playsinline autoplay muted id="camera" hidden></video>
+<p id="guestNote" role="status"></p>
+<div class="row"><button id="join" class="solid" hidden>确认共享桌面</button><button id="speech" hidden>开启语音</button><button id="interrupt" hidden>等一下</button><button id="leave" hidden>停止共享</button></div><p class="sub" id="micTip" style="text-align:center"></p>
+</section>
+</main><script>const $=id=>document.getElementById(id), names=['小星','小奇'];
+function robot(i){
+let color=i?'#76b6ff':'#ffcf54',trim=i?'#3878bc':'#e29b2f';
+return '<svg viewBox="0 0 220 203" aria-hidden="true"><ellipse cx="110" cy="184" rx="84" ry="10" fill="#b8d4c2"/><g stroke="#214644" stroke-width="4" stroke-linejoin="round"><rect x="44" y="145" width="33" height="39" rx="13" fill="#2a504e"/><rect x="143" y="145" width="33" height="39" rx="13" fill="#2a504e"/><rect x="55" y="115" width="110" height="61" rx="22" fill="'+trim+'"/><rect x="48" y="116" width="124" height="50" rx="21" fill="'+color+'"/><rect x="25" y="69" width="170" height="50" rx="20" fill="'+trim+'"/><rect x="35" y="48" width="150" height="94" rx="38" fill="'+color+'"/><rect x="49" y="62" width="122" height="67" rx="28" fill="#173b40"/><path d="M69 54h32" stroke="#fff" opacity=".6" stroke-linecap="round"/><circle cx="110" cy="154" r="6" fill="white"/>'+
+(i?'<path d="M69 55Q86 25 122 5L124 22L157 54Z" fill="#5894e8"/><path d="M52 55Q110 43 169 55Q168 69 52 60Z" fill="#95c7ff"/><path d="M110 25l4 8 8 3-8 3-4 8-4-8-8-3 8-3z" fill="#ffdc72" stroke="none"/>':'<path d="M110 3l10 17 19 4-14 14 3 20-18-9-18 9 3-20-14-14 19-4z" fill="#ffe585"/>')+
+'</g><g class="eyes"><g fill="#f7fff7"><rect x="79" y="81" width="10" height="21" rx="5"/><rect x="131" y="81" width="10" height="21" rx="5"/></g><path d="M101 103q9 10 18 0" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></g></svg><span>'+names[i]+'</span>'}
+$('star').innerHTML=robot(0);$('wiz').innerHTML=robot(1);
+
+let model,modelID='',generating=0,serial=Promise.resolve(),loading=false,thread=[],requestNo=0;
+const fastOpts={extra_body:{enable_thinking:false},temperature:.18,max_tokens:60,stream:true};
+async function warm(){
+ $('load').textContent='预热对话…';
+ const it=await model.chat.completions.create({...fastOpts,max_tokens:2,messages:[{role:'user',content:'你好'}]});
+ for await (const part of it){}
+}
+async function prepare(){
+ if(model||loading)return;loading=true;
+ $('load').disabled=true;$('load').textContent='连接模型…';$('bar').hidden=false;
+ let stage='WebGPU';
+ try{
+ const gpu=await navigator.gpu?.requestAdapter();if(!gpu)throw Error('WebGPU');
+ modelID='Qwen3.5-2B-'+(gpu.features.has('shader-f16')?'q4f16':'q4f32')+'_1-MLC';
+ stage='运行库';const mlc=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/lib/index.js');
+ stage='模型权重';$('load').textContent='准备模型…';
+ const initProgressCallback=r=>{
+ let ready=/loading|finish|shader|pipeline/i.test(r.text)&&!/download/i.test(r.text);
+ let pct=Math.round(100*r.progress);
+ $('bar').value=r.progress;$('load').textContent=(ready?'加载':'下载')+'中 '+pct+'%';
+ $('info').textContent='Qwen3.5 · 2B　请保持此页打开。下载和加载分两步，缓存后可复用。'
+ };
+ const spec=mlc.prebuiltAppConfig.model_list.find(x=>x.model_id===modelID);
+ const appConfig={...mlc.prebuiltAppConfig,model_list:[{...spec,model_lib:spec.model_lib.replace('raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main','cdn.jsdelivr.net/gh/mlc-ai/binary-mlc-llm-libs@main'),model:'https://modelscope.cn/models/mlc-ai/'+modelID+'/resolve/master/'}]};
+ model=await mlc.CreateMLCEngine(modelID,{initProgressCallback,appConfig});await warm();
+ $('setup').hidden=true;say('info','本地模型已就绪 · 研究员标记事实，系统核对条件，小奇由模型接话。'); }catch(err){
+ model=null;console.warn('模型初始化失败',stage,String(err).slice(0,160));
+ $('bar').hidden=true;$('load').disabled=false;$('load').textContent='重新加载';
+ $('info').textContent=stage==='WebGPU'?'本机没有可用的 WebGPU，请使用开启硬件加速的新版桌面 Chrome。':stage+'加载失败。请检查网络、浏览器可用存储与显存后重试。本轮未启动。'
+ }finally{loading=false}
+}
+
+const joining=location.hash.startsWith('#join='),room=location.hash.slice(6).split('.'),H=!joining;
+let peer,dc,call,media,approved=false,ended=false,live=false,started=false,secret='',pairCode='',pendingPeer,beat,lastBeat,rec,listenOn=false,record=[],t0=performance.now(),dialogue=[],queue=[],generation=0,current=0,speaking=false,paused=false,watch,aiChain=Promise.resolve(),busy=false,changed=false,mode='B',lastSpeech='',lastObserved='',round=0;
+const id=()=>crypto.randomUUID(),say=(k,s)=>$(k).textContent=s,net=s=>say('net',s),err=s=>say('alert',s),link=()=>location.href.split('#')[0],time=()=>Math.round(performance.now()-t0);
+$(H?'host':'guest').hidden=false;
+function log(kind,data={}){if(!H)return;const row={ms:time(),事件:kind,...data};record.push(row);const el=document.createElement('div');el.textContent=(row.ms/1000).toFixed(1)+'s　'+kind+'　'+Object.values(data).join(' · ');$('journal').prepend(el)}
+function send(type,data={}){if(dc?.open)try{dc.send({type,...data})}catch{finish('连接已中断')}}
+function finish(reason){
+ if(ended)return;ended=true;live=false;clearInterval(beat);clearTimeout(watch);generation++;queue=[];stopMic();speechSynthesisSafe()?.cancel();model?.interruptGenerate?.();
+ media?.getTracks().forEach(t=>t.stop());$('camera').srcObject=null;$('remote').srcObject=null;
+ call?.close();dc?.close();peer?.destroy();net('已结束');err(reason);log('结束',{原因:reason});
+ $('standby').hidden=false;say('standby','画面已关闭');$('linkbox').hidden=$('approval').hidden=true;
+ for(const e of document.querySelectorAll('button,select,textarea,input'))if(e.id!=='export')e.disabled=true;
+ if(!H){$('guest').hidden=true}
+ const btn=document.createElement('button');btn.textContent=H?'新开一场':'返回';btn.onclick=()=>{if(H&&record.length&&!confirm('新开前请先下载需要保留的记录。继续吗？'))return;location.reload()};$('alert').after(btn)
+}
+function speechSynthesisSafe(){return window.speechSynthesis}
+function leave(){send('bye');finish('本场结束，已停止共享。')}
+window.addEventListener('pagehide',()=>{if(peer||media)leave()});
+function rtc(){
+ return new Promise((resolve,reject)=>{
+ const init=()=>{const p=peer=new Peer(id(),{config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}});
+ p.on('open',resolve);p.on('error',e=>{if(ended)return;if(approved&&live){err('信令异常，若画面停止请结束并重新配对。');return}finish('配对失败。请检查网络或使用新邀请。')});
+ p.on('call',c=>{if(!H||!approved||c.peer!==dc?.peer||c.metadata?.key!==secret||call){c.close();return}
+ call=c;c.on('stream',s=>{if(ended)return;$('remote').srcObject=s;$('remote').onplaying=()=>{if(live||ended)return;live=true;net('桌面已连接');$('standby').hidden=true;send('live');log('桌面已连接');say('caption','可以先静默观察，准备好后开始讨论。');refresh()};
+ s.getVideoTracks()[0].onended=()=>finish('桌面共享已停止。')});watchCall(c)});
+ p.on('connection',c=>{if(!H||dc||c.metadata?.key!==secret){c.on('open',()=>c.close());return}connect(c)});
+ };
+ if(window.Peer)return init();
+ const tag=document.createElement('script');tag.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';tag.integrity='sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu';tag.crossOrigin='anonymous';tag.onload=init;tag.onerror=reject;document.head.append(tag)
+ })
+}
+function watchCall(c){c.on('close',()=>finish('共享已结束。'));c.on('error',()=>finish('画面连接失败，请换用同一网络重试。'));if(H)c.answer()}
+function connect(c){
+ dc=c;c.on('open',()=>{lastBeat=performance.now();beat=setInterval(()=>{if(performance.now()-lastBeat>16000)return finish('连接超时，已停止共享。');send('ping')},2500);
+ if(H){$('approval').hidden=false;pairCode=String(c.metadata.code).slice(0,6);say('code',pairCode);net('等待核对');$('linkbox').hidden=true}
+ else{net('等待研究员确认');say('guestNote','请与研究员核对号码 '+pairCode+'，目前仍为预览。')}
+ });
+ c.on('close',()=>finish('连接已关闭。'));c.on('error',()=>finish('连接失败，请重新配对。'));
+ c.on('data',d=>{
+ if(!d||ended)return;lastBeat=performance.now();if(d.type==='ping')return;if(d.type==='bye')return finish('对方已结束本场。');
+ if(!H&&d.type==='yes'&&!approved){approved=true;net('连接中');call=peer.call(dc.peer,media,{metadata:{key:room[1]}});watchCall(call);setTimeout(()=>{if(!live&&!ended)finish('视频没有连通，已关闭摄像头。请换同一网络。')},23000);return}
+ if(!approved)return;
+ if(H){
+ if(d.type==='ack'&&d.n===current&&speaking)complete(d.n);
+ if(d.type==='pause'&&started&&(speaking||busy||queue.length))pause('参与者介入');
+ if(d.type==='words'&&typeof d.t==='string'){const t=d.t.slice(0,320);say('transcript','参与者　'+t);log('口述转写',{原话:t});if(started){if(paused&&queue.length&&/^(继续|接着说|继续说)[。！]?$/.test(t))$('next').click();else reply(t,false)}}
+ if(d.type==='mic')log('语音状态',{状态:String(d.t).slice(0,50)});
+ }else{
+ if(d.type==='live'){live=true;net('共享中');$('guest').classList.add('live');$('show').hidden=false;$('speech').hidden=false;say('guestNote','桌面已共享，等待研究员开始。');say('line','我们准备好了。');say('status','等待开始');return}
+ if(d.type==='turn')speak(d);
+ if(d.type==='pause'){current=-1;speechSynthesisSafe()?.cancel();say('status','暂停');say('line','轮到你了。');say('who','小星 × 小奇');$('stage').dataset.s=''}
+ if(d.type==='wait'){say('status','等待中');$('stage').dataset.s=''}
+ if(d.type==='thinking'){say('status','思考中');$('stage').dataset.s='';if($('line').textContent==='轮到你了。')say('line','我们在想刚才的发现。')}
+ }
+ })
+}
+$('create').onclick=async()=>{t0=performance.now();$('create').disabled=true;net('正在创建');secret=id();try{const key=await rtc();if(ended)return;
+ $('invite').value=link()+'#join='+key+'.'+secret;$('linkbox').hidden=false;net('等待参与者');$('exit').disabled=false;log('创建场次')
+ }catch{finish('配对服务加载失败，请检查网络并重试。')}};
+$('invite').onclick=()=>$('invite').select();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('invite').value);say('copy','已复制')}catch{$('invite').select();err('请手动复制已选中的邀请链接。')}};
+$('open').onclick=()=>window.open($('invite').value,'_blank','noopener');
+$('accept').onclick=()=>{if(!dc?.open)return;approved=true;$('approval').hidden=true;send('yes');net('接收桌面中');log('允许接入')};
+$('decline').onclick=$('exit').onclick=$('leave').onclick=leave;
+$('consent').onchange=()=>{$('preview').disabled=!$('consent').checked};
+$('preview').onclick=async()=>{
+ if(!$('consent').checked||H)return;
+ if(!room[0]||!room[1])return err('邀请不完整，请重新获取。');
+ try{err('');$('preview').disabled=true;media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});$('camera').srcObject=media;
+ media.getVideoTracks()[0].onended=()=>finish('摄像头已关闭。');$('privacy').hidden=true;$('camera').hidden=$('join').hidden=$('leave').hidden=false;
+ say('leave','取消预览');net('仅本机预览');say('guestNote','检查画面只含手和桌面。确认后请与研究员核对号码。')
+ }catch{$('preview').disabled=false;err('摄像头没有打开。请检查相机权限，并在浏览器中打开此链接。')}
+};
+$('join').onclick=async()=>{if(!media||H||ended)return;$('join').hidden=true;say('leave','停止共享');net('正在配对');pairCode=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+ try{await rtc();if(ended)return;setTimeout(()=>{if(!dc?.open&&!ended)finish('连接超时，预览已关闭。')},26000);connect(peer.connect(room[0],{reliable:true,metadata:{key:room[1],code:pairCode}}))}catch{finish('配对未成功，已关闭摄像头。')}};
+function speak(d){
+ if(!live)return;current=d.n;lastSpeech=d.t;say('line',d.t);say('who',names[d.i]+' → '+(d.mode==='B'?names[1-d.i]:'你'));say('status','正在讨论');$('stage').dataset.s=String(d.i);
+ $('interrupt').hidden=false;say('guestNote','桌面共享中 · 你可以随时加入。');
+ document.querySelectorAll('.eyes').forEach((g,i)=>g.setAttribute('transform','translate('+(d.mode==='A'?0:i?-8:8)+' 0)'));
+ const done=()=>{if(current===d.n&&!ended){send('ack',{n:d.n});current=-1}};
+ const fallback=()=>setTimeout(done,Math.max(2700,d.t.length*160));
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return fallback();
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.t);u.lang='zh-CN';u.pitch=d.i?.92:1.1;u.onend=done;u.onerror=fallback;speechSynthesis.speak(u)
+}
+function interrupt(){current=-1;speechSynthesisSafe()?.cancel();send('pause')}
+$('interrupt').onclick=interrupt;
+function stopMic(){listenOn=false;const r=rec;rec=null;r?.abort();say('speech','开启语音')}
+$('speech').onclick=()=>{
+ if(listenOn){stopMic();say('micTip','麦克风已关');send('mic',{t:'关'});return}
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R)return say('micTip','浏览器无法转写，可继续静默试走。');
+ const r=rec=new R();r.lang='zh-CN';r.continuous=true;r.interimResults=true;listenOn=true;
+ r.onstart=()=>{if(r!==rec)return;say('speech','关闭语音');say('micTip','正在转写，建议戴耳机。');send('mic',{t:'开'})};
+ r.onspeechstart=()=>{if(rec===r)interrupt()};
+ r.onresult=e=>{if(rec!==r)return;for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript.trim();if(e.results[i].isFinal&&t&&!(t.length>6&&lastSpeech.includes(t)))send('words',{t})}};
+ r.onerror=()=>{if(rec===r){stopMic();say('micTip','语音不可用，仍可静默试走。');send('mic',{t:'识别异常'})}};
+ r.onend=()=>{if(rec===r){stopMic();say('micTip','语音已停止，可重新开启。');send('mic',{t:'关'})}};try{r.start()}catch{stopMic()}
+};
+const basic=()=>$('engine').value==='basic';
+function refresh(){
+ $('go').disabled=!live||started||(!basic()&&!model);
+ $('pass').disabled=!started||!live;
+ $('only').disabled=!live;
+ $('next').disabled=!paused||!queue.length;
+ $('hold').disabled=!started||paused||(!speaking&&!busy&&!queue.length);
+ $('engine').disabled=$('mode').disabled=started;
+ for(const b of $('actions').children)b.disabled=!live
+}
+$('engine').onchange=()=>{$('setup').hidden=basic()||!!model;say('info',basic()?'仅用于测试配对与条件分支。台词按脚本播放，不调用模型。':model?'本地模型已就绪。':'请先加载模型，首次约 1.1 GB。');refresh()};
+$('load').onclick=async()=>{await prepare();refresh()};
+$('go').onclick=()=>{
+ if(!live||started||!basic()&&!model)return;
+ started=true;mode=$('mode').value;$('startbox').hidden=true;log('开始讨论',{模式:mode,引擎:basic()?'脚本':modelID});
+ lastObserved='';say('last','请记录开场以后的动作。');resetFields();
+ queue=[[0,'我猜，卷尺伸出来一样长，前头就会弯得一样多。'],[1,(mode==='B'?'小星，我跟你想得不一样。':'我还有个猜想。')+'一样长的时候，前头也可能弯得不一样。']];play()
+};
+function play(){
+ if(ended||!live||paused||speaking)return;
+ if(!queue.length&&busy){say('talker','小奇思考中');send('thinking');refresh();return}if(!queue.length){say('talker','等待参与者');send('wait');refresh();return}
+ const [i,t]=queue[0];speaking=true;current++;send('turn',{i,t,n:current,mode});say('talker',names[i]+' 正在说');say('caption',t);log('开始发言',{角色:names[i],内容:t});refresh();
+ const key=current;watch=setTimeout(()=>{if(key===current&&speaking)pause('未收到播放完成回执')},Math.max(18000,t.length*380))
+}
+function complete(n){clearTimeout(watch);const [i,t,revised]=queue.shift();speaking=false;
+ if(revised)changed=true;dialogue.push(names[i]+'：'+t);log('说完',{角色:names[i],已改口:changed});refresh();setTimeout(()=>{if(current===n)play()},480)}
+function cancel(){generation++;current++;clearTimeout(watch);if(busy)model?.interruptGenerate?.();busy=speaking=false}
+function pause(reason){if(paused)return;cancel();paused=true;send('pause');log('暂停',{原因:reason});say('talker','暂停中');refresh()}
+$('hold').onclick=()=>pause('研究员暂停');$('next').onclick=()=>{paused=false;log('继续');play()};
+const acts=['拿起卷尺','拉伸','翻面','移动支点','重复操作','展示读数','放下卷尺'];
+for(const t of acts){let btn=document.createElement('button');btn.textContent=t;btn.onclick=()=>{lastObserved=t;log('动作',{阶段:started?'讨论后':'开场前',动作:t});say('last','最近记下了「'+t+'」。可以继续观察。')};$('actions').append(btn)}
+function resetFields(){for(const k of ['length','support','drop'])$(k).value='?';$('note').value='';lastObserved=''}
+function observe(trigger){
+ if(!live||trigger&&!started)return;
+ const l=$('length').value,s=$('support').value,d=$('drop').value,note=$('note').value.trim();
+ if(!lastObserved&&!note&&l+s+d==='???'){say('last','请先标记看到的动作或条件。');return}
+ const evidence=l==='same'&&s==='same'&&d==='diff'?'反例':l==='same'&&s==='same'&&d==='same'?'相符':l==='diff'||s==='diff'?'条件改变':'未确定';
+ const fact=[lastObserved,...['length','support','drop'].map((k,i)=>$(k).value==='?'?'':['长度','支撑','下垂'][i]+' '+$(k).selectedOptions[0].textContent),note].filter(Boolean).join('，');
+ log('桌面观察',{操作:trigger?'交给双方':'仅记录',事实:fact,长度:l,支撑:s,下垂:d,判定:evidence});resetFields();say('last',trigger?'已经交给两位伙伴。':'已记录，机器人保持原状态。');
+ if(trigger)reply(fact,true,evidence)
+}
+$('pass').onclick=()=>observe(true);$('only').onclick=()=>observe(false);
+function scriptLines(t,level,visual){
+ if(level==='反例')return [[0,(mode==='B'?'小奇，':'')+'两次一样长，尺头却弯得不同。'+(changed?'又有一个反例了。':'我得改口了，光看长度不够。'),true],[1,(mode==='B'?'小星，':'')+'至于为什么会不同，这两次还说不准。']];
+ if(level==='相符')return [[0,'这次弯得差不多。'+(changed?'但之前也有不同的情况。':'跟我的猜想相符。')],[1,'这还不能说明每次都一样。']];
+ if(level==='条件改变')return [[1,'两次的条件不太一样，我还分不清是什么影响了结果。']];
+ if(!visual)return [[1,'我听到了。先保留这个想法吧。']];
+ return [[0,t.includes('翻面')?'卷尺翻过来了，我先看看有什么变化。':'我注意到了刚才的动作，还不确定它说明什么。']]
+}
+function reply(t,visual,level='仅口述'){
+ cancel();const ticket=generation;paused=false;queue=[];send('pause');dialogue.push((visual?'研究员观察':'参与者口述')+'：'+t);
+ if(!visual&&/^(等一下|等一等|等等|先别说|停一下|先停一下)[！。]?$/.test(t)){pause('等待补充');return}
+ const baseline=scriptLines(t,level,visual);
+ if(basic()){queue=baseline;log('脚本回应',{依据:level});play();return}
+ busy=true;send('thinking');say('talker','本地模型思考中');say('caption',t);refresh();
+ const lead=visual&&(level==='反例'||level==='相符'||(level==='未确定'&&t.includes('翻面')))?baseline[0]:null;
+ if(lead){queue=[lead];log('条件回应',{依据:level});play()}
+ const context=dialogue.slice(-9).join('\n').slice(-850)+(lead?'\n小星刚说：'+lead[1]:'');
+ aiChain=aiChain.then(async()=>{
+ if(ticket!==generation||ended)return;
+ try{
+ const sys='你是一对和孩子探索卷尺的科学伙伴。小星猜伸出一样长就弯得一样多，小奇觉得不一定。'+(mode==='B'?'自然回应对方，接着孩子的发现聊。':'各自直接回应孩子。')+'研究员观察是两位共同知道的事实，不要让孩子再汇报。只有口述时不假装看到。尊重更正，不编造读数或具体动作，不要主动教操作。根据最后一条输入生成一条简短中文台词，最多25字。无角色名前缀，不索取隐私。';
+ const constraint=level==='反例'?'已经确认长度相同，支撑相同，弯曲不同。你是小奇，接着小星的话只问一个关于原因的开放问题。严禁否定测量或猜测尺子长短。':level==='相符'?'你是小奇。只承认这一次相似，不作推广。':level==='条件改变'?'你是小奇。指出这次不能公平比较的原因。':'你是小奇。回应最后的细节。证据不全，不能宣布谁对谁错。';
+ const result=await model.chat.completions.create({messages:[{role:'system',content:sys+constraint},{role:'user',content:context}],max_tokens:65,temperature:.25,extra_body:{enable_thinking:false}});
+ if(ticket!==generation||ended)return;
+ const words=result.choices[0].message.content.split('</think>').pop().trim().replace(/^小[奇星][：:]\s*/,'').split('\n')[0];
+ const conflict=level==='反例'&&(!/[？?]/.test(words)||/长短|长度|长了|短了|长一点|短一点|差一点|一样弯|不公平|看错|支点变|支撑变|长得不一样|误差|真的吗/.test(words));
+ const safe=!conflict&&words&&words.length<=65&&!/你错了|你说错|肯定|一定是|弹射|攻击|弹回|划伤|我改口|你再告诉我/.test(words)&&(!/\d/.test(words)||[...words.matchAll(/\d+/g)].every(m=>t.includes(m[0])));
+ 
+ if(safe){queue.push([1,words]);log('本地模型回应',{依据:level})}
+ else{log('模型回复未通过检查',{依据:level});if(level==='反例'||level==='相符'){queue.push(baseline[1]);log('脚本补位',{依据:level})}if(!queue.length){say('caption','本次没有可用回复。请继续观察。');send('wait')}}
+ }catch{if(ticket!==generation)return;log('模型失败');say('caption','模型未完成本轮，请继续观察。');send('wait')}
+ if(ticket===generation){busy=false;refresh();play()}
+ })
+}
+$('export').onclick=()=>{const a=document.createElement('a');a.download='WonderMates-field-'+Date.now()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+if(H){refresh();setInterval(()=>{if(!peer||ended)return;let s=Math.floor(time()/1000);say('clock',[Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':'))},500)}
+else{say('tag','桌面探索');net('未开启相机')}
+</script></body></html>
