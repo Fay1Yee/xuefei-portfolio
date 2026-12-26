@@ -2,19 +2,20 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f8f2;color:#193c3b;font:16px/1.6 system-ui,"PingFang SC",sans-serif}main{max-width:980px;margin:auto;padding:20px}header,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}header{margin:4px 0 21px}strong{font-size:23px;letter-spacing:-1px}strong i{color:#e9a015;font-style:normal}small,footer,.hint{font-size:13px;color:#52716d}button,select,textarea{font:inherit;color:inherit;border-radius:14px;border:1px solid #cedbd5;background:white;padding:10px 16px}button,select{cursor:pointer}button{font-weight:600}button:hover{border-color:#237365;background:#f1fbf7}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}.solid,.solid:hover{background:#145e52;color:white;border-color:#145e52}nav button,footer button{font-size:14px;padding:7px 12px}#stage{position:relative;isolation:isolate;background:radial-gradient(#b0cfc5 0.85px,transparent 1px) 0 0/19px 19px,#e3f1ea;border-radius:30px;padding:20px 24px 13px;overflow:hidden;border:1px solid #cde2d9}#stage:before{content:'';position:absolute;background:#d3e8da;z-index:-1;inset:72% -25% -100%;border-radius:50%}#top{display:flex;justify-content:space-between;font-size:14px;font-weight:600}#status{color:#176755}#bubble{background:white;padding:17px 24px;border-radius:21px;max-width:610px;margin:22px auto 6px;text-align:center;box-shadow:0 5px #193c3b0b;position:relative}#line{font-weight:650;font-size:clamp(19px,2.4vw,25px);line-height:1.45;min-height:2.9em;display:grid;place-items:center}#who{font-size:14px;font-weight:bold;color:#357368}#stage[data-s="0"] #who{color:#9a5c00}#stage[data-s="1"] #who{color:#276ab0}#pair{display:flex;justify-content:space-evenly;align-items:flex-end;margin:auto;max-width:680px}.bot{width:34%;text-align:center;font-weight:700;transition:transform .3s}.bot svg{display:block;width:100%}.bot span{display:inline-block;background:#fff9;padding:3px 20px;border-radius:30px;font-size:14px}#stage[data-s="0"] #star,#stage[data-s="1"] #wiz{transform:translateY(-8px)}#stage[data-s="0"] #star span{background:#ffda77}#stage[data-s="1"] #wiz span{background:#abcfff}#tape{width:24%;margin-bottom:30px}.bar{margin:18px 0 10px;justify-content:center}.bar button{min-width:142px}#tip{text-align:center;min-height:26px;margin:4px 0 18px}footer{border-top:1px solid #dde4db;padding-top:14px}details{margin:16px 0}summary{cursor:pointer;font-weight:650}p{margin:8px 0}dialog{width:min(580px,95%);background:#fbfcf8;border:1px solid #d9e2dd;border-radius:24px;color:inherit;padding:22px;max-height:92dvh}dialog::backdrop{background:#102f2da6}dialog h2{margin:0;font-size:21px}label{display:block;margin:9px 0}input{accent-color:#145e52}select,textarea{width:100%}textarea{resize:vertical}#decision{background:#e2f2e9;border-radius:14px;padding:10px 14px;margin:12px 0}#log{max-height:280px;overflow:auto;font-size:14px}#log div{padding:7px;border-bottom:1px solid #dde5df;white-space:pre-wrap;overflow-wrap:anywhere}#mode{width:auto;font-size:14px}#ops{justify-content:center}body.screen main>*:not(#stage){display:none}body.screen main{max-width:1200px}body.screen #stage{margin-top:5vh}body.screen #pair{max-width:850px}body.screen #line{font-size:clamp(20px,3vw,32px)}[hidden]{display:none!important}
 @media(max-width:650px){main{padding:13px}header{margin:0 0 13px}strong{font-size:20px}nav{gap:5px}nav button{padding:6px 9px;font-size:13px}#stage{padding:15px 10px;border-radius:22px}#bubble{padding:12px;margin:15px 2px 12px}#line{min-height:4.35em}.bot{width:39%}.bot span{padding:2px 12px}#tape{width:22%}.bar button{min-width:0;padding:12px 14px}.bar{gap:6px}#top{font-size:12px}footer{gap:7px}#mode{padding:8px}dialog{padding:16px}}
-</style></head><body><main>
-<header><strong><i>✦</i> WonderMates</strong><nav><button id="audio">朗读关</button><button id="cast">投屏窗口</button><button id="share">复制链接</button></nav></header>
+#quick{text-align:center;margin:16px auto}#quick div{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}#quick button{background:#fff;border:1px solid #8cb9ab;padding:13px 18px}#quick button:hover{background:#dff3e9}#quick button:last-child{background:transparent;border-color:transparent;color:#52716d;font-weight:400;font-size:14px}#tools{border-top:1px solid #d9e6de;padding:12px 0;color:#506c66;font-size:14px}#tools summary{font-weight:400}#tools nav{margin:14px 0}#tools footer{border:0;padding:0}#tip:empty,.bar:has(button:not([hidden])) ~ #quick[hidden]{display:none}.bar:not(:has(button:not([hidden]))){margin:0}#start{padding:13px 38px}#resume{font-size:14px} @media(max-width:540px){#quick div{gap:7px}#quick button{padding:12px;font-size:15px}#quick button:last-child{width:100%;padding:5px}#quick p{font-size:14px}} </style></head><body><main>
+<header><strong><i>✦</i> WonderMates</strong><nav><button id="audio">朗读关</button></nav></header>
 <section id="stage"><div id="top"><span>01　卷尺实验室</span><span id="status">准备中</span></div>
 <div id="bubble" aria-live="polite"><div id="who">小星 × 小奇</div><div id="line">一把卷尺，两个猜想。<br>你可以随时加入。</div></div>
 <div id="pair"><div id="star" class="bot"></div>
 <svg id="tape" viewBox="0 0 160 115" aria-label="卷尺"><ellipse cx="80" cy="102" rx="73" ry="8" fill="#aac9b7"/><g stroke="#203f3e" stroke-width="3.5" stroke-linejoin="round"><path d="M81 83H8v14h73" fill="#ffdb75"/><path d="M8 81v20m12-18v9m10-9v5m10-5v9m10-9v5m10-5v9"/><path d="M60 96V54Q60 16 101 16H110Q148 16 148 58V85Q148 99 132 99H60Z" fill="#ff9867"/><path d="M58 97V60Q58 22 95 22Q132 22 132 60V97Z" fill="#ffbf71"/><circle cx="95" cy="59" r="24" fill="#254646"/><circle cx="95" cy="59" r="16" fill="#fff2cb"/><path d="M69 26l13-8 4 8-13 8z" fill="#214440"/></g></svg>
 <div id="wiz" class="bot"></div></div></section>
-<div class="row bar"><button id="start" class="solid">开始讨论</button><button id="pause" disabled>我要介入</button><button id="submit" hidden>提供观察</button><button id="resume" hidden>继续讨论</button></div>
-<div id="tip" class="hint">桌面准备一把卷尺。随时按空格或点击「我要介入」让双方停下。</div>
-<footer><select id="mode" aria-label="交互模式"><option value="B">B · 双机互相讨论</option><option value="A">A · 双机分别回应</option></select><div class="row"><button id="reset">重新开始</button><button id="save">下载记录</button></div></footer>
+<div class="row bar"><button id="start" class="solid">听听它们怎么说</button><button id="pause" disabled>等一下</button><button id="resume" hidden>继续讨论</button></div>
+<div id="tip" class="hint">准备一把卷尺，试完点一下你看到的结果。</div>
+<section id="quick" hidden><p>同一把尺，伸出一样长、支撑方式一样时</p><div><button data-v="equal">弯得差不多</button><button data-v="diff">弯得不一样</button><button data-v="?">还没法比较</button></div></section>
+<details id="tools"><summary>研究员工具</summary><nav><button id="cast">投屏窗口</button><button id="share">复制链接</button><button id="submit" hidden>详细记录</button></nav><footer><select id="mode" aria-label="交互模式"><option value="B">B · 双机互相讨论</option><option value="A">A · 双机分别回应</option></select><div class="row"><button id="reset">重新开始</button><button id="save">下载记录</button></div></footer>
 <details><summary>试走记录 <span id="count">0</span></summary><div id="log"></div></details>
-<details><summary>如何试走与投屏</summary><p>成人技术预演 · v0.2。可先独自试用，也可由一人操作、一人动手。双人试走时将「投屏窗口」拖至第二块屏幕，只让参与者看角色对话。投屏使用同一浏览器的子窗口，不跨手机同步。</p><p>开始后，想插话时按空格。说完、做完后由操作者填写实际观察。开场讲完会一直等，不催促。相同观点不必反复提交。中文朗读取决于浏览器语音，若无声音可用字幕。没有自动聆听、视觉识别或实体车控制。</p><p>请用带锁且边缘完好的卷尺，扶住缓慢收回，勿向人弹回。不要输入个人信息。记录仅在本页内存，刷新或重开前请先下载。复制链接只分享空白试走页。</p></details>
-<dialog id="form"><h2>刚才观察到了什么？</h2><small>由操作者填写 · 参与者窗口保持静默</small>
+<details><summary>如何试走与投屏</summary><p>成人技术预演 · v0.3。可先独自试用，也可由一人操作、一人动手。双人试走时将「投屏窗口」拖至第二块屏幕，只让参与者看角色对话。投屏使用同一浏览器的子窗口，不跨手机同步。</p><p>开始后，想插话时按空格。单人可直接点选结果。正式试走只展示投屏窗口，操作者用「详细记录」填写条件，不向参与者显示快捷选项。开场讲完会一直等，不催促。相同观点不必反复提交。中文朗读取决于浏览器语音，若无声音可用字幕。没有自动聆听、视觉识别或实体车控制。</p><p>请用带锁且边缘完好的卷尺，扶住缓慢收回，勿向人弹回。不要输入个人信息。记录仅在本页内存，刷新或重开前请先下载。复制链接只分享空白试走页。</p></details>
+</details><dialog id="form"><h2>刚才观察到了什么？</h2><small>由操作者填写 · 参与者窗口保持静默</small>
 <label>现场情况<select id="kind"><option value="none">只有想法，或还没有结果</option><option value="single">只有一次观察</option><option value="pair">有两次可比较的记录</option><option value="unclear">没有看清，或存在争议</option></select></label>
 <div id="checks" hidden><label><input type="checkbox" id="length"> 同一把尺，伸出读数相同</label><label><input type="checkbox" id="support"> 支点和起始方向相同，前端均悬空</label><label>前端下垂<select id="result"><option value="?">无法辨认</option><option value="equal">看起来差不多</option><option value="diff">有明显差异</option></select></label></div>
 <label>原话或读数（可选，仅供记录）<textarea id="note" rows="2" maxlength="500" placeholder="写下当时说了什么、做了什么"></textarea></label>
@@ -40,7 +41,7 @@ function log(type,details={}){
 function state(s,msg){
  phase=s;$('status').textContent=({talk:'正在讨论',gap:'换人说话',wait:'等待中',hold:'已暂停'})[s];
  $('start').hidden=true;$('pause').disabled=false;$('pause').hidden=s==='hold'||s==='wait';$('submit').hidden=!['hold','wait'].includes(s);
- $('submit').className='solid';$('resume').hidden=s!=='hold'||!seq.length;$('tip').textContent=msg;sync()
+ $('submit').className='solid';$('resume').hidden=s!=='hold'||!seq.length;$('quick').hidden=!['hold','wait'].includes(s);$('tip').textContent='';sync()
 }
 function stop(){version++;clearTimeout(timer);if(voice&&speech)speech.cancel()}
 function turn(i,t,opening=false,update=false){return {i,t,opening,update}}
@@ -55,9 +56,9 @@ function play(){
  if(opening)said[i]=true;if(update)rev=true;
  log('说完',{角色:names[i],立场:rev?'已修正':'初始',补充:!opening&&i===1});seq.shift();
  if(!seq.length){play();return}
- $('stage').dataset.s='';state('gap','现在也可以介入。');timer=setTimeout(play,2000)
+ $('stage').dataset.s='';state('gap','现在也可以介入。');timer=setTimeout(play,1100)
  }
- const ms=Math.max(3400,t.length*220);
+ const ms=Math.max(2700,t.length*155);
  if(voice&&speech){let u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.95;u.pitch=i?0.91:1.12;
  u.onend=done;u.onerror=()=>{if(key===version){clearTimeout(timer);log('朗读不可用，转字幕');timer=setTimeout(done,ms)}};
  timer=setTimeout(done,ms+7000);speech.speak(u)
@@ -84,15 +85,22 @@ function openForm(){
  if(!['hold','wait'].includes(phase))return;
  $('kind').value='none';$('result').value='?';$('length').checked=$('support').checked=false;$('note').value='';preview();$('form').showModal()
 }
-function respond(){
- const e=judge(),pair=$('kind').value==='pair',again=hasCounter;
- const data={判定:e,情况:$('kind').selectedOptions[0].textContent,原话:$('note').value,开场完整:said.every(Boolean)};
- if(pair)Object.assign(data,{同尺同长:$('length').checked,支撑一致:$('support').checked,下垂:$('result').selectedOptions[0].textContent});
+document.querySelectorAll('[data-v]').forEach(btn=>btn.onclick=()=>{
+ if(!['hold','wait'].includes(phase))return;
+ const r=btn.dataset.v;
+ $('kind').value=r==='?'?'unclear':'pair';$('result').value=r;
+ $('length').checked=$('support').checked=false;$('note').value='';
+ respond(true)
+});
+function respond(quick=false){
+ const e=quick?({equal:'E2',diff:'E3','?':'EX'})[$('result').value]:judge(),pair=$('kind').value==='pair',again=hasCounter;
+ const data={来源:quick?"快捷自报，未核验条件":"操作者记录",判定:e,情况:$('kind').selectedOptions[0].textContent,原话:$('note').value,开场完整:said.every(Boolean)};
+ if(pair&&quick)Object.assign(data,{自报下垂:$("result").selectedOptions[0].textContent});if(pair&&!quick)Object.assign(data,{同尺同长:$('length').checked,支撑一致:$('support').checked,下垂:$('result').selectedOptions[0].textContent});
  log('提交观察',data);$('form').close();
  if(e==='E3')hasCounter=true;
  let x,y;
  if(e==='E0'){x='我先不下新结论。';y=again?'刚才那次不同的结果还得算进去。':'我也先保留自己的猜想。'}
- if(e==='EX'){x='这次我没看清。';y=again?'上次一样长却弯得不同，这一点还在。':'那这次还不能下结论。'}
+ if(e==='EX'){x=quick?'那就先不下结论。':'这次我没看清。';y=again?'上次一样长却弯得不同，这一点还在。':'那这次还不能下结论。'}
  if(e==='E1'){x=pair?'这两次还有别的条件没对上。':'这次只有一个结果。';y=again?'之前的反例还在，我的想法没变。':'这一回还分不出哪种猜想更合适。'}
  if(e==='E2'){x=again?'这次弯得差不多，不过上回可不一样。':'这两次弯得差不多，跟我的猜想相符。';y=again?'对，两种结果都出现过。只看长度还不够。':'这两次相似，还不能确定每次都一样。'}
  if(e==='E3'){x=rev?'这回又是一样长，却弯得不同。':'两次一样长，却弯得不同。我改主意了，光看长度不够。';y='这说明一样长也能弯得不同。具体原因还没定。'}
@@ -109,15 +117,15 @@ document.querySelectorAll('.eyes').forEach((g,i)=>g.setAttribute('transform','tr
 else{
 $('start').onclick=()=>{
  mode=$('mode').value;$('mode').disabled=true;began=performance.now();
- log('开始',{版本:'0.2',朗读:voice});
+ log('开始',{版本:'0.3',朗读:voice});
  document.querySelectorAll('.eyes').forEach((g,i)=>g.setAttribute('transform','translate('+(mode==='A'?0:i?-9:9)+' 0)'));
  seq=[turn(0,'我猜，卷尺伸出来一样长，前头就会弯得一样多。',true),turn(1,(mode==='B'?'小星，我的猜法不同。':'我的猜法是这样的。')+'一样长的时候，前头也可能弯得不一样。',true)];play()
 };
 $('audio').onclick=()=>{if(!speech)return;if(phase==='talk')hold();voice=!voice;$('audio').textContent=voice?'朗读开':'朗读关'};
 if(!speech){$('audio').disabled=true;$('audio').textContent='仅字幕'}
 $('pause').onclick=hold;$('resume').onclick=()=>{log('继续');play()};$('submit').onclick=openForm;
-$('form').onchange=preview;$('cancel').onclick=()=>$('form').close();$('send').onclick=respond;
-document.addEventListener('keydown',ev=>{if(ev.code!=='Space'||$('form').open||ev.target.tagName==='SELECT')return;ev.preventDefault();if(ev.repeat)return;if(phase==='idle')$('start').click();else if(['hold','wait'].includes(phase))openForm();else hold()});
+$('form').onchange=preview;$('cancel').onclick=()=>$('form').close();$('send').onclick=()=>respond();
+document.addEventListener('keydown',ev=>{if(ev.code!=='Space'||ev.target.closest('#tools,#quick')||$('form').open||ev.target.tagName==='SELECT')return;ev.preventDefault();if(ev.repeat)return;if(phase==='idle')$('start').click();else if(['hold','wait'].includes(phase))$('quick').querySelector('button').focus();else hold()});
 $('cast').onclick=()=>{win=window.open(location.href.split('#')[0]+'#stage','wmstage','width=1040,height=760');if(!win)$('tip').textContent='请允许浏览器弹出投屏窗口。';else {win.focus();sync()}};
 window.addEventListener('message',e=>{if(e.source===win&&e.data==='ready')sync()});
 $('share').onclick=async()=>{const url='https://fay1yee.github.io/xuefei-portfolio/project-media/wondermates-tape/';try{await navigator.clipboard.writeText(url);$('share').textContent='已复制';setTimeout(()=>$('share').textContent='复制链接',1600)}catch{prompt('复制空白试走页链接',url)}};
