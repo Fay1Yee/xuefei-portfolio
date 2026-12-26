@@ -16,7 +16,7 @@ main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;let
 <div class="panel"><div class="row" style="justify-content:space-between"><b>事件记录</b><button id="export">下载记录</button></div><div id="journal"></div><small>只导出事件与文字，含口述转写。刷新前请下载。</small></div>
 </div><div>
 <section class="panel" id="startbox"><h1>邀请一位试走者</h1><p class="sub">先在电脑创建本场链接，私发给对方。对方用另一部手机打开，准备一把带锁卷尺。画面接通后自动开始，静默 30 秒、开场 20 秒、自主探索 90 秒、反馈 5 分钟。</p>
-<div class="row"><button class="solid" id="create">创建专属链接</button><select id="mode" aria-label="交流模式"><option value="B">B · 相互讨论</option><option value="A">A · 分别回应</option></select></div>
+<div class="row"><button class="solid" id="create">创建专属链接</button><select id="mode" aria-label="交流模式"><option value="B">B · 围绕证据讨论</option><option value="A">A · 分别回应孩子</option></select></div>
 <div id="linkbox" hidden><input readonly id="invite" aria-label="本场邀请链接"><div class="row"><button id="copy">复制邀请</button><button id="open">本机另开参与页</button></div><small>仅限本场一人。请勿公开转发，结束即失效。</small></div>
 <div id="approval" hidden><p>确认对方页面也显示 <b id="code"></b> 后允许接入。</p><div class="row"><button id="accept" class="solid">允许接入</button><button id="decline">拒绝</button></div></div>
 <p class="sub">使用 PeerJS 协助配对，桌面画面通过 WebRTC 传输。先取得成人同意。本页不录制视频，不收集姓名。</p></section>
@@ -29,7 +29,7 @@ main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;let
 <label>前端下垂<select id="drop"><option value="?">还没比较或看不清</option><option value="same">两次相似</option><option value="diff">两次明显不同</option></select></label>
 <textarea id="note" maxlength="160" rows="2" placeholder="可选，记录读数或新现象，不写身份信息" aria-label="观察补充"></textarea>
 <button id="saveObs" class="solid" disabled>记录观察</button>
-<p class="sub">动作点选即记。比较两次操作后再保存一条观察，看不清的项留空。备注不参与判断。主动报告可即时回应。系统只核对最近 30 秒的比较，允许晚记 8 秒。</p></section>
+<p class="sub">动作点选即记。比较两次操作后再保存一条观察，看不清的项留空。备注不参与判断。主动报告可即时回应。最近 30 秒的比较可用于三轮回应，允许晚记 8 秒。</p></section>
 </div></div></section>
 <section id="guest" hidden>
 <section id="privacy" class="panel"><h1>把卷尺放到桌上吧</h1><p>这是成人试走。小星和小奇的会按时讨论，也会回应你的发言，回应内容参考研究员记录的桌面事实。你可以只看，也可以动手或说话。</p><p>先预览，只拍手和桌面，避开人脸及私人信息。确认共享后，一位研究员会看到实时画面。网页不录制视频。请扶住卷尺慢慢收回。</p>
@@ -167,9 +167,9 @@ function speak(d){
  $('interrupt').hidden=false;say('guestNote','桌面共享中 · 你可以随时加入。');
  document.querySelectorAll('.eyes').forEach((g,i)=>g.setAttribute('transform','translate('+(d.mode==='A'?0:i?-8:8)+' 0)'));
  const done=reason=>{if(current===d.n&&!ended){send('ack',{n:d.n,reason});current=-1}};
- const fallback=()=>setTimeout(()=>done('字幕计时结束'),Math.max(2700,d.t.length*160));
+ const fallback=()=>setTimeout(()=>done('字幕计时结束'),d.hold||Math.max(2700,d.t.length*160));
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return fallback();
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.t);u.lang='zh-CN';u.pitch=d.i?.92:1.1;u.onend=()=>done('朗读完成');u.onerror=fallback;speechSynthesis.speak(u)
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.t);u.lang='zh-CN';u.rate=1;u.pitch=d.i?.92:1.1;u.onend=()=>done('朗读完成');u.onerror=fallback;speechSynthesis.speak(u)
 }
 function interrupt(type){current=-1;speechSynthesisSafe()?.cancel();send(type)}
 $('interrupt').onclick=()=>interrupt('pause');
@@ -215,9 +215,32 @@ $('saveObs').onclick=()=>{
  }
  resetFields();say('last','观察已保存。单个动作点选即记。')
 };
+// Paired scripts share one scheduler. Only wording and addressee vary.
+const paired=(A,B)=>mode==='B'?B:A;
+const discussions={
+ 反例:[
+  ['你的结果支持了我的猜想，一样长也能弯得不同。','小星，你本来猜会一样，可这两次弯得不同。'],
+  ['从你的结果看，光看长度还猜不出会弯多少。','小奇，你猜的情况出现了。光看长度还不够。']
+ ],
+ 相似:[
+  ['你这两次弯得差不多，可我猜的是有时会不同。','小星，这回和你猜的一样，可我说的是有时会不同。'],
+  ['你的结果只说明这两次相似，不能说每次都一样。','小奇，我懂了。这两次相似，不能说每次都一样。']
+ ],
+ 条件变化:[
+  ['看了你这两次的结果，我还分不清是什么起了作用。','小星，条件变了，我也分不清是什么起了作用。'],
+  ['光凭你这两次的结果，我还不能确定原来的猜想。','小奇，我同意。凭这两次结果，还不能确定我的猜想。']
+ ]
+};
+const peers={
+ 保留:['小奇，我还拿不准，先保留原来的猜想。','小星，我也没法下结论。','小星，我现在还不能确定。'],
+ 条件变化:['小奇，这两次条件不同，我还不能下结论。','小星，我分不清是哪一点起了作用。','小星，我说不准是哪一点起了作用。'],
+ 相似:['小奇，这两次弯得差不多，和我猜的一样。','小星，这两次还不能代表每一次。','小星，还不能说次次都一样。'],
+ 反例:['小奇，一样长却弯得不一样，我得改口了。','小星，看来只看长度还不够。','小星，看来光知道长度还不够。'],
+ 已修正:['小奇，我记得有一次，一样长却弯得不一样。','小星，所以光看长度还不够。','小星，所以只看长度还不够。']
+};
 const bank={
- 保留:['我还拿不准，先保留原来的猜想。','我也还没法下结论。','我也还不能确定。'],
- 条件变化:['这两次条件不同，我还不能下结论。','我也分不清是哪一点起了作用。','我也说不准是哪一点起了作用。'],
+ 保留:['我还拿不准，先保留原来的猜想。','我现在还没法下结论。','我现在还不能确定。'],
+ 条件变化:['这两次条件不同，我还不能下结论。','我分不清是哪一点起了作用。','我说不准是哪一点起了作用。'],
  相似:['这两次弯得差不多，和我猜的一样。','我觉得这两次还不能代表每一次。','我觉得这两次还不能说明次次都一样。'],
  反例:['一样长却弯得不一样，我得改口了。','看来只看长度还不够。','看来光知道长度还不够。'],
  已修正:['我记得有一次，一样长却弯得不一样。','所以我觉得光看长度还不够。','所以我觉得只看长度还不够。']
@@ -231,22 +254,28 @@ async function selectLine(w,lines){
  if(!ended&&!w.done&&elapsed()<w.second&&/^[12]$/.test(v))w.variant=Number(v)
  }catch{if(!ended)log('模型不可用，使用固定台词')}finally{busy=false}
 }
-function emit(i,t,source,slot,limit,direct=false){
- speaking=true;current++;until=limit;active={来源:source,窗口:slot,序号:current,角色:names[i]};
- send('turn',{i,t,n:current,mode:direct?'A':mode});say('talker',names[i]+' 正在说');say('caption',t);
+function emit(i,t,source,slot,limit,direct=false,meta={}){
+ const route=direct?'A':mode;
+ const target=route==='A'?'参与者':names[1-i];
+ speaking=true;current++;until=limit;active={来源:source,窗口:slot,序号:current,角色:names[i],对象:target,下发毫秒:elapsed(),...meta};
+ send('turn',{i,t,n:current,mode:route,hold:meta.展示毫秒});say('talker',names[i]+' → '+target);say('caption',t);
  log('下发台词',{...active,内容:t})
 }
 function closeLine(reason){
  if(!speaking)return;
  const ok=['朗读完成','字幕计时结束'].includes(reason);
- if(active.kind==='反例'&&ok){
+ if(active.kind==='反例'&&active.轮次===1&&ok&&!changed){
    log('已表达修正',{发言号:active.claim,回执:reason});
    changed=true;
    for(const w of windows)if(!w.done){w.done=true;log('跳过窗口',{窗口:w.id,原因:'已当场修正'})}
  }
- if(follow&&active.claim===follow.id){if(ok)follow.ready=elapsed()+350;else follow=null}
+ if(follow&&active.claim===follow.id){
+   if(!ok)follow=null;
+   else if(active.轮次===3){log('三轮完成',{发言号:follow.id,总毫秒:elapsed()-follow.start});follow=null}
+   else follow.ready=Math.max(active.下发毫秒+active.展示毫秒,elapsed())+350
+ }
  if(active.来源==='反馈'&&active.角色===names[0]&&windows[active.窗口-1].level==='反例'&&['朗读完成','字幕计时结束'].includes(reason))changed=true;
- speaking=false;log('发言结束',{...active,原因:reason});say('talker','观察中');
+ speaking=false;log('发言结束',{...active,耗时毫秒:elapsed()-active.下发毫秒,原因:reason});say('talker','观察中');
  if(reason!=='朗读完成'&&reason!=='字幕计时结束')send('pause');else send('wait')
 }
 let recent=null,waiting=null,follow=null,fragment='',fragmentAt=-Infinity,serialClaim=0;
@@ -278,17 +307,24 @@ function decide(c,f){
  if(!c.different&&!c.similar)return '不明确';
  return f.level
 }
+function playEvidence(n){
+ const f=follow, index=f.index++, pair=f.lines[index];
+ const hold=Math.max(2700,Math.max(...pair.map(t=>t.length))*200);
+ f.ready=Infinity;
+ emit([0,1,0][index],paired(...pair),index?'证据接话':'证据回应',0,n+13000,index===0,
+   {claim:f.id,kind:f.kind,轮次:index+1,展示毫秒:hold})
+}
 function respond(p,n){
  const f=recent&&recent.at>=p.at-30000&&recent.at<=p.at+8000?recent:null;
  const kind=decide(p.c,f),measure=f?.cm?'两次都拉到'+f.cm+'厘米':'两次拉得一样长';
- let line,second='';
+ let line;
  switch(kind){
  case '反例':
    line='你'+measure+'，弯得却不一样。'+(changed?'这也说明光看长度不够。':'你的实验让我改了主意。');
-   second='这组结果说明，光看长度猜不出会弯多少。';break;
+   break;
  case '相似':
    line='你'+measure+'，弯得也差不多。'+(changed?'这次和上次的反例不一样。':'这次和我猜的一样。');
-   second='这两次相似，还不能说每次都一样。';break;
+   break;
  case '条件变化':line=f.l==='diff'?'你这两次拉出的长度不同，我还不能判断一样长时会怎样。':'你这两次的支撑条件变了，我还分不清是什么造成的。';break;
  case '不符':line='你说的结果和我记下的对不上，我先不下结论。';break;
  case '不明确':line='你比较了两次，我还没听清弯的程度有什么区别。';break;
@@ -302,9 +338,10 @@ function respond(p,n){
  log('即时判断',{发言号:p.id,依据:kind,观察毫秒:claim&&f?f.at:'无',转写后毫秒:n-p.at,补核:!!p.retry});
  if(claim)grace=Math.max(grace,n+12000);
  for(const w of windows)if(w.second&&!w.done){w.done=true;log('跳过第二句',{窗口:w.id,原因:'参与者接话'})}
- emit(kind==='称呼'?p.i:0,line,claim?'证据回应':'交流回应',0,n+13000,true);
- active.kind=kind;active.claim=p.id;
- if(second)follow={line:second,ready:Infinity,id:p.id};
+ if(discussions[kind]){
+   follow={id:p.id,kind,index:0,start:n,lines:[[line,line],...discussions[kind]]};
+   playEvidence(n)
+ }else emit(kind==='称呼'?p.i:0,line,claim?'证据回应':'交流回应',0,n+13000,true,{kind,claim:p.id,轮次:1});
  ackAt=n
 }
 function hear(t,now){
@@ -325,7 +362,10 @@ function participant(d){
  const now=elapsed();
  if(d.type==='mic'){if(d.t!=='开')voice=false;log('语音状态',{状态:String(d.t).slice(0,50)});return}
  if(!['pause','voice','silence','words'].includes(d.type))return;
- if(['voice','words','pause'].includes(d.type)){follow=null;waiting=null}
+ if(['voice','words','pause'].includes(d.type)){
+   if(follow)log('三轮打断',{发言号:follow.id,已下发:follow.index});
+   follow=null;waiting=null
+ }
  if(d.type==='pause'){pending=null;fragment=''}
  if(d.type==='voice')voice=true;
  if(d.type==='words')voice=false;
@@ -337,10 +377,13 @@ function participant(d){
 }
 function startProtocol(){
  origin=time();$('startbox').hidden=true;refresh();say('caption','静默观察，系统将在第 30 秒开场。');
- log('自动计时开始',{协议:'卷尺-3',匹配秒:30,补核秒:8,断句毫秒:650,组别:mode,回应:basic()?'固定':modelID,窗口秒:'200 / 290 / 380',宽限秒:8,最多延后秒:15});
+ log('自动计时开始',{协议:'卷尺-4',匹配秒:30,补核秒:8,断句毫秒:650,组别:mode,回应:basic()?'固定':modelID,窗口秒:'200 / 290 / 380',宽限秒:8,最多延后秒:15});
  ticker=setInterval(tick,100);tick()
 }
-const opening=[{at:30000,t:'我猜，卷尺伸出来一样长，前头就会弯得一样多。'},{at:40000,t:'我猜，一样长的时候，前头也可能弯得不一样。'}];
+const opening=[
+ {at:30000,lines:['我想，卷尺伸出来一样长，前头就会弯得一样多。','小奇，我猜卷尺伸出来一样长，前头就会弯得一样多。']},
+ {at:40000,lines:['我的猜想是，一样长的时候，前头也可能弯得不一样。','小星，我觉得不一定。一样长也可能弯得不一样。']}
+];
 function tick(){
  if(!live||ended)return;
  const n=elapsed(),stage=n<30000?'静默观察':n<50000?'开场':n<140000?'自主探索':n<440000?'反馈':'完成';
@@ -356,13 +399,13 @@ function tick(){
  }
  if(n<440000&&!block){
    if(pending){const p=pending;pending=null;if(p.c.report)fragment='';respond(p,n)}
-   else if(follow&&n>=follow.ready){emit(1,follow.line,'证据接话',0,n+10000);follow=null}
+   else if(follow&&n>=follow.ready)playEvidence(n)
  }
   for(const [i,o] of opening.entries()){
  if(o.done||n<o.at)continue;
  if(n>=o.at+3000){o.done=true;log('开场缺失',{句:i+1,原因:block||'错过时段'});continue}
  if(block||speaking||follow)continue;
- o.done=true;emit(i,o.t,'开场',0,o.at+10000)
+ o.done=true;emit(i,paired(...o.lines),'开场',0,o.at+10000)
  }
  for(const w of windows){
  if(w.done||n<w.at)continue;
@@ -374,13 +417,13 @@ function tick(){
  
  w.second=n+8000;
  log('窗口开启',{窗口:w.id,计划毫秒:w.at,依据:w.level,观察毫秒:fact?.at??'无'});
- emit(0,bank[w.level][0],'反馈',w.id,w.second);selectLine(w,bank[w.level]);continue
+ emit(0,paired(bank,peers)[w.level][0],'反馈',w.id,w.second);selectLine(w,bank[w.level]);continue
  }
  if(n<w.second)continue;
  w.done=true;
  if(block||speaking||n<grace||n>w.second+1000){log('跳过第二句',{窗口:w.id,原因:block||(n<grace?'比较后留白':'未空闲或错过时段')});continue}
  log('接话来源',{窗口:w.id,来源:w.variant?'模型选句':'固定台词'});
- emit(1,bank[w.level][w.variant||1],'反馈',w.id,n+8000)
+ emit(1,paired(bank,peers)[w.level][w.variant||1],'反馈',w.id,n+8000)
  }
  const target=[30000,50000,140000,...windows.filter(w=>!w.done).map(w=>w.second||w.at),440000].find(x=>x>n||windows.some(w=>!w.done&&(w.second||w.at)===x));
  say('phase',phase+' · '+(n>=440000?'本场结束':target<=n?'等待空档':Math.ceil((target-n)/1000)+' 秒后'+(target===440000?'结束':target===30000?'开场':target===50000?'开始自主探索':target===140000?'进入反馈阶段':'检查发言时机')));
