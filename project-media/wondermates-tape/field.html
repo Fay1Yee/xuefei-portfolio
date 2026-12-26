@@ -12,26 +12,26 @@ main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;let
 <div class="grid"><div>
 <div id="monitor"><video id="remote" muted autoplay playsinline></video><div id="standby"><b>等候桌面画面</b><br>从斜侧面拍到手、尺身刻度和悬空的尺头</div></div>
 <div class="panel" id="leftTools"><div class="row" id="logbar"><b id="talker">等待开始</b><small id="clock">00:00</small></div><div id="caption">只有对方确认共享后，这里才会有画面。</div><p id="transcript" class="sub">对方可以全程不说话。</p>
-<div class="row"><button id="go" class="solid" disabled>开始讨论</button><button id="hold" disabled>暂停</button><button id="next" disabled>继续</button><button id="exit" disabled>结束本场</button></div></div>
+<div class="row"><b id="phase">连接后自动计时</b><button id="exit" disabled>结束本场</button></div></div>
 <div class="panel"><div class="row" style="justify-content:space-between"><b>事件记录</b><button id="export">下载记录</button></div><div id="journal"></div><small>只导出事件与文字，含口述转写。刷新前请下载。</small></div>
 </div><div>
-<section class="panel" id="startbox"><h1>邀请一位试走者</h1><p class="sub">先在电脑创建本场链接，私发给对方。对方用另一部手机打开，准备一把带锁卷尺。研究员可先观察，再手动开始讨论。</p>
+<section class="panel" id="startbox"><h1>邀请一位试走者</h1><p class="sub">先在电脑创建本场链接，私发给对方。对方用另一部手机打开，准备一把带锁卷尺。画面接通后自动开始，静默 30 秒、开场 20 秒、自主探索 90 秒、反馈 5 分钟。</p>
 <div class="row"><button class="solid" id="create">创建专属链接</button><select id="mode" aria-label="交流模式"><option value="B">B · 相互讨论</option><option value="A">A · 分别回应</option></select></div>
 <div id="linkbox" hidden><input readonly id="invite" aria-label="本场邀请链接"><div class="row"><button id="copy">复制邀请</button><button id="open">本机另开参与页</button></div><small>仅限本场一人。请勿公开转发，结束即失效。</small></div>
 <div id="approval" hidden><p>确认对方页面也显示 <b id="code"></b> 后允许接入。</p><div class="row"><button id="accept" class="solid">允许接入</button><button id="decline">拒绝</button></div></div>
 <p class="sub">使用 PeerJS 协助配对，桌面画面通过 WebRTC 传输。先取得成人同意。本页不录制视频，不收集姓名。</p></section>
-<section class="panel" id="brain"><div class="row"><b>回应方式</b><select id="engine" aria-label="回应方式"><option value="ai">本地模型</option><option value="basic">脚本联调</option></select></div><div id="setup"><button id="load">加载 Qwen3.5</button><progress hidden id="bar" max="1"></progress></div><p id="info" class="sub">仅研究员电脑加载，首次约 1.1 GB。也可先用脚本联调检查画面和事件。</p></section>
+<section class="panel" id="brain"><div class="row"><b>回应方式</b><select id="engine" aria-label="回应方式"><option value="basic">固定台词</option><option value="ai">本地模型选句</option></select></div><div id="setup" hidden><button id="load">加载 Qwen3.5</button><progress hidden id="bar" max="1"></progress></div><p id="info" class="sub">对照试走建议统一用固定台词。创建链接后锁定组别与回应方式。</p></section>
 <section id="control" class="panel"><h2>你看到了什么？</h2><div id="actions"></div>
 <p class="sub" id="last">动作只记入时间线，不代表参与者想验证什么。</p>
 <label>两次伸出读数<select id="length"><option value="?">还没比较或看不清</option><option value="same">同一把尺，读数相同</option><option value="diff">读数不同</option></select></label>
 <label>支撑条件<select id="support"><option value="?">还没比较或看不清</option><option value="same">支点与起始方向相同，前端都悬空</option><option value="diff">支点、方向或托举有变化</option></select></label>
 <label>前端下垂<select id="drop"><option value="?">还没比较或看不清</option><option value="same">两次相似</option><option value="diff">两次明显不同</option></select></label>
 <textarea id="note" maxlength="160" rows="2" placeholder="可选，记录读数或新现象，不写身份信息" aria-label="观察补充"></textarea>
-<div class="row"><button id="pass" class="solid" disabled>让它们接着聊</button><button id="only" disabled>仅记录</button></div>
-<p class="sub">只记你看清的事实。动作可以单独触发回应，无需参与者开口。若要给孩子留出主动解释的机会，先选「仅记录」。</p></section>
+<button id="saveObs" class="solid" disabled>记录观察</button>
+<p class="sub">动作点选即记。比较两次操作后再保存一条观察，看不清的项留空。备注不参与判断。系统在反馈阶段第 60、150、240 秒检查是否发言。</p></section>
 </div></div></section>
 <section id="guest" hidden>
-<section id="privacy" class="panel"><h1>把卷尺放到桌上吧</h1><p>这是成人试走。小星和小奇的部分回应由研究员观察桌面后触发。你可以只看，也可以动手或说话。</p><p>先预览，只拍手和桌面，避开人脸及私人信息。确认共享后，一位研究员会看到实时画面。网页不录制视频。请扶住卷尺慢慢收回。</p>
+<section id="privacy" class="panel"><h1>把卷尺放到桌上吧</h1><p>这是成人试走。小星和小奇的发言由系统定时安排，回应内容参考研究员记录的桌面事实。你可以只看，也可以动手或说话。</p><p>先预览，只拍手和桌面，避开人脸及私人信息。确认共享后，一位研究员会看到实时画面。网页不录制视频。请扶住卷尺慢慢收回。</p>
 <p class="sub">使用 PeerJS 协助建立连接。不开麦也能试走。开启语音时，浏览器可能把声音发送给识别服务商，转写文字会发送给研究员并可被导出。请勿透露个人信息。</p>
 <label><input type="checkbox" id="consent"> 我是成人，了解以上安排并同意试走</label><div class="row"><button id="preview" class="solid" disabled>预览我的桌面</button></div></section>
 <div id="show" hidden><section id="stage"><div id="top"><span>01　卷尺实验室</span><span id="status">准备中</span></div>
@@ -77,7 +77,7 @@ async function prepare(){
  const spec=mlc.prebuiltAppConfig.model_list.find(x=>x.model_id===modelID);
  const appConfig={...mlc.prebuiltAppConfig,model_list:[{...spec,model_lib:spec.model_lib.replace('raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main','cdn.jsdelivr.net/gh/mlc-ai/binary-mlc-llm-libs@main'),model:'https://modelscope.cn/models/mlc-ai/'+modelID+'/resolve/master/'}]};
  model=await mlc.CreateMLCEngine(modelID,{initProgressCallback,appConfig});await warm();
- $('setup').hidden=true;say('info','本地模型已就绪 · 研究员标记事实，系统核对条件，小奇由模型接话。'); }catch(err){
+ $('setup').hidden=true;say('info','本地模型已就绪 · 模型只为小奇选择等义台词。'); }catch(err){
  model=null;console.warn('模型初始化失败',stage,String(err).slice(0,160));
  $('bar').hidden=true;$('load').disabled=false;$('load').textContent='重新加载';
  $('info').textContent=stage==='WebGPU'?'本机没有可用的 WebGPU，请使用开启硬件加速的新版桌面 Chrome。':stage+'加载失败。请检查网络、浏览器可用存储与显存后重试。本轮未启动。'
@@ -85,13 +85,13 @@ async function prepare(){
 }
 
 const joining=location.hash.startsWith('#join='),room=location.hash.slice(6).split('.'),H=!joining;
-let peer,dc,call,media,approved=false,ended=false,live=false,started=false,secret='',pairCode='',pendingPeer,beat,lastBeat,rec,listenOn=false,record=[],t0=performance.now(),dialogue=[],queue=[],generation=0,current=0,speaking=false,paused=false,watch,aiChain=Promise.resolve(),busy=false,changed=false,mode='B',lastSpeech='',lastObserved='',round=0;
+let peer,dc,call,media,approved=false,ended=false,live=false,secret='',pairCode='',pendingPeer,beat,lastBeat,rec,listenOn=false,record=[],t0=performance.now(),current=0,speaking=false,busy=false,changed=false,mode='B',lastSpeech='';
 const id=()=>crypto.randomUUID(),say=(k,s)=>$(k).textContent=s,net=s=>say('net',s),err=s=>say('alert',s),link=()=>location.href.split('#')[0],time=()=>Math.round(performance.now()-t0);
 $(H?'host':'guest').hidden=false;
-function log(kind,data={}){if(!H)return;const row={ms:time(),事件:kind,...data};record.push(row);const el=document.createElement('div');el.textContent=(row.ms/1000).toFixed(1)+'s　'+kind+'　'+Object.values(data).join(' · ');$('journal').prepend(el)}
+function log(kind,data={}){if(!H)return;const row={ms:time(),场内毫秒:origin===null?null:elapsed(),阶段:phase,事件:kind,...data};record.push(row);const el=document.createElement('div');el.textContent=(row.场内毫秒===null?'准备 '+(row.ms/1000).toFixed(1):(row.场内毫秒/1000).toFixed(1))+'s　'+kind+'　'+Object.values(data).join(' · ');$('journal').prepend(el)}
 function send(type,data={}){if(dc?.open)try{dc.send({type,...data})}catch{finish('连接已中断')}}
 function finish(reason){
- if(ended)return;ended=true;live=false;clearInterval(beat);clearTimeout(watch);generation++;queue=[];stopMic();speechSynthesisSafe()?.cancel();model?.interruptGenerate?.();
+ if(ended)return;if(H&&speaking){log('发言结束',{...active,原因:'本场结束'});speaking=false}ended=true;live=false;clearInterval(beat);clearInterval(ticker);stopMic();speechSynthesisSafe()?.cancel();model?.interruptGenerate?.();
  media?.getTracks().forEach(t=>t.stop());$('camera').srcObject=null;$('remote').srcObject=null;
  call?.close();dc?.close();peer?.destroy();net('已结束');err(reason);log('结束',{原因:reason});
  $('standby').hidden=false;say('standby','画面已关闭');$('linkbox').hidden=$('approval').hidden=true;
@@ -107,7 +107,7 @@ function rtc(){
  const init=()=>{const p=peer=new Peer(id(),{config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}});
  p.on('open',resolve);p.on('error',e=>{if(ended)return;if(approved&&live){err('信令异常，若画面停止请结束并重新配对。');return}finish('配对失败。请检查网络或使用新邀请。')});
  p.on('call',c=>{if(!H||!approved||c.peer!==dc?.peer||c.metadata?.key!==secret||call){c.close();return}
- call=c;c.on('stream',s=>{if(ended)return;$('remote').srcObject=s;$('remote').onplaying=()=>{if(live||ended)return;live=true;net('桌面已连接');$('standby').hidden=true;send('live');log('桌面已连接');say('caption','可以先静默观察，准备好后开始讨论。');refresh()};
+ call=c;c.on('stream',s=>{if(ended)return;$('remote').srcObject=s;$('remote').onplaying=()=>{if(live||ended)return;live=true;net('桌面已连接');$('standby').hidden=true;send('live');log('桌面已连接');startProtocol()};
  s.getVideoTracks()[0].onended=()=>finish('桌面共享已停止。')});watchCall(c)});
  p.on('connection',c=>{if(!H||dc||c.metadata?.key!==secret){c.on('open',()=>c.close());return}connect(c)});
  };
@@ -127,20 +127,22 @@ function connect(c){
  if(!H&&d.type==='yes'&&!approved){approved=true;net('连接中');call=peer.call(dc.peer,media,{metadata:{key:room[1]}});watchCall(call);setTimeout(()=>{if(!live&&!ended)finish('视频没有连通，已关闭摄像头。请换同一网络。')},23000);return}
  if(!approved)return;
  if(H){
- if(d.type==='ack'&&d.n===current&&speaking)complete(d.n);
- if(d.type==='pause'&&started&&(speaking||busy||queue.length))pause('参与者介入');
- if(d.type==='words'&&typeof d.t==='string'){const t=d.t.slice(0,320);say('transcript','参与者　'+t);log('口述转写',{原话:t});if(started){if(paused&&queue.length&&/^(继续|接着说|继续说)[。！]?$/.test(t))$('next').click();else reply(t,false)}}
- if(d.type==='mic')log('语音状态',{状态:String(d.t).slice(0,50)});
+ if(d.type==='ack'&&d.n===current&&speaking&&['朗读完成','字幕计时结束'].includes(d.reason))closeLine(d.reason);
+ if(d.type==='shown'&&d.n===current)log('参与端显示',{序号:d.n});
+ participant(d);
+
+
+
  }else{
- if(d.type==='live'){live=true;net('共享中');$('guest').classList.add('live');$('show').hidden=false;$('speech').hidden=false;say('guestNote','桌面已共享，等待研究员开始。');say('line','我们准备好了。');say('status','等待开始');return}
+ if(d.type==='live'){live=true;net('共享中');$('guest').classList.add('live');$('show').hidden=false;$('speech').hidden=false;say('guestNote','桌面已共享，可以随时加入。开启语音后可叫小星或小奇。');say('line','我们准备好了。');say('status','等待开始');return}
  if(d.type==='turn')speak(d);
- if(d.type==='pause'){current=-1;speechSynthesisSafe()?.cancel();say('status','暂停');say('line','轮到你了。');say('who','小星 × 小奇');$('stage').dataset.s=''}
+ if(d.type==='pause'){current=-1;speechSynthesisSafe()?.cancel();say('status','等待中');say('line','我们先停一下。');say('who','小星 × 小奇');$('stage').dataset.s=''}
  if(d.type==='wait'){say('status','等待中');$('stage').dataset.s=''}
- if(d.type==='thinking'){say('status','思考中');$('stage').dataset.s='';if($('line').textContent==='轮到你了。')say('line','我们在想刚才的发现。')}
+
  }
  })
 }
-$('create').onclick=async()=>{t0=performance.now();$('create').disabled=true;net('正在创建');secret=id();try{const key=await rtc();if(ended)return;
+$('create').onclick=async()=>{t0=performance.now();$('create').disabled=true;net('正在创建');secret=id();mode=$('mode').value;refresh();try{const key=await rtc();if(ended)return;
  $('invite').value=link()+'#join='+key+'.'+secret;$('linkbox').hidden=false;net('等待参与者');$('exit').disabled=false;log('创建场次')
  }catch{finish('配对服务加载失败，请检查网络并重试。')}};
 $('invite').onclick=()=>$('invite').select();
@@ -160,16 +162,16 @@ $('preview').onclick=async()=>{
 $('join').onclick=async()=>{if(!media||H||ended)return;$('join').hidden=true;say('leave','停止共享');net('正在配对');pairCode=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
  try{await rtc();if(ended)return;setTimeout(()=>{if(!dc?.open&&!ended)finish('连接超时，预览已关闭。')},26000);connect(peer.connect(room[0],{reliable:true,metadata:{key:room[1],code:pairCode}}))}catch{finish('配对未成功，已关闭摄像头。')}};
 function speak(d){
- if(!live)return;current=d.n;lastSpeech=d.t;say('line',d.t);say('who',names[d.i]+' → '+(d.mode==='B'?names[1-d.i]:'你'));say('status','正在讨论');$('stage').dataset.s=String(d.i);
+ if(!live)return;current=d.n;send('shown',{n:d.n});lastSpeech=d.t;say('line',d.t);say('who',names[d.i]+' → '+(d.mode==='B'?names[1-d.i]:'你'));say('status','正在讨论');$('stage').dataset.s=String(d.i);
  $('interrupt').hidden=false;say('guestNote','桌面共享中 · 你可以随时加入。');
  document.querySelectorAll('.eyes').forEach((g,i)=>g.setAttribute('transform','translate('+(d.mode==='A'?0:i?-8:8)+' 0)'));
- const done=()=>{if(current===d.n&&!ended){send('ack',{n:d.n});current=-1}};
- const fallback=()=>setTimeout(done,Math.max(2700,d.t.length*160));
+ const done=reason=>{if(current===d.n&&!ended){send('ack',{n:d.n,reason});current=-1}};
+ const fallback=()=>setTimeout(()=>done('字幕计时结束'),Math.max(2700,d.t.length*160));
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return fallback();
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.t);u.lang='zh-CN';u.pitch=d.i?.92:1.1;u.onend=done;u.onerror=fallback;speechSynthesis.speak(u)
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.t);u.lang='zh-CN';u.pitch=d.i?.92:1.1;u.onend=()=>done('朗读完成');u.onerror=fallback;speechSynthesis.speak(u)
 }
-function interrupt(){current=-1;speechSynthesisSafe()?.cancel();send('pause')}
-$('interrupt').onclick=interrupt;
+function interrupt(type){current=-1;speechSynthesisSafe()?.cancel();send(type)}
+$('interrupt').onclick=()=>interrupt('pause');
 function stopMic(){listenOn=false;const r=rec;rec=null;r?.abort();say('speech','开启语音')}
 $('speech').onclick=()=>{
  if(listenOn){stopMic();say('micTip','麦克风已关');send('mic',{t:'关'});return}
@@ -177,87 +179,129 @@ $('speech').onclick=()=>{
  if(!R)return say('micTip','浏览器无法转写，可继续静默试走。');
  const r=rec=new R();r.lang='zh-CN';r.continuous=true;r.interimResults=true;listenOn=true;
  r.onstart=()=>{if(r!==rec)return;say('speech','关闭语音');say('micTip','正在转写，建议戴耳机。');send('mic',{t:'开'})};
- r.onspeechstart=()=>{if(rec===r)interrupt()};
+ r.onspeechstart=()=>{if(rec===r)interrupt('voice')};r.onspeechend=()=>{if(rec===r)send('silence')};
  r.onresult=e=>{if(rec!==r)return;for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript.trim();if(e.results[i].isFinal&&t&&!(t.length>6&&lastSpeech.includes(t)))send('words',{t})}};
  r.onerror=()=>{if(rec===r){stopMic();say('micTip','语音不可用，仍可静默试走。');send('mic',{t:'识别异常'})}};
  r.onend=()=>{if(rec===r){stopMic();say('micTip','语音已停止，可重新开启。');send('mic',{t:'关'})}};try{r.start()}catch{stopMic()}
 };
 const basic=()=>$('engine').value==='basic';
+let grace=0,origin=null,phase='',ticker,quiet=0,voice=false,pending=null,first=false,ackAt=-Infinity,lastPair=null,counter=null,until=0,active=null;
+const windows=[200,290,380].map((s,i)=>({id:i+1,at:s*1000}));
+const elapsed=()=>time()-origin;
 function refresh(){
- $('go').disabled=!live||started||(!basic()&&!model);
- $('pass').disabled=!started||!live;
- $('only').disabled=!live;
- $('next').disabled=!paused||!queue.length;
- $('hold').disabled=!started||paused||(!speaking&&!busy&&!queue.length);
- $('engine').disabled=$('mode').disabled=started;
- for(const b of $('actions').children)b.disabled=!live
+ $('create').disabled=ended||!!secret||loading||(!basic()&&!model);
+ $('engine').disabled=$('mode').disabled=!!secret||loading;
+ for(const b of document.querySelectorAll('#control button,#control select,#control textarea'))b.disabled=!live;
 }
-$('engine').onchange=()=>{$('setup').hidden=basic()||!!model;say('info',basic()?'仅用于测试配对与条件分支。台词按脚本播放，不调用模型。':model?'本地模型已就绪。':'请先加载模型，首次约 1.1 GB。');refresh()};
-$('load').onclick=async()=>{await prepare();refresh()};
-$('go').onclick=()=>{
- if(!live||started||!basic()&&!model)return;
- started=true;mode=$('mode').value;$('startbox').hidden=true;log('开始讨论',{模式:mode,引擎:basic()?'脚本':modelID});
- lastObserved='';say('last','请记录开场以后的动作。');resetFields();
- queue=[[0,'我猜，卷尺伸出来一样长，前头就会弯得一样多。'],[1,(mode==='B'?'小星，我跟你想得不一样。':'我还有个猜想。')+'一样长的时候，前头也可能弯得不一样。']];play()
-};
-function play(){
- if(ended||!live||paused||speaking)return;
- if(!queue.length&&busy){say('talker','小奇思考中');send('thinking');refresh();return}if(!queue.length){say('talker','等待参与者');send('wait');refresh();return}
- const [i,t]=queue[0];speaking=true;current++;send('turn',{i,t,n:current,mode});say('talker',names[i]+' 正在说');say('caption',t);log('开始发言',{角色:names[i],内容:t});refresh();
- const key=current;watch=setTimeout(()=>{if(key===current&&speaking)pause('未收到播放完成回执')},Math.max(18000,t.length*380))
-}
-function complete(n){clearTimeout(watch);const [i,t,revised]=queue.shift();speaking=false;
- if(revised)changed=true;dialogue.push(names[i]+'：'+t);log('说完',{角色:names[i],已改口:changed});refresh();setTimeout(()=>{if(current===n)play()},480)}
-function cancel(){generation++;current++;clearTimeout(watch);if(busy)model?.interruptGenerate?.();busy=speaking=false}
-function pause(reason){if(paused)return;cancel();paused=true;send('pause');log('暂停',{原因:reason});say('talker','暂停中');refresh()}
-$('hold').onclick=()=>pause('研究员暂停');$('next').onclick=()=>{paused=false;log('继续');play()};
+$('engine').onchange=()=>{$('setup').hidden=basic()||!!model;say('info',basic()?'两组共用固定台词与触发规则。':model?'模型已就绪，只为小奇选择等义台词。':'先加载模型，首次约 1.1 GB。模型只为小奇选择等义台词。');refresh()};
+$('load').onclick=async()=>{const ready=prepare();refresh();await ready;refresh()};
 const acts=['拿起卷尺','拉伸','翻面','移动支点','重复操作','展示读数','放下卷尺'];
-for(const t of acts){let btn=document.createElement('button');btn.textContent=t;btn.onclick=()=>{lastObserved=t;log('动作',{阶段:started?'讨论后':'开场前',动作:t});say('last','最近记下了「'+t+'」。可以继续观察。')};$('actions').append(btn)}
-function resetFields(){for(const k of ['length','support','drop'])$(k).value='?';$('note').value='';lastObserved=''}
-function observe(trigger){
- if(!live||trigger&&!started)return;
+for(const t of acts){let btn=document.createElement('button');btn.textContent=t;btn.onclick=()=>{log('动作',{动作:t});say('last','已记录「'+t+'」')};$('actions').append(btn)}
+function resetFields(){for(const k of ['length','support','drop'])$(k).value='?';$('note').value=''}
+$('saveObs').onclick=()=>{
+ if(!live)return;
  const l=$('length').value,s=$('support').value,d=$('drop').value,note=$('note').value.trim();
- if(!lastObserved&&!note&&l+s+d==='???'){say('last','请先标记看到的动作或条件。');return}
- const evidence=l==='same'&&s==='same'&&d==='diff'?'反例':l==='same'&&s==='same'&&d==='same'?'相符':l==='diff'||s==='diff'?'条件改变':'未确定';
- const fact=[lastObserved,...['length','support','drop'].map((k,i)=>$(k).value==='?'?'':['长度','支撑','下垂'][i]+' '+$(k).selectedOptions[0].textContent),note].filter(Boolean).join('，');
- log('桌面观察',{操作:trigger?'交给双方':'仅记录',事实:fact,长度:l,支撑:s,下垂:d,判定:evidence});resetFields();say('last',trigger?'已经交给两位伙伴。':'已记录，机器人保持原状态。');
- if(trigger)reply(fact,true,evidence)
-}
-$('pass').onclick=()=>observe(true);$('only').onclick=()=>observe(false);
-function scriptLines(t,level,visual){
- if(level==='反例')return [[0,(mode==='B'?'小奇，':'')+'两次一样长，尺头却弯得不同。'+(changed?'又有一个反例了。':'我得改口了，光看长度不够。'),true],[1,(mode==='B'?'小星，':'')+'至于为什么会不同，这两次还说不准。']];
- if(level==='相符')return [[0,'这次弯得差不多。'+(changed?'但之前也有不同的情况。':'跟我的猜想相符。')],[1,'这还不能说明每次都一样。']];
- if(level==='条件改变')return [[1,'两次的条件不太一样，我还分不清是什么影响了结果。']];
- if(!visual)return [[1,'我听到了。先保留这个想法吧。']];
- return [[0,t.includes('翻面')?'卷尺翻过来了，我先看看有什么变化。':'我注意到了刚才的动作，还不确定它说明什么。']]
-}
-function reply(t,visual,level='仅口述'){
- cancel();const ticket=generation;paused=false;queue=[];send('pause');dialogue.push((visual?'研究员观察':'参与者口述')+'：'+t);
- if(!visual&&/^(等一下|等一等|等等|先别说|停一下|先停一下)[！。]?$/.test(t)){pause('等待补充');return}
- const baseline=scriptLines(t,level,visual);
- if(basic()){queue=baseline;log('脚本回应',{依据:level});play();return}
- busy=true;send('thinking');say('talker','本地模型思考中');say('caption',t);refresh();
- const lead=visual&&(level==='反例'||level==='相符'||(level==='未确定'&&t.includes('翻面')))?baseline[0]:null;
- if(lead){queue=[lead];log('条件回应',{依据:level});play()}
- const context=dialogue.slice(-9).join('\n').slice(-850)+(lead?'\n小星刚说：'+lead[1]:'');
- aiChain=aiChain.then(async()=>{
- if(ticket!==generation||ended)return;
+ if(!note&&l+s+d==='???')return say('last','请先填入看到的条件或备注。单个动作已自动保存。');
+ const level=l==='diff'||s==='diff'?'条件变化':l==='same'&&s==='same'&&d!=='?'?(d==='diff'?'反例':'相似'):'不完整';
+ const at=elapsed();
+ log('观察',{读数:l,支撑:s,下垂:d,备注:note,分类:level});
+ if(at>=30000&&level!=='不完整'){
+   lastPair={level,at};
+   if(level==='反例')counter=lastPair;
+   if(level!=='条件变化')grace=at+8000;
+ }
+ resetFields();say('last','观察已保存。单个动作点选即记。')
+};
+const bank={
+ 保留:['我还拿不准，先保留原来的猜想。','我也还没法下结论。','我也还不能确定。'],
+ 条件变化:['这两次条件不同，我还不能下结论。','我也分不清是哪一点起了作用。','我也说不准是哪一点起了作用。'],
+ 相似:['这两次弯得差不多，和我猜的一样。','我觉得这两次还不能代表每一次。','我觉得这两次还不能说明次次都一样。'],
+ 反例:['一样长却弯得不一样，我得改口了。','看来只看长度还不够。','看来光知道长度还不够。'],
+ 已修正:['我记得有一次，一样长却弯得不一样。','所以我觉得光看长度还不够。','所以我觉得只看长度还不够。']
+};
+async function selectLine(w,lines){
+ if(basic()||busy)return;
+ busy=true;
  try{
- const sys='你是一对和孩子探索卷尺的科学伙伴。小星猜伸出一样长就弯得一样多，小奇觉得不一定。'+(mode==='B'?'自然回应对方，接着孩子的发现聊。':'各自直接回应孩子。')+'研究员观察是两位共同知道的事实，不要让孩子再汇报。只有口述时不假装看到。尊重更正，不编造读数或具体动作，不要主动教操作。根据最后一条输入生成一条简短中文台词，最多25字。无角色名前缀，不索取隐私。';
- const constraint=level==='反例'?'已经确认长度相同，支撑相同，弯曲不同。你是小奇，接着小星的话只问一个关于原因的开放问题。严禁否定测量或猜测尺子长短。':level==='相符'?'你是小奇。只承认这一次相似，不作推广。':level==='条件改变'?'你是小奇。指出这次不能公平比较的原因。':'你是小奇。回应最后的细节。证据不全，不能宣布谁对谁错。';
- const result=await model.chat.completions.create({messages:[{role:'system',content:sys+constraint},{role:'user',content:context}],max_tokens:65,temperature:.25,extra_body:{enable_thinking:false}});
- if(ticket!==generation||ended)return;
- const words=result.choices[0].message.content.split('</think>').pop().trim().replace(/^小[奇星][：:]\s*/,'').split('\n')[0];
- const conflict=level==='反例'&&(!/[？?]/.test(words)||/长短|长度|长了|短了|长一点|短一点|差一点|一样弯|不公平|看错|支点变|支撑变|长得不一样|误差|真的吗/.test(words));
- const safe=!conflict&&words&&words.length<=65&&!/你错了|你说错|肯定|一定是|弹射|攻击|弹回|划伤|我改口|你再告诉我/.test(words)&&(!/\d/.test(words)||[...words.matchAll(/\d+/g)].every(m=>t.includes(m[0])));
+ const res=await model.chat.completions.create({messages:[{role:'user',content:'选一句自然的回应，只输出1或2。前句：'+lines[0]+' 1 '+lines[1]+' 2 '+lines[2]}],temperature:0,max_tokens:8,extra_body:{enable_thinking:false}});
+ const v=res.choices[0].message.content.split('</think>').pop().trim();
+ if(!ended&&!w.done&&elapsed()<w.second&&/^[12]$/.test(v))w.variant=Number(v)
+ }catch{if(!ended)log('模型不可用，使用固定台词')}finally{busy=false}
+}
+function emit(i,t,source,slot,limit,direct=false){
+ speaking=true;current++;until=limit;active={来源:source,窗口:slot,序号:current,角色:names[i]};
+ send('turn',{i,t,n:current,mode:direct?'A':mode});say('talker',names[i]+' 正在说');say('caption',t);
+ log('下发台词',{...active,内容:t})
+}
+function closeLine(reason){
+ if(!speaking)return;
+ if(active.来源==='反馈'&&active.角色===names[0]&&windows[active.窗口-1].level==='反例'&&['朗读完成','字幕计时结束'].includes(reason))changed=true;
+ speaking=false;log('发言结束',{...active,原因:reason});say('talker','观察中');
+ if(reason!=='朗读完成'&&reason!=='字幕计时结束')send('pause');else send('wait')
+}
+function participant(d){
+ if(!live)return;
+ const now=elapsed();
+ if(d.type==='mic'){if(d.t!=='开')voice=false;log('语音状态',{状态:String(d.t).slice(0,50)});return}
+ if(!['pause','voice','silence','words'].includes(d.type))return;
+ if(d.type==='voice')voice=true;
+ if(d.type==='silence')voice=false;
+ quiet=Math.max(quiet,now+(d.type==='pause'?8000:1200));
+ if(d.type!=='silence')closeLine('参与者打断');
+ if(d.type!=='words'){log('参与端事件',{类型:d.type});return}
+ const t=String(d.t).slice(0,320),address=/^(?:嘿|喂|哎|那个)?(?:小星|小兴|小奇|小琪|小齐|你们|两个机器人)/.test(t.replace(/[\s，、。！!]/g,''));
+ say('transcript','参与者　'+t);log('口述转写',{原话:t,句首称呼:address});
+ if(address&&now>=30000){
+ if(!first){first=true;log('首次识别到称呼')}
+ if(now-ackAt>=8000&&!pending)pending={i:/小[奇琪齐]/.test(t)?1:0,deadline:now+15000};
+ else log('合并称呼')
+ }
+}
+function startProtocol(){
+ origin=time();$('startbox').hidden=true;refresh();say('caption','静默观察，系统将在第 30 秒开场。');
+ log('自动计时开始',{协议:'卷尺-2',组别:mode,回应:basic()?'固定':modelID,窗口秒:'200 / 290 / 380',宽限秒:8,最多延后秒:15});
+ ticker=setInterval(tick,100);tick()
+}
+const opening=[{at:30000,t:'我猜，卷尺伸出来一样长，前头就会弯得一样多。'},{at:40000,t:'我猜，一样长的时候，前头也可能弯得不一样。'}];
+function tick(){
+ if(!live||ended)return;
+ const n=elapsed(),stage=n<30000?'静默观察':n<50000?'开场':n<140000?'自主探索':n<440000?'反馈':'完成';
+ if(stage!==phase){phase=stage;log('阶段切换',{进入:phase})}
+ if(speaking&&n>=until)closeLine('时段结束或回执超时');
+ const block=voice?'正在说话':n<quiet?'留白中':speaking?'正在播放':'';
+ if(pending&&n>=pending.deadline){pending=null;log('称呼回应超时')}
+ if(pending&&!block&&n<440000){emit(pending.i,'我听到了。','称呼回应',0,n+4000,true);pending=null;ackAt=n}
+ for(const [i,o] of opening.entries()){
+ if(o.done||n<o.at)continue;
+ if(n>=o.at+3000){o.done=true;log('开场缺失',{句:i+1,原因:block||'错过时段'});continue}
+ if(block||speaking)continue;
+ o.done=true;emit(i,o.t,'开场',0,o.at+10000)
+ }
+ for(const w of windows){
+ if(w.done||n<w.at)continue;
+ if(!w.second){
+ if(n>=w.at+15000){w.done=true;log('跳过窗口',{窗口:w.id,原因:block||(n<grace?'比较后留白':'已超时')});continue}
+ if(block||speaking||n<grace){if(!w.deferred){w.deferred=true;log('延后窗口',{窗口:w.id,原因:block||(n<grace?'比较后留白':'称呼回应')})}continue}
+ const fact=counter||lastPair;
+ w.level=counter&&changed?'已修正':fact?.level||'保留';
  
- if(safe){queue.push([1,words]);log('本地模型回应',{依据:level})}
- else{log('模型回复未通过检查',{依据:level});if(level==='反例'||level==='相符'){queue.push(baseline[1]);log('脚本补位',{依据:level})}if(!queue.length){say('caption','本次没有可用回复。请继续观察。');send('wait')}}
- }catch{if(ticket!==generation)return;log('模型失败');say('caption','模型未完成本轮，请继续观察。');send('wait')}
- if(ticket===generation){busy=false;refresh();play()}
- })
+ w.second=n+8000;
+ log('窗口开启',{窗口:w.id,计划毫秒:w.at,依据:w.level,观察毫秒:fact?.at??'无'});
+ emit(0,bank[w.level][0],'反馈',w.id,w.second);selectLine(w,bank[w.level]);continue
+ }
+ if(n<w.second)continue;
+ w.done=true;
+ if(block||speaking||n<grace||n>w.second+1000){log('跳过第二句',{窗口:w.id,原因:block||(n<grace?'比较后留白':'未空闲或错过时段')});continue}
+ log('接话来源',{窗口:w.id,来源:w.variant?'模型选句':'固定台词'});
+ emit(1,bank[w.level][w.variant||1],'反馈',w.id,n+8000)
+ }
+ const target=[30000,50000,140000,...windows.filter(w=>!w.done).map(w=>w.second||w.at),440000].find(x=>x>n||windows.some(w=>!w.done&&(w.second||w.at)===x));
+ say('phase',phase+' · '+(n>=440000?'本场结束':target<=n?'等待空档':Math.ceil((target-n)/1000)+' 秒后'+(target===440000?'结束':target===30000?'开场':target===50000?'开始自主探索':target===140000?'进入反馈阶段':'检查发言时机')));
+ say('clock',[Math.floor(n/60000),Math.floor(n/1000)%60].map(x=>String(x).padStart(2,'0')).join(':'));
+ if(n>=440000)leave()
 }
 $('export').onclick=()=>{const a=document.createElement('a');a.download='WonderMates-field-'+Date.now()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-if(H){refresh();setInterval(()=>{if(!peer||ended)return;let s=Math.floor(time()/1000);say('clock',[Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':'))},500)}
+if(H)refresh();
 else{say('tag','桌面探索');net('未开启相机')}
 </script></body></html>
+
