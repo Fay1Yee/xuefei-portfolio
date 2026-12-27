@@ -85,7 +85,29 @@ main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;let
 @media(max-height:850px) and (max-width:480px){#recall #paper{max-width:min(100%,40vh);margin:0 auto}#tray{min-height:70px;padding:2px 6px;margin:6px 0}#tray .piece{width:18%}#recall:not(.drive) #tools{margin:5px 0}#recall #advanceRow{margin-bottom:0}}
 
 #alert.goodbye{margin:18vh auto 0;text-align:center;font-size:24px;font-weight:600;color:#17594f}
-</style></head><body><main><header><strong><i>✦</i> WonderMates<small id="tag">卷尺现场　/　成人预实验</small></strong><span id="net">未连接</span></header>
+#explore{background:#eff7f1;border-color:#bfdccd;padding:15px 18px}
+#host.exploring #explore{position:sticky;top:6px;z-index:2;box-shadow:0 4px 12px #173c3010}
+#host.exploring #control{scroll-margin-top:155px}
+@media(max-height:670px){#host.exploring #explore{position:static}}
+#explore .row{justify-content:space-between}
+#remaining{font-size:25px;line-height:1.2;letter-spacing:0;color:#145e52;font-variant-numeric:tabular-nums}
+#explore progress{display:block;width:100%;height:7px;accent-color:#197467;margin:9px 0}
+#explore p{margin:5px 0;font-size:14px}
+#explore summary{font-size:14px;color:#315c52}
+#followRows{max-height:180px;overflow:auto;margin-top:6px}
+#followRows div{border-top:1px solid #d7e7dd;font-size:14px;padding:5px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+#control #cm{width:100%;border:1px solid #cedbd5;border-radius:12px;font:inherit;color:inherit;padding:8px;margin:3px 0 8px}
+#followTools{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+#followTools button{background:#eff7f1}
+#followTools button:active{background:#cdebd8}
+#privacy label{margin-top:10px}
+#privacy input{accent-color:#145e52}
+#childOK{padding:9px 12px;border-radius:12px;background:#eff7f1}
+#privacy .row button{margin-top:14px}
+#host #control h2{font-size:17px}
+#host #control #last{min-height:24px}
+@media(min-width:781px){#host.exploring #control{padding-block:14px}#host.exploring #control button{padding:7px 12px}}
+</style></head><body><main><header><strong><i>✦</i> WonderMates<small id="tag">卷尺现场　/　研究员</small></strong><span id="net">未连接</span></header>
 <p id="alert" role="alert"></p>
 <section id="host" hidden>
 <div class="grid"><div>
@@ -94,13 +116,21 @@ main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;let
 <div class="row"><b id="phase">连接后自动计时</b><button id="exit" disabled>结束本场</button></div></div>
 <div class="panel"><div class="row" style="justify-content:space-between"><b>事件记录</b><button id="export">下载记录</button></div><div id="journal"></div><small>导出事件、重演轨迹与回答，含口述转写。刷新前请下载。</small></div>
 </div><div>
-<section class="panel" id="startbox"><h1>邀请一位试走者</h1><p class="sub">先在电脑创建本场链接，私发给对方。对方用另一部手机打开，准备一把带锁卷尺。画面接通后自动开始，静默 30 秒、开场 20 秒、自主探索 90 秒、反馈 5 分钟。</p>
+<section class="panel" id="startbox"><h1>邀请一位参与者</h1><p class="sub">在电脑上选组、创建链接，私发给对方。请用另一部手机打开，准备一把带锁卷尺。</p>
+<p class="sub">参与者报告“一样长，弯得不同”，与观察相符且机器人说完三句话后，两组都留出 <b>90 秒自由探索</b>。只有你能看到倒计时。未触发时，通常在 7 分 20 秒后进入回忆。</p>
 <div class="row"><button class="solid" id="create">创建专属链接</button><select id="mode" aria-label="交流模式"><option value="B">B · 围绕证据讨论</option><option value="A">A · 分别回应孩子</option></select></div>
 <div id="linkbox" hidden><input readonly id="invite" aria-label="本场邀请链接"><div class="row"><button id="copy">复制邀请</button><button id="open">本机另开参与页</button></div><small>仅限本场一人。请勿公开转发，结束即失效。</small></div>
 <div id="approval" hidden><p>确认对方页面也显示 <b id="code"></b> 后允许接入。</p><div class="row"><button id="accept" class="solid">允许接入</button><button id="decline">拒绝</button></div></div>
-<p class="sub">使用 PeerJS 协助配对，桌面画面通过 WebRTC 传输。先取得成人同意。本页不录制视频，不收集姓名。</p></section>
+<p class="sub">通过 PeerJS 配对，WebRTC 传输桌面画面。儿童参加前请落实研究同意流程，由监护人陪同并确认孩子自愿。本页不录制视频，不收集姓名。</p></section>
+<section id="explore" class="panel" hidden>
+<div class="row"><b id="followTitle">回应后自由探索</b><strong id="remaining" role="timer" aria-label="剩余时间"></strong></div>
+<progress id="followMeter" max="90000" value="90000" aria-label="剩余自由探索时间"></progress>
+<p id="followHint" class="sub"></p>
+<details id="followDetails"><summary id="followCounts">查看这段时间的记录</summary><div id="followRows"></div></details>
+</section>
 <section id="review" hidden class="panel"><b>自由重演与操作检验</b><div id="replayStats" hidden></div><div id="carResult" hidden></div><div id="answers"></div><div class="paper" id="mirror"></div><input id="scrub" type="range" min="0" max="0" value="0" aria-label="逐步查看重演"><p id="headings"></p><small id="frameInfo">等待操作</small><br><small>俯视 · 上 0°　右 90°　下 180°　左 270°</small></section><section class="panel" id="brain"><div class="row"><b>回应方式</b><select id="engine" aria-label="回应方式"><option value="basic">固定台词</option><option value="ai">本地模型选句</option></select></div><div id="setup" hidden><button id="load">加载 Qwen3.5</button><progress hidden id="bar" max="1"></progress></div><p id="info" class="sub">对照试走建议统一用固定台词。创建链接后锁定组别与回应方式。</p></section>
-<section id="control" class="panel"><h2>你看到了什么？</h2><div id="actions"></div>
+<section id="control" class="panel"><h2 id="controlTitle">你看到了什么？</h2><div id="actions"></div>
+<div id="followTools" hidden></div>
 <p class="sub" id="last">动作只记入时间线，不代表参与者想验证什么。</p>
 <label>两次伸出读数<select id="length"><option value="?">还没比较或看不清</option><option value="same">同一把尺，读数相同</option><option value="diff">读数不同</option></select></label>
 <label>两次相同的刻度（可选）<input id="cm" type="number" min="0.1" step="0.1" placeholder="看清时填厘米数"></label>
@@ -108,12 +138,15 @@ main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;let
 <label>前端下垂<select id="drop"><option value="?">还没比较或看不清</option><option value="same">两次相似</option><option value="diff">两次明显不同</option></select></label>
 <textarea id="note" maxlength="160" rows="2" placeholder="可选，记录读数或新现象，不写身份信息" aria-label="观察补充"></textarea>
 <button id="saveObs" class="solid" disabled>记录观察</button>
-<p class="sub">动作点选即记。比较两次操作后再保存一条观察，看不清的项留空。备注不参与判断。主动报告可即时回应。最近 30 秒的比较可用于三轮回应，允许晚记 8 秒。</p></section>
+<p class="sub" id="recordHelp">动作点选即记。比较两次操作后再保存一条观察，看不清的项留空。备注不参与判断。主动报告可即时回应。最近 30 秒的比较可用于三轮回应，允许晚记 8 秒。</p></section>
 </div></div></section>
 <section id="guest" hidden>
-<section id="privacy" class="panel"><h1>把卷尺放到桌上吧</h1><p>这是成人试走。小星和小奇会按时讨论，也会回应你的发言，回应内容参考研究员记录的桌面事实。你可以只看，也可以动手或说话。</p><p>先预览，只拍手和桌面，避开人脸及私人信息。确认共享后，一位研究员会看到实时画面。探索结束后相机会关闭。你可以回忆刚才的事，自由摆放小图重演，最后试试小汽车。小汽车任务结束后，本场就结束了。操作、提示次数、位置、文字和语音转写会交给研究员并可导出。网页不录制视频。请扶住卷尺慢慢收回。</p>
+<section id="privacy" class="panel"><h1>把卷尺放到桌上吧</h1><p>小星和小奇会说出自己的想法，也会根据你说的话和研究员看到的情况回应。你可以只看，也可以动手或说话。想停的时候可以随时退出。</p><p>先预览，只拍手和桌面，避开人脸及私人信息。确认共享后，一位研究员会看到实时画面。探索结束后相机会关闭。你可以回忆刚才的事，自由摆放小图重演，最后试试小汽车。小汽车任务结束后，本场就结束了。操作、提示次数、位置、文字和语音转写会交给研究员并可导出。网页不录制视频。请扶住卷尺慢慢收回。</p>
 <p class="sub">使用 PeerJS 协助建立连接。不开麦也能试走。开启语音时，浏览器可能把声音发送给识别服务商，转写文字会发送给研究员并可被导出。请勿透露个人信息。</p>
-<label><input type="checkbox" id="consent"> 我是成人，了解以上安排并同意试走</label><div class="row"><button id="preview" class="solid" disabled>预览我的桌面</button></div></section>
+<label><input type="radio" name="permission" id="consent"> 我是成人，了解以上安排并同意自己试走</label>
+<label><input type="radio" name="permission" id="guardian"> 我是监护人，了解以上安排，同意并陪同孩子参加</label>
+<label id="childOK" hidden><input type="checkbox" id="assent"> 我愿意和小星、小奇一起玩，想停就可以停。</label>
+<div class="row"><button id="preview" class="solid" disabled>预览我的桌面</button></div></section>
 <div id="show" hidden><section id="stage"><div id="top"><span>01　卷尺实验室</span><span id="status">准备中</span></div>
 <div id="bubble" aria-live="polite"><div id="who">小星 × 小奇</div><div id="line">一把卷尺，两个猜想。<br>你可以随时加入。</div></div>
 <div id="pair"><div id="star" class="bot"></div>
@@ -218,10 +251,22 @@ const joining=location.hash.startsWith('#join='),room=location.hash.slice(6).spl
 let peer,dc,call,media,approved=false,ended=false,live=false,secret='',pairCode='',pendingPeer,beat,lastBeat,rec,listenOn=false,record=[],t0=performance.now(),current=0,speaking=false,busy=false,changed=false,mode='B',lastSpeech='';
 const id=()=>crypto.randomUUID(),say=(k,s)=>$(k).textContent=s,net=s=>say('net',s),err=s=>say('alert',s),link=()=>location.href.split('#')[0],time=()=>Math.round(performance.now()-t0);
 $(H?'host':'guest').hidden=false;
-function log(kind,data={}){if(!H)return;const row={ms:time(),场内毫秒:origin===null?null:elapsed(),阶段:phase,事件:kind,...data};record.push(row);const el=document.createElement('div');el.textContent=(row.场内毫秒===null?'准备 '+(row.ms/1000).toFixed(1):(row.场内毫秒/1000).toFixed(1))+'s　'+kind+'　'+Object.values(data).filter(x=>typeof x!=='object').join(' · ');$('journal').prepend(el)}
+function log(kind,data={},at=origin===null?null:elapsed()){
+ if(!H)return;
+ const row={ms:time(),场内毫秒:at,阶段:phase,事件:kind,...data};
+ const inWindow=post&&!post.closed&&at>=post.start&&at<post.end;
+ if(inWindow){row.自由探索毫秒=at-post.start;row.关联发言号=post.claim}
+ record.push(row);
+ if(inWindow)trackPost(row);
+ const el=document.createElement('div');
+ el.textContent=(at===null?'准备 '+(row.ms/1000).toFixed(1):(at/1000).toFixed(1))+'s　'+kind+'　'+Object.values(data).filter(x=>typeof x!=='object').join(' · ');$('journal').prepend(el)
+}
 function send(type,data={}){if(dc?.open)try{dc.send({type,...data})}catch{finish('连接已中断')}}
 function finish(reason){
- if(ended)return;if(H&&speaking){log('发言结束',{...active,原因:'本场结束'});speaking=false}ended=true;live=false;clearInterval(beat);clearInterval(ticker);clearInterval(driveTimer);stopMic();speechSynthesisSafe()?.cancel();model?.interruptGenerate?.();
+ if(ended)return;
+ if(H&&speaking){log('发言结束',{...active,原因:'本场结束'});speaking=false}
+ if(H&&origin!==null&&!reviewing)finishPost(elapsed(),reason);
+ ended=true;live=false;clearInterval(beat);clearInterval(ticker);clearInterval(driveTimer);stopMic();speechSynthesisSafe()?.cancel();model?.interruptGenerate?.();
  media?.getTracks().forEach(t=>t.stop());$('camera').srcObject=null;$('remote').srcObject=null;
  if(H&&reviewing&&record.some(x=>x.事件==='转向检验结果'))reason='已收到自由重演和操作检验记录，请下载。';
  call?.close();dc?.close();peer?.destroy();net('已结束');err(reason);log('结束',{原因:reason});
@@ -265,7 +310,8 @@ function connect(c){
  if(!H&&d.type==='review'){beginReview();return}
  if(!H&&reviewing&&step===4&&switching&&d.type==='saved'){send('bye');finish('已完成，谢谢你！');return}
  if(H){
- if(d.type==='ack'&&d.n===current&&speaking&&['朗读完成','字幕计时结束'].includes(d.reason))closeLine(d.reason);
+ if(post&&elapsed()>=post.end){startReview();return}
+ if(d.type==='ack'&&d.n===current&&speaking&&['朗读完成','字幕计时结束'].includes(d.reason))closeLine(elapsed()>=until?'时段结束或回执超时':d.reason);
  if(d.type==='shown'&&d.n===current)log('参与端显示',{序号:d.n});
  participant(d);
 
@@ -288,16 +334,21 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('invite').
 $('open').onclick=()=>window.open($('invite').value,'_blank','noopener');
 $('accept').onclick=()=>{if(!dc?.open)return;approved=true;$('approval').hidden=true;send('yes');net('接收桌面中');log('允许接入')};
 $('decline').onclick=$('exit').onclick=$('leave').onclick=leave;
-$('consent').onchange=()=>{$('preview').disabled=!$('consent').checked};
+const allowed=()=>$('consent').checked||($('guardian').checked&&$('assent').checked);
+for(const k of ['consent','guardian','assent'])$(k).onchange=()=>{
+ $('childOK').hidden=!$('guardian').checked;
+ if(!$('guardian').checked)$('assent').checked=false;
+ $('preview').disabled=!allowed()
+};
 $('preview').onclick=async()=>{
- if(!$('consent').checked||H)return;
+ if(!allowed()||H)return;
  if(!room[0]||!room[1])return err('邀请不完整，请重新获取。');
  try{err('');$('preview').disabled=true;media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});$('camera').srcObject=media;
  media.getVideoTracks()[0].onended=()=>{if(!reviewing)finish('摄像头已关闭。')};$('privacy').hidden=true;$('camera').hidden=$('join').hidden=$('leave').hidden=false;
  say('leave','取消预览');net('仅本机预览');say('guestNote','检查画面只含手和桌面。确认后请与研究员核对号码。')
  }catch{$('preview').disabled=false;err('摄像头没有打开。请检查相机权限，并在浏览器中打开此链接。')}
 };
-$('join').onclick=async()=>{if(!media||H||ended)return;$('join').hidden=true;say('leave','停止共享');net('正在配对');pairCode=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+$('join').onclick=async()=>{if(!media||H||ended||!allowed())return;$('join').hidden=true;say('leave','停止共享');net('正在配对');pairCode=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
  try{await rtc();if(ended)return;setTimeout(()=>{if(!dc?.open&&!ended)finish('连接超时，预览已关闭。')},26000);connect(peer.connect(room[0],{reliable:true,metadata:{key:room[1],code:pairCode}}))}catch{finish('配对未成功，已关闭摄像头。')}};
 function speak(d){
  if(!live)return;current=d.n;send('shown',{n:d.n});lastSpeech=d.t;say('line',d.t);say('who',names[d.i]+' → '+(d.mode==='B'?names[1-d.i]:'你'));say('status','正在讨论');$('stage').dataset.s=String(d.i);
@@ -607,10 +658,101 @@ function receiveReview(d){
  if(state&&d.step===2){frames.push(d);$('scrub').max=frames.length-1;$('scrub').value=frames.length-1;showFrame(frames.length-1)}
  if(d.step===4&&event==='转向检验结果'){say('phase','检验已结束，请下载记录');send('saved')}
 }
+const LIMIT=440000,POST_MS=90000,POST_PHASE='回应后自由探索';
+let post=null,postTimer,postReported=false;
+const mmss=seconds=>[Math.floor(seconds/60),seconds%60].map(x=>String(x).padStart(2,'0')).join(':');
+function showRemaining(n){
+ const left=Math.max(0,post.end-n);
+ say('remaining',mmss(Math.ceil(left/1000)));
+ $('followMeter').value=left
+}
+function showCounts(){
+ const s=post.stats;
+ say('followCounts','动作 '+s.动作次数+'　比较 '+s.完整比较次数+'　转写 '+s.转写条数+'　备注 '+s.备注条数)
+}
+function trackPost(row){
+ const ms=row.自由探索毫秒,s=post.stats;
+ let text='';
+ if(row.事件==='动作'){
+  s.动作次数++;s.首次动作毫秒??=ms;
+  s.各动作次数[row.动作]=(s.各动作次数[row.动作]||0)+1;
+  text=row.动作
+ }else if(row.事件==='观察'){
+  const pair=[row.读数,row.支撑,row.下垂].every(x=>x==='same'||x==='diff');
+  if(pair){s.完整比较次数++;s.首次完整比较毫秒??=ms}
+  if(row.备注)s.备注条数++;
+  const value=(k,a,b)=>k==='same'?a:k==='diff'?b:'';
+  text=[value(row.读数,row.厘米?('均为 '+row.厘米+' cm'):'同读数','读数不同'),
+        value(row.支撑,'支撑相同','支撑变化'),value(row.下垂,'下垂相似','下垂不同'),row.备注].filter(Boolean).join('，')
+ }else if(row.事件==='口述转写'){
+  s.转写条数++;s.首次转写毫秒??=ms;
+  text='转写　'+row.原话
+ }else if(row.事件==='即时判断'&&discussions[row.依据]){
+  s.匹配报告次数++;s.首次匹配毫秒??=ms;
+  text='系统匹配　'+row.依据+'（发言 '+row.发言号+'）'
+ }else return;
+ const line=document.createElement('div');
+ line.textContent='+'+(ms/1000).toFixed(2)+' s　'+text;
+ $('followRows').prepend(line);showCounts()
+}
+function startPost(f,n){
+ if(post||postReported||reviewing||ended)return;
+ // Anchor the one shared window to the host's receipt of the last successful turn.
+ post={start:n,end:n+POST_MS,claim:f.id,closed:false,stats:{
+  动作次数:0,各动作次数:{},首次动作毫秒:null,完整比较次数:0,首次完整比较毫秒:null,
+  转写条数:0,首次转写毫秒:null,备注条数:0,匹配报告次数:0,首次匹配毫秒:null
+ }};
+ phase=POST_PHASE;
+ // A new utterance must not be treated as new evidence on the strength of the old comparison.
+ recent=waiting=pending=null;fragment='';fragmentAt=-Infinity;
+ for(const w of windows)w.done=true;
+ $('brain').hidden=true;$('explore').hidden=$('followTools').hidden=false;
+ $('host').classList?.add('exploring');
+ say('controlTitle','接下来发生了什么？');
+ say('last','动作点一下就记下，不用判断意图。');
+ say('recordHelp','新比较仍按上面的三项记录。只写备注也能保存，不会让机器人开口。');
+ $('note').placeholder='可只记原话或动作，例如“我想再换个长度”';
+ say('followHint','不提示下一步。只记录你看到的动作和听到的原话。');
+ say('phase',phase);showCounts();showRemaining(n);
+ log('阶段切换',{进入:phase},n);
+ log('自由探索开始',{发言号:f.id,依据:f.kind,原观察毫秒:f.factAt,此前已改口:f.prior,三轮回执:f.acks,计划毫秒:POST_MS,到期场内毫秒:post.end},n);
+ if(typeof setTimeout==='function')postTimer=setTimeout(tick,Math.max(0,post.end-elapsed()))
+}
+function finishPost(n,reason=''){
+ if(postReported)return;
+ postReported=true;clearTimeout(postTimer);
+ $('host').classList?.remove('exploring');
+ $('explore').hidden=false;$('followMeter').hidden=true;$('followTools').hidden=true;
+ if(!post){
+  const tried=record.some(r=>r.事件==='即时判断'&&r.依据==='反例');
+  const why=reason|| (tried?'反例回应未完整播完':'没有触发完整的即时反例回应');
+  say('followTitle','未进入回应后自由探索');say('followHint',why+'。不计为零次探究。');
+  $('followDetails').hidden=$('remaining').hidden=true;
+  log('自由探索未启动',{原因:why},n);return
+ }
+ post.closed=true;
+ const complete=n>=post.end,duration=Math.min(POST_MS,n-post.start);
+ const status=complete?'完成':'中断';
+ log('自由探索结束',{发言号:post.claim,结果:status,起始场内毫秒:post.start,计划毫秒:POST_MS,用时毫秒:duration,
+  结束偏差毫秒:Math.max(0,n-post.end),原因:reason||'计时结束',统计:{...post.stats}},n);
+ say('followTitle','回应后自由探索 · '+status);
+ $('remaining').hidden=true;
+ say('followHint',(complete?'已记录 90 秒':'仅记录 '+(duration/1000).toFixed(1)+' 秒，提前结束')+'。点击下方统计查看原话和动作。');
+ if(!$('followRows').children.length)say('followRows','没有收到动作、比较或转写记录。');
+ say('phase','自由探索已'+status)
+}
 function startReview(){
- clearInterval(ticker);reviewing=true;phase='自由回忆';speaking=false;
+ if(reviewing||ended)return;
+ const n=elapsed();
+ if(post&&n<post.end)return;
+ clearInterval(ticker);
+ if(follow)log('三轮打断',{发言号:follow.id,已下发:follow.index,原因:'探索到时'});
+ if(speaking)log('发言结束',{...active,原因:'探索到时',耗时毫秒:n-active.下发毫秒});
+ speaking=false;pending=follow=waiting=null;
+ finishPost(n);
+ reviewing=true;phase='自由回忆';
  for(const k of ['monitor','control','brain','caption','transcript'])$(k).hidden=true;
- $('review').hidden=false;say('talker','自由重演与操作检验');say('phase',phase);net('回忆阶段');log('探索结束');send('review')
+ $('review').hidden=false;say('talker','回忆、重演与操作检验');say('phase',phase);net('回忆阶段');log('探索结束');send('review')
 }
 
 const basic=()=>$('engine').value==='basic';
@@ -624,18 +766,27 @@ function refresh(){
 }
 $('engine').onchange=()=>{$('setup').hidden=basic()||!!model;say('info',basic()?'两组共用固定台词与触发规则。':model?'模型已就绪，只为小奇选择等义台词。':'先加载模型，首次约 1.1 GB。模型只为小奇选择等义台词。');refresh()};
 $('load').onclick=async()=>{const ready=prepare();refresh();await ready;refresh()};
+function canRecord(){
+ if(!live||ended||reviewing)return false;
+ if(post&&elapsed()>=post.end){startReview();return false}
+ return true
+}
 const acts=['拿起卷尺','拉伸','翻面','移动支点','重复操作','展示读数','放下卷尺'];
-for(const t of acts){let btn=document.createElement('button');btn.textContent=t;btn.onclick=()=>{log('动作',{动作:t});say('last','已记录「'+t+'」')};$('actions').append(btn)}
+for(const t of [...acts,'换到另一刻度','回到原刻度']){
+ const extra=!acts.includes(t),btn=document.createElement('button');btn.textContent=t;
+ btn.onclick=()=>{if(!canRecord()||(extra&&!post))return;log('动作',{动作:t});say('last','已记录「'+t+'」')};
+ $(extra?'followTools':'actions').append(btn)
+}
 function resetFields(){for(const k of ['length','support','drop'])$(k).value='?';$('note').value='';$('cm').value=''}
 $('saveObs').onclick=()=>{
- if(!live)return;
+ if(!canRecord())return;
  const l=$('length').value,s=$('support').value,d=$('drop').value,note=$('note').value.trim();
  if(!note&&l+s+d==='???')return say('last','请先填入看到的条件或备注。单个动作已自动保存。');
  const level=l==='diff'||s==='diff'?'条件变化':l==='same'&&s==='same'&&d!=='?'?(d==='diff'?'反例':'相似'):'不完整';
  const at=elapsed();
  const cm=l==='same'&&Number($('cm').value)>0&&Number($('cm').value)<=10000?Number($('cm').value):null;
  if(at>=30000&&l+s+d!=='???')recent={level,at,l,cm};
- log('观察',{厘米:cm,读数:l,支撑:s,下垂:d,备注:note,分类:level});
+ log('观察',{厘米:cm,读数:l,支撑:s,下垂:d,备注:note,分类:level},at);
  if(at>=30000&&level!=='不完整'){
    lastPair=recent;
    if(level==='反例')counter=lastPair;
@@ -691,20 +842,27 @@ function emit(i,t,source,slot,limit,direct=false,meta={}){
 }
 function closeLine(reason){
  if(!speaking)return;
+ const n=elapsed();
  const ok=['朗读完成','字幕计时结束'].includes(reason);
  if(active.kind==='反例'&&active.轮次===1&&ok&&!changed){
    log('已表达修正',{发言号:active.claim,回执:reason});
    changed=true;
    for(const w of windows)if(!w.done){w.done=true;log('跳过窗口',{窗口:w.id,原因:'已当场修正'})}
  }
+ if(active.来源==='反馈'&&active.角色===names[0]&&windows[active.窗口-1].level==='反例'&&ok)changed=true;
+ speaking=false;log('发言结束',{...active,耗时毫秒:n-active.下发毫秒,原因:reason},n);say('talker','观察中');
  if(follow&&active.claim===follow.id){
    if(!ok)follow=null;
-   else if(active.轮次===3){log('三轮完成',{发言号:follow.id,总毫秒:elapsed()-follow.start});follow=null}
-   else follow.ready=Math.max(active.下发毫秒+active.展示毫秒,elapsed())+350
+   else{
+    follow.acks.push(reason);
+    if(active.轮次===3){
+     const f=follow;follow=null;
+     log('三轮完成',{发言号:f.id,总毫秒:n-f.start,依据:f.kind},n);
+     if(f.kind==='反例'&&f.acks.length===3&&!post)startPost(f,n)
+    }else follow.ready=Math.max(active.下发毫秒+active.展示毫秒,n)+350
+   }
  }
- if(active.来源==='反馈'&&active.角色===names[0]&&windows[active.窗口-1].level==='反例'&&['朗读完成','字幕计时结束'].includes(reason))changed=true;
- speaking=false;log('发言结束',{...active,耗时毫秒:elapsed()-active.下发毫秒,原因:reason});say('talker','观察中');
- if(reason!=='朗读完成'&&reason!=='字幕计时结束')send('pause');else send('wait')
+ send(ok?'wait':'pause')
 }
 let recent=null,waiting=null,follow=null,fragment='',fragmentAt=-Infinity,serialClaim=0;
 function readClaim(text){
@@ -742,8 +900,9 @@ function playEvidence(n){
  emit([0,1,0][index],paired(...pair),index?'证据接话':'证据回应',0,n+13000,index===0,
    {claim:f.id,kind:f.kind,轮次:index+1,展示毫秒:hold})
 }
+const matchedObservation=p=>recent&&recent.at>=p.at-30000&&recent.at<=p.at+8000?recent:null;
 function respond(p,n){
- const f=recent&&recent.at>=p.at-30000&&recent.at<=p.at+8000?recent:null;
+ const f=matchedObservation(p);
  const kind=decide(p.c,f),measure=f?.cm?'两次都拉到'+f.cm+'厘米':'两次拉得一样长';
  let line;
  switch(kind){
@@ -767,7 +926,7 @@ function respond(p,n){
  if(claim)grace=Math.max(grace,n+12000);
  for(const w of windows)if(w.second&&!w.done){w.done=true;log('跳过第二句',{窗口:w.id,原因:'参与者接话'})}
  if(discussions[kind]){
-   follow={id:p.id,kind,index:0,start:n,lines:[[line,line],...discussions[kind]]};
+   follow={id:p.id,kind,index:0,start:n,factAt:f.at,prior:changed,acks:[],lines:[[line,line],...discussions[kind]]};
    playEvidence(n)
  }else emit(kind==='称呼'?p.i:0,line,claim?'证据回应':'交流回应',0,n+13000,true,{kind,claim:p.id,轮次:1});
  ackAt=n
@@ -776,8 +935,8 @@ function hear(t,now){
  const joined=now-fragmentAt<=3000?(fragment+t).slice(-320):t;
  fragmentAt=now;fragment=joined;
  const c=readClaim(joined);
- say('transcript','参与者　'+t);log('口述转写',{原话:t,有称呼:c.address,结果候选:c.report});
- if(now<30000){fragment='';return}
+ say('transcript','参与者　'+t);log('口述转写',{原话:t,有称呼:c.address,结果候选:c.report},now);
+ if(now<30000||(!post&&now>=LIMIT)){fragment='';return}
  if(c.address&&!first){first=true;log('首次识别到称呼')}
  if(!c.report&&!c.address)return;
  if(!c.report&&!c.reject&&now-ackAt<8000)return;
@@ -786,8 +945,9 @@ function hear(t,now){
 
 
 function participant(d){
- if(!live)return;
+ if(!live||reviewing||ended)return;
  const now=elapsed();
+ if(post&&now>=post.end){startReview();return}
  if(d.type==='mic'){if(d.t!=='开')voice=false;log('语音状态',{状态:String(d.t).slice(0,50)});return}
  if(!['pause','voice','silence','words'].includes(d.type))return;
  if(['voice','words','pause'].includes(d.type)){
@@ -805,7 +965,7 @@ function participant(d){
 }
 function startProtocol(){
  origin=time();$('startbox').hidden=true;refresh();say('caption','静默观察，系统将在第 30 秒开场。');
- log('自动计时开始',{协议:'卷尺-8',匹配秒:30,补核秒:8,断句毫秒:650,组别:mode,回应:basic()?'固定':modelID,窗口秒:'200 / 290 / 380',宽限秒:8,最多延后秒:15});
+ log('自动计时开始',{协议:'卷尺-9',匹配秒:30,补核秒:8,断句毫秒:650,组别:mode,回应:basic()?'固定':modelID,窗口秒:'200 / 290 / 380',宽限秒:8,最多延后秒:15,未触发上限秒:LIMIT/1000,回应后自由探索秒:POST_MS/1000});
  ticker=setInterval(tick,100);tick()
 }
 const opening=[
@@ -814,7 +974,11 @@ const opening=[
 ];
 function tick(){
  if(!live||ended||reviewing)return;
- const n=elapsed(),stage=n<30000?'静默观察':n<50000?'开场':n<140000?'自主探索':n<440000?'反馈':'完成';
+ const n=elapsed();
+ say('clock',mmss(Math.floor(n/1000)));
+ if(post&&n>=post.end)return startReview();
+ const cutoff=!post&&n>=LIMIT;
+ const stage=post?POST_PHASE:n<30000?'静默观察':n<50000?'开场':n<140000?'自主探索':'反馈';
  if(stage!==phase){phase=stage;log('阶段切换',{进入:phase})}
  if(speaking&&n>=until)closeLine('时段结束或回执超时');
  const block=voice?'正在说话':n<quiet?'留白中':speaking?'正在播放':'';
@@ -825,10 +989,22 @@ function tick(){
      pending={...waiting,retry:true};waiting=null
    }
  }
- if(n<440000&&!block){
-   if(pending){const p=pending;pending=null;if(p.c.report)fragment='';respond(p,n)}
+ // Finish an in-time report even when its audio or the 8s observation check straddles 07:20.
+ // No new report may open this grace period after the original deadline.
+ if(cutoff&&!(follow?.kind==='反例'||pending?.c.report||waiting))return startReview();
+ if(!block){
+   if(pending){
+     const p=pending;pending=null;
+     if(cutoff){
+       const type=decide(p.c,matchedObservation(p));
+       if(type!=='反例'&&!(type==='待核'&&n<p.at+8000))return startReview()
+     }
+     if(p.c.report)fragment='';respond(p,n)
+   }
    else if(follow&&n>=follow.ready)playEvidence(n)
  }
+ if(post){showRemaining(n);return}
+ if(cutoff){say('phase','等待本次报告核对或回应结束');return}
   for(const [i,o] of opening.entries()){
  if(o.done||n<o.at)continue;
  if(n>=o.at+3000){o.done=true;log('开场缺失',{句:i+1,原因:block||'错过时段'});continue}
@@ -853,10 +1029,8 @@ function tick(){
  log('接话来源',{窗口:w.id,来源:w.variant?'模型选句':'固定台词'});
  emit(1,paired(bank,peers)[w.level][w.variant||1],'反馈',w.id,n+8000)
  }
- const target=[30000,50000,140000,...windows.filter(w=>!w.done).map(w=>w.second||w.at),440000].find(x=>x>n||windows.some(w=>!w.done&&(w.second||w.at)===x));
- say('phase',phase+' · '+(n>=440000?'本场结束':target<=n?'等待空档':Math.ceil((target-n)/1000)+' 秒后'+(target===440000?'结束':target===30000?'开场':target===50000?'开始自主探索':target===140000?'进入反馈阶段':'检查发言时机')));
- say('clock',[Math.floor(n/60000),Math.floor(n/1000)%60].map(x=>String(x).padStart(2,'0')).join(':'));
- if(n>=440000)startReview()
+ const target=[30000,50000,140000,...windows.filter(w=>!w.done).map(w=>w.second||w.at),LIMIT].find(x=>x>n||windows.some(w=>!w.done&&(w.second||w.at)===x));
+ say('phase',phase+' · '+(target<=n?'等待空档':Math.ceil((target-n)/1000)+' 秒后'+(target===LIMIT?'进入回忆（未触发时）':target===30000?'开场':target===50000?'开始自主探索':target===140000?'进入反馈阶段':'检查发言时机')));
 }
 $('export').onclick=()=>{const a=document.createElement('a');a.download='WonderMates-field-'+Date.now()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 if(H)refresh();
