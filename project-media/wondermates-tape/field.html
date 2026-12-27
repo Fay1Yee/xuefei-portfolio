@@ -507,7 +507,12 @@ window.addEventListener('DOMContentLoaded',function compactPage(){
    view.append($('stage'),bar,ret);host.before(view);
    const back=()=>{speechSynthesisSafe()?.cancel();location.href=address()};
    ret.onclick=back;window.addEventListener('pagehide',()=>speechSynthesisSafe()?.cancel());
-   const turns={"A":[[1,"你两次都拉到30厘米，弯得差不多。我猜错了，你的实验让我改了主意。",false,6800],[0,"你试的这两次弯得差不多，跟我猜的一样。",false,4600],[1,"我同意你的判断。不过，咱们只能确定这两次。",false,4400]],"B":[[1,"你两次都拉到30厘米，弯得差不多。我猜错了，你的实验让我改了主意。",false,6800],[0,"小奇，这两次弯得差不多，跟我猜的一样。",true,4600],[1,"小星，我同意。不过，咱们只能确定这两次。",true,4400]]};
+   // Preview the same exchange used by the live protocol without opening or allocating a session.
+   const sample=discussion('相似',0),turns={};
+   for(const [idx,ab] of ['A','B'].entries()){
+    const texts=['你两次都拉到30厘米，弯得差不多。我猜错了，你的实验让我改了主意。',sample.second[idx],sample.third[idx]];
+    turns[ab]=texts.map((line,k)=>[sample.speakers[k],line,ab==='B'&&k>0,turnHolds[k]])
+   }
    let runs=0,timer=0,which=params.get('watch'),run=false;
    const render=(ab,k)=>{
      const [i,line,peerFacing]=turns[ab][k];const to=peerFacing?names[1-i]:'你';
@@ -530,7 +535,7 @@ window.addEventListener('DOMContentLoaded',function compactPage(){
        if(k===3){run=false;buttons();say('status','已播完');return}
        render(ab,k);const [i,line,,hold]=turns[ab][k];
        const began=performance.now();let finished=false;
-       const done=()=>{if(finished||id!==runs)return;finished=true;clearTimeout(timer);timer=setTimeout(()=>one(k+1),Math.max(0,hold-(performance.now()-began))+330)};
+       const done=()=>{if(finished||id!==runs)return;finished=true;clearTimeout(timer);timer=setTimeout(()=>one(k+1),Math.max(0,hold-(performance.now()-began))+(k<2?gap:0))};
        const synth=speechSynthesisSafe();if(!synth||!window.SpeechSynthesisUtterance){done();return}
        try{const msg=new SpeechSynthesisUtterance(line);msg.lang='zh-CN';msg.pitch=i?.92:1.1;msg.onend=msg.onerror=done;timer=setTimeout(done,hold+3400);synth.speak(msg)}catch{done()}
      }
@@ -1741,19 +1746,19 @@ $('saveObs').onclick=()=>{
 // Paired scripts share one scheduler. Only wording and addressee vary.
 const paired=(A,B)=>mode==='B'?B:A;
 // Both outcomes use the same three roles, script structure and timing.
-function discussion(kind){
+function discussion(kind,previewWinner=null){
  if(kind==='条件变化')return {
   speakers:[0,1,0],
-  second:['看了你这两次的结果，我还分不清是什么起了作用。','小星，条件变了，我也分不清是什么起了作用。'],
-  alternate:['看你的结果，我也分不清是哪一点起了作用。','小星，条件变了，我也拿不准是哪一点起了作用。'],
-  third:['光凭你这两次的结果，我还不能确定原来的猜想。','小奇，我同意。凭这两次结果，还不能确定我的猜想。']
+  second:['看了你这两次的结果，我还分不清是什么起了作用。','小星，光凭这两次，能说清是怎么回事吗？'],
+  alternate:['看你的结果，我也分不清是哪一点起了作用。','小星，就凭这两次，能说清是什么起了作用吗？'],
+  third:['光凭你这两次的结果，我还不能确定原来的猜想。','小奇，说不清。条件变了，光看结果分不出来。']
  };
- const winner=winnerFor(kind),loser=1-winner,outcome=kind==='相似'?'差不多':'不一样';
+ const winner=previewWinner??winnerFor(kind),loser=1-winner,outcome=kind==='相似'?'差不多':'不一样';
  return {
   speakers:[loser,winner,loser],
-  second:['你试的这两次弯得'+outcome+'，跟我猜的一样。',names[loser]+'，这两次弯得'+outcome+'，跟我猜的一样。'],
-  alternate:['你的结果跟我猜的一样，两次弯得'+outcome+'。',names[loser]+'，这跟我猜的一样，两次弯得'+outcome+'。'],
-  third:['我同意你的判断。不过，咱们只能确定这两次。',names[winner]+'，我同意。不过，咱们只能确定这两次。']
+  second:['你试的这两次弯得'+outcome+'，跟我猜的一样。',names[loser]+'，两次弯得'+outcome+'，你为什么改主意了？'],
+  alternate:['你的结果跟我猜的一样，两次弯得'+outcome+'。',names[loser]+'，弯得'+outcome+'，这跟你原来想的哪里不同？'],
+  third:['我同意你的判断。不过，咱们只能确定这两次。',names[winner]+'，就这两次看，差别'+(kind==='相似'?'没我猜的那么大。':'比我猜的大多了。')]
  }
 }
 // The model can only choose an equivalent second turn. Its input, available
@@ -1950,7 +1955,7 @@ function startProtocol(plan){
  $('openingSummary').hidden=false;
  phase='';origin=time();$('startbox').hidden=true;refresh();say('talker','观察中');say('caption','静默观察，系统将在第 30 秒开场。');
  showEvidence();
- log('自动计时开始',{协议:'卷尺-15',开场分配:openingPlan,开场预测:opening.map((o,i)=>({角色:names[i],预测:o.prediction,内容:o.text})),三轮最低展示毫秒:turnHolds,场次编号:roomId,场次类型:seriesName(),分组规则:'首次完整改口后按对应证据的提示阶段配对。首位比较全组总人数、偏好方和另一方改口人数差，偏好不明仅看总人数。倾向较均衡组 80%，同分各 50%，次位补齐。',匹配秒:30,补核秒:8,断句毫秒:650,回应:basic()?'固定':modelID,
+ log('自动计时开始',{协议:'卷尺-15',台词版本:'V15-证据问答',开场分配:openingPlan,开场预测:opening.map((o,i)=>({角色:names[i],预测:o.prediction,内容:o.text})),三轮最低展示毫秒:turnHolds,场次编号:roomId,场次类型:seriesName(),分组规则:'首次完整改口后按对应证据的提示阶段配对。首位比较全组总人数、偏好方和另一方改口人数差，偏好不明仅看总人数。倾向较均衡组 80%，同分各 50%，次位补齐。',匹配秒:30,补核秒:8,断句毫秒:650,回应:basic()?'固定':modelID,
   自主探索秒:FREE_MS/1000,提示:prompts.map(p=>({名称:p.name,内容:p.text,结束后等待秒:p.wait/1000})),回应后自由探索秒:POST_MS/1000});
  ticker=setInterval(tick,100);tick()
 }
