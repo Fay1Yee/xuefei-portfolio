@@ -35,6 +35,55 @@ main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;let
 @media(max-width:370px){#turnHelp{font-size:12px}#tray{min-height:80px}}
 
 
+
+#turnBar{margin:12px 0 8px;display:flex;gap:8px}
+#turnBar button{flex:1;min-height:45px;padding:6px 5px;color:#17594f;touch-action:manipulation;white-space:nowrap;font-size:15px}
+#turnBar button:disabled{opacity:.55}
+#turnBar button:not(:disabled){border-color:#99beb2}
+#turnBar #backPiece{flex:.65;color:#436362}
+#turnBar button.demoTap{background:#176759;color:white}
+#tray{margin:8px 0;min-height:76px}
+#paper.road,#mirror.road{background:#e6f2eb;overflow:hidden}
+.road:before{content:"";position:absolute;inset:7px;border:1px solid #c9e1d4;border-radius:14px}
+.parking{position:absolute;left:72%;top:50%;transform:translate(-50%,-50%);width:30%;height:44%;border:3px dashed #418575;background:#fbfdf6;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:28px;color:#88bca7}
+.flag{position:absolute;top:50%;width:16%;transform:translate(-50%,-50%);pointer-events:none}
+#carHint{background:#fff5d8;color:#705018;padding:12px 16px;border-radius:15px;margin:12px 0;line-height:1.6}
+#carHint:empty,#heard:empty{display:none}
+#carResult,#revisionStats{margin:10px 0;font-size:14px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere;background:#eff6f1;padding:12px;border-radius:12px}
+#previewPair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 6px}
+#previewPair small{display:block;margin-bottom:4px}
+#previewPair .paper{background:#f9fbf8;overflow:hidden}
+#previewPair .piece{cursor:default}
+#paper .piece[data-key="car"],#mirror .piece[data-key="car"]{width:25%}
+#recall #advance{min-width:110px}
+#recall #cue{font-size:16px}
+#recall #advanceRow{margin:10px 0}
+#recall.drive #cue{min-height:3.2em}
+#recall.drive #advance{background:transparent;color:#43635b;border:1px solid #c1d4ce}
+#recall.drive #tools{border:0;margin-top:0}
+#recall.drive #leave{font-weight:normal;color:#58786e}
+#review .paper{max-width:440px;margin:12px auto}
+@media(max-width:440px){#recall #turnBar{gap:6px}#recall #turnBar button{font-size:14px}#recall #tools{margin:8px 0;padding-top:8px}#recall #micTip{margin:5px 0}#recall #typing{margin:5px 0}#recall h1{font-size:21px}}
+
+#recall.drive #tools{margin:0;padding:0}
+#recall.drive #advanceRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+#recall.drive #leave{background:transparent;border:0}
+#recall #advanceRow button{touch-action:manipulation}
+#recall #advanceRow{padding-bottom:env(safe-area-inset-bottom)}
+#recall button{ -webkit-tap-highlight-color:transparent }
+#recall #advanceRow #advance{min-height:44px}
+#recall.drive #turnBar{margin-bottom:12px}
+#recall #turnHelp:empty{display:none}
+#recall #micTip{font-size:13px}
+#recall:not(.drive) #turnHelp{font-size:13px}
+#recall:not(.drive) #tools{border:0;padding-top:0}
+#recall:not(.drive) #typing{padding:3px 0}
+#recall:not(.drive) #advanceRow{margin-top:5px}
+#recall:not(.drive) #turnBar{margin-top:7px}
+#recall:not(.drive) #cue{font-size:15px}
+#recall:not(.drive) #heard{margin:3px 0}
+@media(max-height:850px) and (max-width:480px){#recall #paper{max-width:min(100%,40vh);margin:0 auto}#tray{min-height:70px;padding:2px 6px;margin:6px 0}#tray .piece{width:18%}#recall:not(.drive) #tools{margin:5px 0}#recall #advanceRow{margin-bottom:0}}
+
 </style></head><body><main><header><strong><i>✦</i> WonderMates<small id="tag">卷尺现场　/　成人预实验</small></strong><span id="net">未连接</span></header>
 <p id="alert" role="alert"></p>
 <section id="host" hidden>
@@ -49,7 +98,7 @@ main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;let
 <div id="linkbox" hidden><input readonly id="invite" aria-label="本场邀请链接"><div class="row"><button id="copy">复制邀请</button><button id="open">本机另开参与页</button></div><small>仅限本场一人。请勿公开转发，结束即失效。</small></div>
 <div id="approval" hidden><p>确认对方页面也显示 <b id="code"></b> 后允许接入。</p><div class="row"><button id="accept" class="solid">允许接入</button><button id="decline">拒绝</button></div></div>
 <p class="sub">使用 PeerJS 协助配对，桌面画面通过 WebRTC 传输。先取得成人同意。本页不录制视频，不收集姓名。</p></section>
-<section id="review" hidden class="panel"><b>重演记录</b><div id="answers"></div><div class="paper" id="mirror"></div><input id="scrub" type="range" min="0" max="0" value="0" aria-label="逐步查看重演"><p id="headings"></p><small id="frameInfo">等待操作</small><br><small>俯视 · 上 0°　右 90°　下 180°　左 270°</small></section><section class="panel" id="brain"><div class="row"><b>回应方式</b><select id="engine" aria-label="回应方式"><option value="basic">固定台词</option><option value="ai">本地模型选句</option></select></div><div id="setup" hidden><button id="load">加载 Qwen3.5</button><progress hidden id="bar" max="1"></progress></div><p id="info" class="sub">对照试走建议统一用固定台词。创建链接后锁定组别与回应方式。</p></section>
+<section id="review" hidden class="panel"><b>重演记录</b><div id="carResult" hidden></div><div id="previewPair" hidden><div><small>首次重演</small><div id="beforeBoard" class="paper"></div></div><div><small>补充后</small><div id="afterBoard" class="paper"></div></div></div><div id="revisionStats" hidden></div><div id="answers"></div><div class="paper" id="mirror"></div><input id="scrub" type="range" min="0" max="0" value="0" aria-label="逐步查看重演"><p id="headings"></p><small id="frameInfo">等待操作</small><br><small>俯视 · 上 0°　右 90°　下 180°　左 270°</small></section><section class="panel" id="brain"><div class="row"><b>回应方式</b><select id="engine" aria-label="回应方式"><option value="basic">固定台词</option><option value="ai">本地模型选句</option></select></div><div id="setup" hidden><button id="load">加载 Qwen3.5</button><progress hidden id="bar" max="1"></progress></div><p id="info" class="sub">对照试走建议统一用固定台词。创建链接后锁定组别与回应方式。</p></section>
 <section id="control" class="panel"><h2>你看到了什么？</h2><div id="actions"></div>
 <p class="sub" id="last">动作只记入时间线，不代表参与者想验证什么。</p>
 <label>两次伸出读数<select id="length"><option value="?">还没比较或看不清</option><option value="same">同一把尺，读数相同</option><option value="diff">读数不同</option></select></label>
@@ -61,7 +110,7 @@ main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;let
 <p class="sub">动作点选即记。比较两次操作后再保存一条观察，看不清的项留空。备注不参与判断。主动报告可即时回应。最近 30 秒的比较可用于三轮回应，允许晚记 8 秒。</p></section>
 </div></div></section>
 <section id="guest" hidden>
-<section id="privacy" class="panel"><h1>把卷尺放到桌上吧</h1><p>这是成人试走。小星和小奇会按时讨论，也会回应你的发言，回应内容参考研究员记录的桌面事实。你可以只看，也可以动手或说话。</p><p>先预览，只拍手和桌面，避开人脸及私人信息。确认共享后，一位研究员会看到实时画面。探索结束后相机会关闭。你可以回忆刚才的事，在空白画布上重演，也可以直接完成。操作顺序、位置、文字和语音转写会交给研究员并可导出。网页不录制视频。请扶住卷尺慢慢收回。</p>
+<section id="privacy" class="panel"><h1>把卷尺放到桌上吧</h1><p>这是成人试走。小星和小奇会按时讨论，也会回应你的发言，回应内容参考研究员记录的桌面事实。你可以只看，也可以动手或说话。</p><p>先预览，只拍手和桌面，避开人脸及私人信息。确认共享后，一位研究员会看到实时画面。探索结束后相机会关闭。你可以回忆刚才的事，自由摆放小图重演，再试试小汽车，最后可选择补充或直接完成。操作、提示次数、位置、文字和语音转写会交给研究员并可导出。网页不录制视频。请扶住卷尺慢慢收回。</p>
 <p class="sub">使用 PeerJS 协助建立连接。不开麦也能试走。开启语音时，浏览器可能把声音发送给识别服务商，转写文字会发送给研究员并可被导出。请勿透露个人信息。</p>
 <label><input type="checkbox" id="consent"> 我是成人，了解以上安排并同意试走</label><div class="row"><button id="preview" class="solid" disabled>预览我的桌面</button></div></section>
 <div id="show" hidden><section id="stage"><div id="top"><span>01　卷尺实验室</span><span id="status">准备中</span></div>
@@ -77,12 +126,14 @@ main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;let
 <section id="playback" hidden>
 <div id="paper" class="paper"></div>
 <div id="tray"></div>
-<div class="row"><small id="turnHelp">拖小图移动，拖绿点<i></i>转向</small><button id="backPiece" disabled>放回</button></div>
+<div id="turnBar"><button id="left45" disabled>↶ 左转 45°</button><button id="right45" disabled>↷ 右转 45°</button><button id="backPiece" disabled>放回</button></div>
+<div class="row"><small id="turnHelp">拖小图移动，点选后也可拖绿点<i></i>转向</small></div>
+<p id="carHint" aria-live="polite"></p>
 </section>
 <div class="row" id="tools"></div>
 <p id="heard" aria-live="polite"></p>
 <details id="typing"><summary>也可以打字</summary><textarea id="answer" rows="2" maxlength="600" placeholder="写下想说的话"></textarea><button id="answerSend">记下这句话</button></details>
-<div class="row"><button id="advance" class="solid">下一步</button></div></section>
+<div class="row" id="advanceRow"><button id="advance" class="solid">下一步</button></div></section>
 <video playsinline autoplay muted id="camera" hidden></video>
 <p id="guestNote" role="status"></p>
 <div class="row"><button id="join" class="solid" hidden>确认共享桌面</button><button id="speech" hidden>开启语音</button><button id="interrupt" hidden>等一下</button><button id="leave" hidden>停止共享</button></div><p class="sub" id="micTip" style="text-align:center"></p>
@@ -134,7 +185,7 @@ $(H?'host':'guest').hidden=false;
 function log(kind,data={}){if(!H)return;const row={ms:time(),场内毫秒:origin===null?null:elapsed(),阶段:phase,事件:kind,...data};record.push(row);const el=document.createElement('div');el.textContent=(row.场内毫秒===null?'准备 '+(row.ms/1000).toFixed(1):(row.场内毫秒/1000).toFixed(1))+'s　'+kind+'　'+Object.values(data).filter(x=>typeof x!=='object').join(' · ');$('journal').prepend(el)}
 function send(type,data={}){if(dc?.open)try{dc.send({type,...data})}catch{finish('连接已中断')}}
 function finish(reason){
- if(ended)return;if(H&&speaking){log('发言结束',{...active,原因:'本场结束'});speaking=false}ended=true;live=false;clearInterval(beat);clearInterval(ticker);stopMic();speechSynthesisSafe()?.cancel();model?.interruptGenerate?.();
+ if(ended)return;if(H&&speaking){log('发言结束',{...active,原因:'本场结束'});speaking=false}ended=true;live=false;clearInterval(beat);clearInterval(ticker);clearInterval(driveTimer);stopMic();speechSynthesisSafe()?.cancel();model?.interruptGenerate?.();
  media?.getTracks().forEach(t=>t.stop());$('camera').srcObject=null;$('remote').srcObject=null;
  call?.close();dc?.close();peer?.destroy();net('已结束');err(reason);log('结束',{原因:reason});
  $('standby').hidden=false;say('standby','画面已关闭');$('linkbox').hidden=$('approval').hidden=true;
@@ -238,10 +289,164 @@ const titles={star:'小星',wiz:'小奇',me:'我',tape:'卷尺'};
 const faceTab='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 70 Q50 76 74 70 L74 87 Q73 92 68 93 Q50 97 32 93 Q27 92 26 87Z" fill="#fff7e4" stroke="#786958" stroke-width="1.6"/><path d="M40 79V88M60 79V88" fill="none" stroke="#402f3b" stroke-width="5.7" stroke-linecap="round"/></svg>';
 const person='<svg viewBox="0 0 100 100" aria-hidden="true" stroke-linejoin="round" stroke="#573c35" stroke-width="1.6"><rect x="11" y="22" width="78" height="46" rx="20" fill="#68b7ae"/><path fill="#4e9388" d="M17 40Q7 58 19 73L31 68 34 49M83 40Q93 58 81 73L69 68 66 49"/><path d="M16 66L19 79C23 89 37 83 33 75L29 64ZM84 66L81 79C77 89 63 83 67 75L71 64Z" fill="#ffca99"/><path fill="#ffe3bc" d="M21 50Q13 58 27 62Q32 74 45 76Q50 84 55 76Q68 74 73 62Q87 58 79 50V38H21Z"/><path d="M39 64v3m22-3v3" stroke-width="4" stroke-linecap="round"/><path d="M22 59Q7 29 29 14Q51 1 72 15Q92 31 77 59L71 52Q67 58 59 60L59 54Q50 62 35 60L37 54L26 54Z" fill="#5f4438"/><path d="M31 28Q47 15 62 23M25 39L28 34" stroke-linecap="round" stroke-width="4" fill="none" stroke="#997264"/></svg>';
 const tapeTop='<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#383642" stroke-width="2"><path d="M32 27Q2 19 11 42Q18 53 29 37" fill="none" stroke-width="4"/><path d="M40 47H60V91H40Z" fill="#ffe291"/><path d="M40 67H49M40 73H45M40 80H49M40 86H45M36 91H64" stroke-linecap="round"/><rect x="23" y="10" width="54" height="51" rx="12" fill="#41414d"/><rect x="29" y="13" width="42" height="44" rx="8" fill="#f7be43"/><rect x="38" y="26" width="24" height="22" rx="5" fill="#4e4c55"/><path d="M43 33H57M43 40H57" stroke="#a19ca6" stroke-linecap="round"/></svg>';
+const carSvg='<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#263f42"><rect x="18" y="18" width="64" height="16" rx="5"/><rect x="18" y="66" width="64" height="16" rx="5"/></g><rect x="23" y="5" width="54" height="90" rx="16" fill="#f5884d" stroke="#8d482d" stroke-width="2"/><path fill="#314a50" d="M29 27Q50 32 71 27L68 17Q50 12 32 17ZM28 53Q50 60 72 53L72 69Q50 63 28 69ZM28 31L34 34 34 49 28 51ZM72 31L66 34 66 49 72 51Z"/><path fill="#bbeced" d="M30 57L41 59 36 65 30 66ZM31 20L40 18 38 24 32 23Z"/><rect x="36" y="32" width="28" height="20" rx="5" fill="#ffb279"/><path d="M31 81Q50 77 69 81" stroke="#ffca96" stroke-width="3" fill="none"/><g stroke="#713b28" stroke-width="1.5" fill="#fff9b6"><circle cx="34" cy="84" r="6"/><circle cx="66" cy="84" r="6"/></g><path d="M33 11H41M59 11H67" stroke="#bd4236" stroke-linecap="round" stroke-width="5"/></svg>';
+const flagSvg='<svg viewBox="0 0 70 82" aria-label="小旗子"><ellipse cx="24" cy="70" rx="16" ry="5" fill="#b6d5c5"/><path stroke="#375453" stroke-linecap="round" stroke-width="5" d="M24 69V9"/><path d="M26 12Q37 6 47 12T65 11V39Q57 44 47 39T26 40Z" fill="#de5650" stroke="#a03842" stroke-width="2"/><circle cx="24" cy="8" r="5" fill="#ffbf4b"/></svg>';
+const stages=['','自由回忆','首次重演','停车检验','转向检验','补充重演'];
+const wrapAngle=a=>(a%360+360)%360;
+const diffAngle=(a,b)=>wrapAngle(b-a+180)-180;
+const carStep=()=>step===3||step===4;
+const keyName=k=>k==='car'?'小汽车':titles[k];
+const clone=v=>structuredClone(v);
+let original=null,firstStats=null,stats=null,drive=null,driveTimer=null;
+const blankStats=()=>({起点毫秒:localMs(),旋转尝试:0,手柄触碰:0,按钮次数:0,有效旋转:0,首次旋转延迟:null,首次变化延迟:null,修改操作:0,放入:0,放回:0,移动:0,口述或文字:0});
+function attempt(method,k){
+ stats.旋转尝试++;stats[method==='手柄'?'手柄触碰':'按钮次数']++;
+ report('尝试旋转',{k,方式:method,尝试次数:stats.旋转尝试,开始角度:poses[k].a})
+}
+function action(event,k,old,extra={}){
+ const v=poses[k],delta=old&&v?diffAngle(old.a,v.a):0;
+ const elapsedMs=(extra.start??localMs())-stats.起点毫秒;
+ if(event==='旋转'&&delta){
+   stats.有效旋转++;stats.首次旋转延迟??=elapsedMs
+ }
+ if(['放入','放回','移动'].includes(event))stats[event]++;
+ if(['放入','放回','移动'].includes(event)||delta){
+   stats.修改操作++;stats.首次变化延迟??=elapsedMs
+ }
+ boardEvent(event,{k,...extra,角度变化:delta});
+ if(carStep())checkDrive()
+}
+function rotateSelected(amount){
+ if(!selected||drag||ended||switching||step===3||drive?.demo)return;
+ const k=selected,v=poses[k],old=clone(v);
+ attempt('按钮',k);v.a=wrapAngle(v.a+amount);v.z=++topZ;render();
+ action('旋转',k,old,{start:localMs(),方式:amount>0?'右转按钮':'左转按钮'})
+}
+$('left45').onclick=()=>rotateSelected(-45);
+$('right45').onclick=()=>rotateSelected(45);
+function carBackdrop(el,task,target){
+ el.classList.toggle('road',task===3||task===4);
+ if(task===3)el.innerHTML='<div class="parking">P</div>';
+ if(task===4){
+  const flag=document.createElement('div');flag.className='flag';flag.innerHTML=flagSvg;
+  flag.style.left=target===90?'84%':'16%';el.append(flag)
+ }
+}
+function compareLayouts(before,after){
+ const out=[];
+ for(const k of Object.keys(titles)){
+  const a=before[k],b=after[k];if(!a&&!b)continue;
+  const types=[];
+  if(!a)types.push('新增');else if(!b)types.push('移除');
+  else{
+   if(a.x!==b.x||a.y!==b.y)types.push('移动');
+   if(a.a!==b.a)types.push('转向')
+  }
+  if(types.length)out.push({k,变化:types,原先:a||null,现在:b||null,横移:a&&b?+(b.x-a.x).toFixed(4):null,纵移:a&&b?+(b.y-a.y).toFixed(4):null,净转角:a&&b?diffAngle(a.a,b.a):null})
+ }
+ return out
+}
+function finishFirst(){
+ original={poses:clone(poses),order:[...order]};firstStats=clone(stats);
+ boardEvent('首次重演完成',{统计:firstStats,order});
+ beginDrive(3)
+}
+function setCar(a){
+ selected='car';poses={car:{x:step===3 ? .24 : .5,y:.5,a,z:1}};order=['car'];render()
+}
+function beginDrive(task){
+ step=task;
+ stats=blankStats();drive={level:0,target:task===3?null:90,demo:false,due:localMs()+10000,stable:null,hiddenTime:0};
+ $('recall').classList.add('drive');$('advance').disabled=false;switching=false;
+ for(const k of ['typing','speech','heard','micTip','backPiece','tray','turnHelp'])$(k).hidden=true;
+ $('turnBar').hidden=step===3;
+ $('advanceRow').prepend($('leave'));say('advance','跳过这一步');say('part',task===3?'小汽车 · 01':'小汽车 · 02');
+ say('ask',task===3?'把小汽车停好':'让车头朝着小旗子');
+ say('cue',task===3?'把车停在有 P 的框里。':'黄灯这头是车头。转好后，松手等一等。');
+ say('carHint','');setCar(180);window.scrollTo(0,0);
+ boardEvent('操作检验开始',{t:$('ask').textContent+'。'+$('cue').textContent,等待毫秒:10000,容差度:task===4?20:null,保持毫秒:task===4?800:0});
+ clearInterval(driveTimer);driveTimer=setInterval(checkDrive,80)
+}
+function endMotion(){
+ if(drag){endDrag({type:'pointercancel',pointerId:drag.id})}
+}
+function driveResult(result){
+ if(!carStep())return;
+ clearInterval(driveTimer);endMotion();
+ const ok=result==='完成',skip=result==='跳过',isTurn=step===4;
+ const summary={结果:result,成功:skip?null:ok,提示次数:drive.level,等级:!isTurn||skip?null:ok?'C'+drive.level:'C4',用时毫秒:localMs()-stats.起点毫秒-drive.hiddenTime,统计:clone(stats)};
+ if(isTurn)Object.assign(summary,{末次角度:poses.car.a,目标角度:drive.target,误差度:Math.abs(diffAngle(poses.car.a,drive.target)),演示已播放:drive.level===3&&!drive.demo,演示开始:drive.level===3});
+ boardEvent(isTurn?'转向检验结果':'停车检验结果',summary);
+ $('left45').classList.remove('demoTap');
+ if(!isTurn)beginDrive(4);else restoreBoard()
+}
+function hint(text){
+ drive.level++;say('carHint',text);
+ boardEvent('操作提示',{提示次数:drive.level,t:text})
+}
+function checkDrive(){
+ if(!carStep()||ended||document.hidden||drive.paused!=null)return;
+ const now=localMs(),v=poses.car;
+ if(drive.demo){
+   if(now>=drive.next){
+    if(drive.turns<2){
+      drive.turns++;v.a-=45;render();$('left45').classList.add('demoTap');
+      drive.next=now+950;boardEvent('系统演示',{演示步:drive.turns})
+    }else{
+      drive.demo=false;drive.target=270;$('left45').classList.remove('demoTap');
+      setCar(180);say('carHint','小旗子换了位置。请你自己试一试。');
+      drive.due=now+10000;boardEvent('换旗重试',{t:$('carHint').textContent})
+    }
+   }else if(now>drive.next-550)$('left45').classList.remove('demoTap');
+   return
+ }
+ if(!drag&&step===3&&Math.abs(v.x-.72)<=.075&&Math.abs(v.y-.5)<=.08)return driveResult('完成');
+ if(step===4&&!drag&&Math.abs(diffAngle(v.a,drive.target))<=20){
+   drive.stable??=now;if(now-drive.stable>=800)driveResult('完成');return
+ }
+ drive.stable=null;
+ if(now<drive.due)return;
+ if(drag&&now-drive.due<2500)return;
+ endMotion();drive.due=now+10000;
+ if(step===3){
+   if(!drive.level)hint('按住小汽车，把它拖到停车位里。');else driveResult('超时');
+ }else if(drive.level===0)hint('你可以试试转动小汽车。');
+ else if(drive.level===1)hint('可以点下方的左转或右转按钮，也可以拖动车旁的绿点。');
+ else if(drive.level===2){
+   drive.demo=true;drive.turns=0;drive.next=now+850;setCar(180);
+   hint('先看一次示范。点两次左转，车头就朝着小旗子了。')
+ }else driveResult('超时')
+}
+if(!H)document.addEventListener('visibilitychange',()=>{
+ if(!carStep()||ended)return;
+ const now=localMs();
+ if(document.hidden){drive.paused=now;drive.stable=null;report('检验暂停')}
+ else if(drive.paused!=null){
+  const ms=now-drive.paused;drive.due+=ms;drive.hiddenTime+=ms;if(drive.demo)drive.next+=ms;
+  drive.paused=null;report('检验恢复',{暂停毫秒:ms})
+ }
+});
+function restoreBoard(){
+ step=5;drive=null;selected='';poses=clone(original.poses);order=[...original.order];stats=blankStats();
+ $('recall').classList.remove('drive');
+ for(const k of ['turnBar','tray','typing','speech','micTip','heard','backPiece','turnHelp'])$(k).hidden=false;
+ $('advance').disabled=$('speech').disabled=$('answer').disabled=$('answerSend').disabled=false;
+ switching=false;$('typing').open=false;
+ $('tools').append($('leave'));say('heard','');say('carHint','');say('part','回忆 · 03　可选');say('ask','这是你刚才摆好的画面');
+ say('cue','想补充什么，或者改一改吗？已经摆好了就直接完成。');
+ say('micTip','想边摆边讲，请在这一步开启语音。');say('advance','完成');render();window.scrollTo(0,0);
+ boardEvent('补充重演开始',{order,t:$('ask').textContent+'。'+$('cue').textContent})
+}
+function finalizeRevision(){
+ const changes=compareLayouts(original.poses,poses);
+ boardEvent('完成重演',{首次画面:original.poses,首次统计:firstStats,补充统计:clone(stats),最终变化:changes,布局已变:!!changes.length,曾经修改:!!stats.修改操作});
+ say('advance','正在保存…')
+}
+
 function piece(k){
- const el=document.createElement('div');el.className='piece';el.dataset.key=k;el.setAttribute('aria-label',titles[k]);
+ const el=document.createElement('div');el.className='piece';el.dataset.key=k;el.setAttribute('aria-label',keyName(k));
  const shape=document.createElement('div');shape.className='overhead';
- shape.innerHTML=k==='me'?person:k==='tape'?tapeTop:'<img alt="" draggable="false" src="'+art[k].top+'">'+faceTab;
+ shape.innerHTML=k==='car'?carSvg:k==='me'?person:k==='tape'?tapeTop:'<img alt="" draggable="false" src="'+art[k].top+'">'+faceTab;
  el.append(shape);return el
 }
 function paint(el,v){
@@ -252,12 +457,14 @@ function paint(el,v){
  knob.style.left=(50+60*Math.cos(theta))+'%';knob.style.top=(50+60*Math.sin(theta))+'%'}
 }
 function render(){
- $('paper').replaceChildren();$('tray').replaceChildren();$('backPiece').disabled=!selected;
+ $('paper').replaceChildren();$('tray').replaceChildren();$('backPiece').disabled=!selected||carStep();
+ $('left45').disabled=$('right45').disabled=!selected||step===3||!!drive?.demo;
+ carBackdrop($('paper'),step,drive?.target);
  for(const k of order){
   const el=piece(k),v=poses[k];
   if(v){
    const gap=document.createElement('div');gap.className='slot';$('tray').append(gap);
-   if(k===selected){el.classList.add('picked');const b=document.createElement('span');b.className='knob';b.setAttribute('aria-label','转向');el.append(b)}
+   if(k===selected&&step!==3&&!drive?.demo){el.classList.add('picked');const b=document.createElement('span');b.className='knob';b.setAttribute('aria-label','转向');el.append(b)}
    $('paper').append(el);paint(el,v)
   }else{el.append(titles[k]);$('tray').append(el)}
  }
@@ -266,7 +473,7 @@ function render(){
 
 const localMs=()=>Math.round(performance.now()-epoch);
 function report(event,extra={}){
- send('replay',{event,step,seq:++seq,ms:localMs(),...extra})
+ send('replay',{event,step,seq:++seq,ms:localMs(),...(drive?{level:drive.level,target:drive.target}:{}),...extra})
 }
 function boardEvent(event,extra={}){
  report(event,{poses:structuredClone(poses),...extra})
@@ -274,10 +481,10 @@ function boardEvent(event,extra={}){
 const angle=(e,r,v)=>Math.atan2(e.clientY-r.top-v.y*r.height,e.clientX-r.left-v.x*r.width)*180/Math.PI;
 function movePiece(e){
  if(!drag||drag.id!==e.pointerId)return;
- const r=$('paper').getBoundingClientRect(),v=poses[drag.k];
+ const r=$('paper').getBoundingClientRect(),v=poses[drag.k];drag.maxTravel=Math.max(drag.maxTravel,Math.hypot(e.clientX-drag.px,e.clientY-drag.py));
  if(drag.rotate){
   const radius=Math.hypot(e.clientX-r.left-r.width*v.x,e.clientY-r.top-r.height*v.y);
-  if(radius>8)v.a=Math.round(((angle(e,r,v)-drag.offset)%360+360)%360)%360;
+  if(radius>8&&drag.maxTravel>=4)v.a=Math.round(((angle(e,r,v)-drag.offset)%360+360)%360)%360;
  }
  else{
  const clamp=(x,m)=>Math.round(10000*Math.min(1-m,Math.max(m,x)))/10000;
@@ -288,11 +495,13 @@ function movePiece(e){
  if(!drag.path.length||point[0]-drag.path.at(-1)[0]>=50)drag.path.push(point)
 }
 $('playback').onpointerdown=e=>{
- if(drag||switching||e.button!==0)return;
- const el=e.target.closest('.piece');if(!el){if(e.target===$('paper')){selected='';render()}return}
+ if(drag||switching||ended||drive?.demo||e.button!==0)return;
+ const el=e.target.closest('.piece');if(!el){if(!carStep()&&e.target===$('paper')){selected='';render()}return}
  e.preventDefault();const k=el.dataset.key,r=$('paper').getBoundingClientRect(),prev=poses[k],rotate=e.target.classList.contains('knob');
+ if(step===4&&!rotate){report('车身触碰',{k});return}
+ if(rotate)attempt('手柄',k);
  $('playback').setPointerCapture(e.pointerId);
- drag={id:e.pointerId,k,rotate,old:prev&&{...prev},start:localMs(),path:[],offset:rotate?angle(e,r,prev)-prev.a:0,
+ drag={id:e.pointerId,k,rotate,px:e.clientX,py:e.clientY,maxTravel:0,old:prev&&{...prev},start:localMs(),path:[],offset:rotate?angle(e,r,prev)-prev.a:0,
  dx:prev?e.clientX-r.left-prev.x*r.width:0,dy:prev?e.clientY-r.top-prev.y*r.height:0};
  selected=k;poses[k]={...(prev||{x:.5,y:.5,a:180}),z:++topZ};render();movePiece(e)
 };
@@ -306,15 +515,17 @@ function endDrag(e){
  boardEvent('取消操作',{k,start})
  }else{
  const v=poses[k];path.push([localMs(),v.x,v.y,v.a]);
- boardEvent(!old?'放入':rotate?'旋转':old.x===v.x&&old.y===v.y?'选中':'移动',{k,start,path})
+ if(old&&!rotate&&drag.maxTravel<4){v.x=old.x;v.y=old.y}
+ const label=!old?'放入':rotate?'旋转':old.x===v.x&&old.y===v.y?'选中':'移动';
+ drag=null;action(label,k,old,{start,path,方式:rotate?'手柄':'拖放'});render();return
  }
  drag=null;render()
 }
 for(const type of ['pointerup','pointercancel','lostpointercapture'])$('playback').addEventListener(type,endDrag);
-$('backPiece').onclick=()=>{if(!selected||drag||switching)return;const k=selected;delete poses[k];selected='';render();boardEvent('放回',{k})};
+$('backPiece').onclick=()=>{if(!selected||drag||switching||carStep())return;const k=selected,old=poses[k];delete poses[k];selected='';render();action('放回',k,old)};
 function answer(t,via){
  t=t.trim();if(!t)return;
- report('回答',{t,via});say('heard',t)
+ if(step===2||step===5)stats.口述或文字++;report('回答',{t,via});say('heard',t)
 }
 $('answerSend').onclick=()=>{answer($('answer').value,'文字');$('answer').value=''};
 function beginReview(){
@@ -327,6 +538,7 @@ function beginReview(){
 }
 $('advance').onclick=async()=>{
  if(switching||drag||ended)return;
+ if(carStep()){driveResult('跳过');return}
  switching=true;$('advance').disabled=true;$('answerSend').click();$('speech').disabled=$('answer').disabled=$('answerSend').disabled=true;
  if(rec){
  const r=rec;await new Promise(resolve=>{const done=r.onend;r.onend=()=>{done();resolve()};try{r.stop()}catch{resolve()}setTimeout(resolve,2200)});
@@ -334,24 +546,62 @@ $('advance').onclick=async()=>{
  }
  if(ended)return;
  if(step===1){
- step=2;order=Object.keys(titles);
+ step=2;stats=blankStats();order=Object.keys(titles);
  for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
  say('part','回忆 · 02　俯视桌面');say('ask','把刚才的事演一遍吧');say('cue','从上往下看，有眼睛的一边是正面。想怎么摆都行，也可以边摆边讲。');
- say('advance','完成');say('heard','');say('micTip','想边摆边讲，请在这一步开启语音。');$('typing').open=false;$('playback').hidden=false;render();
+ say('advance','下一步');say('heard','');say('micTip','想边摆边讲，请在这一步开启语音。');$('typing').open=false;$('playback').hidden=false;render();
  boardEvent('开始重演',{order,视角:'正上方',角度:'上0° 右90° 下180° 左270°，顺时针，初始朝下',画布宽高比:1.18,t:$('ask').textContent+' '+$('cue').textContent});window.scrollTo(0,0);
  switching=false;$('advance').disabled=$('speech').disabled=$('answer').disabled=$('answerSend').disabled=false
- }else{boardEvent('完成重演');say('advance','正在保存…')}
+ }else if(step===2)finishFirst();else if(step===5)finalizeRevision()
 };
+function drawState(el,state,task,target){
+ el.replaceChildren();carBackdrop(el,task,target);
+ for(const [k,v] of Object.entries(state)){
+  if(!Object.hasOwn(titles,k)&&k!=='car')continue;
+  const token=piece(k);paint(token,v);el.append(token)
+ }
+}
+function explainDiff(d){
+ const a=d.首次统计,b=d.补充统计;
+ const changes=d.最终变化.map(x=>{
+  const label=[keyName(x.k),x.变化.join('、')];
+  if(x.净转角)label.push(x.原先.a+'° → '+x.现在.a+'°');
+  if(x.横移||x.纵移)label.push('横移 '+(x.横移*100).toFixed(1)+'% · 纵移 '+(x.纵移*100).toFixed(1)+'%');
+  return label.join('  ')
+ });
+ return [changes.length?'最终布局变化':d.曾经修改?'有过修改，最后恢复原布局':'未修改布局',...changes,
+ '旋转尝试　首次 '+a.旋转尝试+' 次 · 补充 '+b.旋转尝试+' 次',
+ '有效旋转　首次 '+a.有效旋转+' 次 · 补充 '+b.有效旋转+' 次',
+ '补充回答 '+b.口述或文字+' 条'+(b.首次变化延迟==null?'':' · 首次修改在 '+(b.首次变化延迟/1000).toFixed(1)+' 秒后')].join('\n')
+}
+let parkNote='';
+function reviewReport(d){
+ const label=d.event;
+ if(d.step===3||d.step===4){
+  $('carResult').hidden=false;
+  if(label==='停车检验结果'||label==='转向检验结果'){
+   const summary=(d.等级?d.等级+' · ':'')+d.结果+' · '+d.提示次数+' 次提示 · '+(d.用时毫秒/1000).toFixed(1)+' 秒';
+   if(d.step===3){parkNote='停车　'+summary+'\n';say('carResult',parkNote)}
+   else say('carResult',parkNote+'转向　'+summary+'\n旋转尝试 '+d.统计.旋转尝试+' 次，角度改变 '+d.统计.有效旋转+' 次')
+  }else if(d.level!=null)say('carResult',parkNote+stages[d.step]+'中 · 已给 '+d.level+' 次提示')
+ }
+ if(label==='完成重演'){
+  $('previewPair').hidden=$('revisionStats').hidden=false;
+  drawState($('beforeBoard'),d.首次画面,2);drawState($('afterBoard'),d.poses,5);
+  say('revisionStats',explainDiff(d))
+ }
+}
+
 function showFrame(i){
  const f=frames[i];if(!f)return;
- $('mirror').replaceChildren();for(const [k,v] of Object.entries(f.poses)){if(!Object.hasOwn(titles,k))continue;const el=piece(k);paint(el,v);$('mirror').append(el)}
- say('headings',Object.keys(titles).filter(k=>f.poses[k]).map(k=>titles[k]+' '+f.poses[k].a+'°').join('　'));
- say('frameInfo',(i+1)+' / '+frames.length+'　'+(f.ms/1000).toFixed(1)+' 秒　'+(titles[f.k]||'')+' '+f.event)
+ drawState($('mirror'),f.poses,f.step,f.target);
+ say('headings',Object.keys(f.poses).map(k=>keyName(k)+' '+f.poses[k].a+'°').join('　'));
+ say('frameInfo',(i+1)+' / '+frames.length+'　'+(f.ms/1000).toFixed(1)+' 秒　'+stages[f.step]+'　'+(keyName(f.k)||'')+' '+f.event)
 }
 $('scrub').oninput=()=>showFrame(+$('scrub').value);
 function receiveReview(d){
  if(!reviewing||d.type!=='replay')return;
- phase=d.step===1?'自由回忆':'自由重演';say('phase',phase);
+ phase=stages[d.step];say('phase',phase);reviewReport(d);
  const {type,event,poses:state,path,ms,...data}=d;
  log(event,{...data,参与端毫秒:d.ms,...(state?{画面:state}:{}),...(path?{轨迹:path}:{})});
  if(d.t){const p=document.createElement('p');p.textContent=phase+' · '+(d.ms/1000).toFixed(1)+'s　'+(d.via||'题目')+'　'+d.t;$('answers').prepend(p)}
@@ -556,7 +806,7 @@ function participant(d){
 }
 function startProtocol(){
  origin=time();$('startbox').hidden=true;refresh();say('caption','静默观察，系统将在第 30 秒开场。');
- log('自动计时开始',{协议:'卷尺-6',匹配秒:30,补核秒:8,断句毫秒:650,组别:mode,回应:basic()?'固定':modelID,窗口秒:'200 / 290 / 380',宽限秒:8,最多延后秒:15});
+ log('自动计时开始',{协议:'卷尺-7',匹配秒:30,补核秒:8,断句毫秒:650,组别:mode,回应:basic()?'固定':modelID,窗口秒:'200 / 290 / 380',宽限秒:8,最多延后秒:15});
  ticker=setInterval(tick,100);tick()
 }
 const opening=[
