@@ -87,6 +87,7 @@ main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;let
 #alert.goodbye{margin:18vh auto 0;text-align:center;font-size:24px;font-weight:600;color:#17594f}
 #balance{font-size:14px;color:#315c52;border-top:1px solid #d7e7dd;margin-top:12px;padding-top:9px}
 #balanceText{white-space:pre-line;line-height:1.7;font-variant-numeric:tabular-nums}
+#revisionStatus{font-size:14px;font-weight:600;line-height:1.55;white-space:pre-line;color:#174e46;margin:6px 0 10px}
 #evidenceStage{font-size:14px;font-weight:600;line-height:1.5;color:#17594f;padding:7px 10px;background:#eff7f1;border-radius:10px;white-space:pre-line}
 #leftTools .row:last-child{justify-content:space-between}
 #leftTools #phase{font-size:15px;flex:1;min-width:10em}
@@ -119,12 +120,13 @@ main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;let
 <div id="monitor"><video id="remote" muted autoplay playsinline></video><div id="standby"><b>等候桌面画面</b><br>从斜侧面拍到手、尺身刻度和悬空的尺头</div></div>
 <div class="panel" id="leftTools"><div class="row" id="logbar"><b id="talker">等待开始</b><small id="clock">00:00</small></div><div id="caption">只有对方确认共享后，这里才会有画面。</div><p id="transcript" class="sub">对方可以全程不说话。</p>
 <p id="evidenceStage" hidden role="status"></p>
+<p id="revisionStatus" hidden role="status"></p>
 <div class="row"><b id="phase">连接后自动计时</b><button id="exit" disabled>结束本场</button></div></div>
 <div class="panel"><div class="row" style="justify-content:space-between"><b>事件记录</b><button id="export">下载记录</button></div><div id="journal"></div><small>导出事件、重演轨迹与回答，含口述转写。刷新前请下载。</small>
 <details id="balance" hidden><summary>本机累计分组</summary><p id="balanceText"></p></details></div>
 </div><div>
 <section class="panel" id="startbox"><h1>邀请一位参与者</h1><p class="sub">用电脑创建专属链接，私发给参与者。请对方用手机打开，准备一把带锁卷尺。</p>
-<p class="sub">所有人先听相同的开场。首次核实到有效证据后，系统按提示阶段<b>自动分组</b>。两次弯得相似或不同都可以。三轮回应结束后留出 90 秒。</p>
+<p class="sub">小星猜这两次弯得差不多，小奇猜会明显不同。首次核实证据后，系统按提示阶段<b>自动分组</b>。猜错的一方先回应，三轮后留出 90 秒。</p>
 <div class="row"><button class="solid" id="create">创建专属链接</button></div>
 <p class="sub">分组进度保存在本机。连续场次请用同一浏览器的普通窗口。成人试走单独计数。</p>
 <div id="linkbox" hidden><input readonly id="invite" aria-label="本场邀请链接"><div class="row"><button id="copy">复制邀请</button><button id="open">本机另开参与页</button></div><small>仅限本场一人。请勿公开转发，结束即失效。</small></div>
@@ -143,7 +145,7 @@ main{max-width:1110px}header{margin-bottom:16px}header small{margin-left:9px;let
 <label>两次伸出读数<select id="length"><option value="?">还没比较或看不清</option><option value="same">同一把尺，读数相同</option><option value="diff">读数不同</option></select></label>
 <label>两次相同的刻度（可选）<input id="cm" type="number" min="0.1" step="0.1" placeholder="看清时填厘米数"></label>
 <label>支撑条件<select id="support"><option value="?">还没比较或看不清</option><option value="same">支点与起始方向相同，前端都悬空</option><option value="diff">支点、方向或托举有变化</option></select></label>
-<label>前端下垂<select id="drop"><option value="?">还没比较或看不清</option><option value="same">两次相似</option><option value="diff">两次明显不同</option></select></label>
+<label>前端下垂<select id="drop"><option value="?">还没比较或看不清</option><option value="same">两次差不多</option><option value="diff">两次明显不同</option></select></label>
 <textarea id="note" maxlength="160" rows="2" placeholder="可选，记录读数或新现象，不写身份信息" aria-label="观察补充"></textarea>
 <button id="saveObs" class="solid" disabled>记录观察</button>
 <p class="sub" id="recordHelp">动作点选即记。比较两次操作后再保存一条观察，看不清的项留空。备注不参与判断。收到结果后自动核对。可匹配报告前 30 秒的比较，允许晚记 8 秒。</p></section>
@@ -248,7 +250,7 @@ async function prepare(){
  const spec=mlc.prebuiltAppConfig.model_list.find(x=>x.model_id===modelID);
  const appConfig={...mlc.prebuiltAppConfig,model_list:[{...spec,model_lib:spec.model_lib.replace('raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main','cdn.jsdelivr.net/gh/mlc-ai/binary-mlc-llm-libs@main'),model:'https://modelscope.cn/models/mlc-ai/'+modelID+'/resolve/master/'}]};
  model=await mlc.CreateMLCEngine(modelID,{initProgressCallback,appConfig});await warm();
- $('setup').hidden=true;say('info','本地模型已就绪 · 模型只为小奇选择等义台词。'); }catch(err){
+ $('setup').hidden=true;say('info','本地模型已就绪 · 模型只为第二轮选择等义台词。'); }catch(err){
  model=null;console.warn('模型初始化失败',stage,String(err).slice(0,160));
  $('bar').hidden=true;$('load').disabled=false;$('load').textContent='重新加载';
  $('info').textContent=stage==='WebGPU'?'本机没有可用的 WebGPU，请使用开启硬件加速的新版桌面 Chrome。':stage+'加载失败。请检查网络、浏览器可用存储与显存后重试。本轮未启动。'
@@ -256,7 +258,7 @@ async function prepare(){
 }
 
 const joining=location.hash.startsWith('#join='),room=location.hash.slice(6).split('.'),H=!joining;
-let peer,dc,call,media,approved=false,ended=false,live=false,secret='',pairCode='',pendingPeer,beat,lastBeat,rec,listenOn=false,record=[],t0=performance.now(),current=0,speaking=false,busy=false,changed=false,mode=null,lastSpeech='';
+let peer,dc,call,media,approved=false,ended=false,live=false,secret='',pairCode='',pendingPeer,beat,lastBeat,rec,listenOn=false,record=[],t0=performance.now(),current=0,speaking=false,busy=false,mode=null,lastSpeech='';
 const id=()=>crypto.randomUUID(),say=(k,s)=>$(k).textContent=s,net=s=>say('net',s),err=s=>say('alert',s),link=()=>location.href.split('#')[0],time=()=>Math.round(performance.now()-t0);
 $(H?'host':'guest').hidden=false;
 // A fresh, anonymous room identifier stays on the researcher's device. Never
@@ -335,9 +337,11 @@ function log(kind,data={},at=origin===null?null:elapsed()){
  record.push(row);
  if(inWindow)trackPost(row);
  const el=document.createElement('div');
- const detail=kind==='首次有效证据'||kind==='自由探索开始'?data.证据阶段+' · '+data.证据类型+'（发言 '+data.发言号+'）'
+ const detail=kind==='首次有效证据'||kind==='自由探索开始'?data.证据阶段+' · '+data.比较结果+'（发言 '+data.发言号+'）'
+   :kind==='已表达修正'||kind==='改口未完成'?data.角色+' · '+data.原预测+' → '+data.比较结果+' · '+data.回执
    :kind==='自动分组'?groupName()+' · '+data.证据阶段+'第 '+data.层内序号+' 位'
-   :kind==='即时判断'?'发言 '+data.发言号+' · '+data.依据+(data.补核?' · 补核':'')
+   :kind==='三轮完成'?data.发言顺序.join(' → ')+' · '+(data.总毫秒/1000).toFixed(2)+' 秒'
+   :kind==='即时判断'?'发言 '+data.发言号+' · '+(data.比较结果||data.依据)+(data.补核?' · 补核':'')
    :kind==='口述转写'?data.原话
    :kind==='下发台词'?data.角色+' → '+data.对象+'　'+data.内容
    :Object.values(data).filter(x=>x!=null&&typeof x!=='object').join(' · ');
@@ -346,12 +350,12 @@ function log(kind,data={},at=origin===null?null:elapsed()){
 function send(type,data={}){if(dc?.open)try{dc.send({type,...data})}catch{finish('连接已中断')}}
 function finish(reason){
  if(ended)return;
- if(H&&speaking){log('发言结束',{...active,原因:'本场结束'});speaking=false}
+ if(H&&speaking){settleRevision(false,'本场结束',elapsed());log('发言结束',{...active,原因:'本场结束'});speaking=false}
  if(H&&origin!==null&&!reviewing)finishPost(elapsed(),reason);
  ended=true;live=false;clearInterval(beat);clearInterval(ticker);clearInterval(driveTimer);stopMic();speechSynthesisSafe()?.cancel();model?.interruptGenerate?.();
  media?.getTracks().forEach(t=>t.stop());$('camera').srcObject=null;$('remote').srcObject=null;
  if(H&&reviewing&&record.some(x=>x.事件==='转向检验结果'))reason='已收到自由重演和操作检验记录，请下载。';
- call?.close();dc?.close();peer?.destroy();net('已结束');err(reason);log('结束',{原因:reason,分组记录:allocation});
+ call?.close();dc?.close();peer?.destroy();net('已结束');err(reason);log('结束',{原因:reason,分组记录:allocation,...revisionSummary()});
  $('standby').hidden=false;say('standby','画面已关闭');$('linkbox').hidden=$('approval').hidden=true;
  for(const e of document.querySelectorAll('button,select,textarea,input'))if(e.id!=='export')e.disabled=true;
  if(H&&reviewing)$('scrub').disabled=false;if(!H){$('guest').hidden=true}
@@ -399,7 +403,10 @@ function connect(c){
  if(!H&&reviewing&&step===4&&switching&&d.type==='saved'){send('bye');finish('已完成，谢谢你！');return}
  if(H){
  if(post&&elapsed()>=post.end){startReview();return}
- if(d.type==='ack'&&d.n===current&&speaking&&['朗读完成','字幕计时结束'].includes(d.reason))closeLine(elapsed()>=until?'时段结束或回执超时':d.reason);
+ if(d.type==='ack'&&d.n===current&&speaking&&['朗读完成','字幕计时结束'].includes(d.reason)){
+  if(d.reason==='朗读完成'&&Number.isFinite(d.spoken))active.参与端朗读耗时毫秒=d.spoken;
+  closeLine(elapsed()>=until?'时段结束或回执超时':d.reason)
+ }
  if(d.type==='shown'&&d.n===current){
    if(active?.提示级别&&speaking)active.显示毫秒=elapsed();
    log('参与端显示',{序号:d.n,提示级别:active?.提示级别})
@@ -451,10 +458,19 @@ function speak(d){
  if(!live)return;current=d.n;send('shown',{n:d.n});lastSpeech=d.t;say('line',d.t);say('who',names[d.i]+' → '+(d.peerFacing?names[1-d.i]:'你'));say('status','正在讨论');$('stage').dataset.s=String(d.i);
  $('interrupt').hidden=false;say('guestNote','桌面共享中 · 你可以随时加入。');
  $('stage').classList.toggle('inward',d.peerFacing);
- const done=reason=>{if(current===d.n&&!ended){send('ack',{n:d.n,reason});current=-1}};
+ const began=performance.now();
+ const done=(reason,spoken=null)=>{if(current===d.n&&!ended){send('ack',{n:d.n,reason,spoken});current=-1}};
  const fallback=()=>setTimeout(()=>done('字幕计时结束'),d.hold||Math.max(2700,d.t.length*160));
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return fallback();
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.t);u.lang='zh-CN';u.rate=1;u.pitch=d.i?.92:1.1;u.onend=()=>done('朗读完成');u.onerror=fallback;speechSynthesis.speak(u)
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.t);u.lang='zh-CN';u.rate=1;u.pitch=d.i?.92:1.1;u.onend=()=>{
+  if(current!==d.n||ended)return;
+  const spoken=Math.round(performance.now()-began);
+  // The host already enforces shared slots between turns. Pad the final
+  // display too, without cutting off slow voices or restarting the 90s clock.
+  const rest=d.finalTurn?Math.max(0,d.hold-spoken):0;
+  if(rest)setTimeout(()=>done('朗读完成',spoken),rest);
+  else done('朗读完成',spoken)
+ };u.onerror=fallback;speechSynthesis.speak(u)
 }
 function interrupt(type){current=-1;speechSynthesisSafe()?.cancel();send(type)}
 $('interrupt').onclick=()=>interrupt('pause');
@@ -758,10 +774,47 @@ function receiveReview(d){
 const POST_MS=90000,POST_PHASE='回应后自由探索',OPEN_END=50000,FREE_MS=90000;
 const prompts=[
  {name:'中性询问',text:'刚才你有没有发现什么有意思的事情呀？没有也没关系。',wait:60000},
- {name:'明确任务',text:'如果卷尺两次伸出来一样长，它们一定会弯得一样多吗？你愿意试试看吗？',wait:90000}
+ {name:'明确任务',text:'卷尺两次伸到同一格，尺头弯得怎么样？你愿意试试看吗？',wait:90000}
 ];
 let promptLevel=0,gate=OPEN_END+FREE_MS,promptState='尚未提示',firstEvidence=null;
 let post=null,observation=null,postTimer,postReported=false;
+// 证据类型 preserves the v11 reference to 小星, not the identity of the speaker.
+const predictions=['弯得差不多','弯得明显不同'];
+const turnHolds=[6800,4600,4400],gap=350;
+const revisions=[];
+const correctionFor=e=>e&&revisions.find(r=>r.观察编号===e.观察编号);
+const winnerFor=kind=>kind==='相似'?0:1;
+function resultRoles(kind){
+ const winner=winnerFor(kind);
+ return {比较结果:predictions[winner],预测相符机器人:names[winner],预测不符机器人:names[1-winner],原预测:predictions[1-winner]}
+}
+function revisionSummary(){
+ const first=revisions[0],trigger=correctionFor(post?.evidence);
+ return {首次改口机器人:first?.改口机器人??null,触发探索改口机器人:trigger?.改口机器人??null,改口次数:revisions.length}
+}
+function revisionStatus(note=''){
+ const first=revisions[0],trigger=correctionFor(post?.evidence),recentRevision=revisions.at(-1);
+ const describe=r=>r.改口机器人+' · '+r.回执;
+ const lines=[];
+ if(first)lines.push('首次改口　'+describe(first));
+ if(trigger&&first!==trigger)lines.push('触发探索　'+describe(trigger));
+ if(note)lines.push(note);
+ else if(recentRevision&&recentRevision!==first&&recentRevision!==trigger)lines.push('最近改口　'+describe(recentRevision));
+ $('revisionStatus').hidden=!lines.length;say('revisionStatus',lines.join('\n'))
+}
+function settleRevision(ok,reason,n){
+ if(!active?.待修正||active.已核对)return;
+ active.已核对=true;
+ const e=active.待修正;
+ const entry={...e,角色:active.角色,改口机器人:ok?active.角色:null,回执:reason,台词序号:active.序号,
+  朗读或字幕完成:ok,改口场内毫秒:ok?n:null,开场两句完成:opening.every(o=>o.confirmed)};
+ if(ok){
+  revisions.push(entry);
+  log('已表达修正',entry,n);revisionStatus()
+ }else{
+  log('改口未完成',entry,n);revisionStatus(active.角色+'的改口未完成')
+ }
+}
 const evidenceType=kind=>kind==='反例'?'反驳':kind==='相似'?'支持':null;
 function snapshot(){
  const during=speaking&&active?.提示级别;
@@ -774,9 +827,9 @@ function setPhase(next,n){
 function showEvidence(trigger){
  const e=firstEvidence;
  const prefix=series==='practice'?'试走 · ':'';
- let label=prefix+(e?(allocation?groupName():'分组中')+'\n首次有效证据 · '+e.证据阶段+' · '+e.证据类型:'未分组 · 等待首次有效证据');
+ let label=prefix+(e?(allocation?groupName():'分组中')+'\n首次有效证据 · '+e.证据阶段+' · '+e.比较结果:'未分组 · 等待首次有效证据');
  if(e&&e.提示级别&&e.提示状态!=='完整结束')label+='（'+e.提示状态+'）';
- if(trigger&&trigger.发言号!==e?.发言号)label+='\n触发探索 · '+trigger.证据阶段+' · '+trigger.证据类型;
+ if(trigger&&trigger.发言号!==e?.发言号)label+='\n触发探索 · '+trigger.证据阶段+' · '+trigger.比较结果;
  $('evidenceStage').hidden=false;say('evidenceStage',label)
 }
 const mmss=seconds=>[Math.floor(seconds/60),seconds%60].map(x=>String(x).padStart(2,'0')).join(':');
@@ -806,9 +859,9 @@ function trackPost(row){
  }else if(row.事件==='口述转写'){
   s.转写条数++;s.首次转写毫秒??=ms;
   text='转写　'+row.原话
- }else if(row.事件==='即时判断'&&discussions[row.依据]){
+ }else if(row.事件==='即时判断'&&['相似','反例','条件变化'].includes(row.依据)){
   s.匹配报告次数++;s.首次匹配毫秒??=ms;
-  text='系统匹配　'+row.依据+'（发言 '+row.发言号+'）'
+  text='系统匹配　'+(row.比较结果||row.依据)+'（发言 '+row.发言号+'）'
  }else return;
  const line=document.createElement('div');
  line.textContent='+'+(ms/1000).toFixed(2)+' s　'+text;
@@ -844,13 +897,13 @@ function endObservation(n,why){
   统计:{...observation.stats}},n)
 }
 function startPost(f,n){
- if(post||postReported||reviewing||ended||!f.evidence||f.acks.length!==3)return;
+ if(post||postReported||reviewing||ended||!correctionFor(f.evidence)||f.acks.length!==3)return;
  endObservation(n,'转入回应后自由探索');
  post={...makePeriod(n,POST_MS),claim:f.id,evidence:f.evidence};
  // Keep pre-response comparisons out of the new 90-second interval.
  recent=waiting=pending=null;fragment='';fragmentAt=-Infinity;
- setPhase(POST_PHASE,n);showEvidence(f.evidence);showPeriod(n);
- log('自由探索开始',{...f.evidence,依据:f.kind,原观察毫秒:f.factAt,此前已改口:f.prior,三轮回执:f.acks,计划毫秒:POST_MS,到期场内毫秒:post.end},n);
+ setPhase(POST_PHASE,n);showEvidence(f.evidence);revisionStatus();showPeriod(n);
+ log('自由探索开始',{...f.evidence,改口机器人:correctionFor(f.evidence)?.改口机器人??null,依据:f.kind,原观察毫秒:f.factAt,此前已改口:f.prior,三轮回执:f.acks,计划毫秒:POST_MS,到期场内毫秒:post.end},n);
  if(typeof setTimeout==='function')postTimer=setTimeout(tick,Math.max(0,post.end-elapsed()))
 }
 function finishPost(n,reason=''){
@@ -859,7 +912,7 @@ function finishPost(n,reason=''){
  $('host').classList?.remove('exploring');
  $('explore').hidden=false;$('followMeter').hidden=$('followTools').hidden=true;
  $('remaining').hidden=true;
- const summary={分组记录:allocation,首次有效证据:firstEvidence,触发证据:post?.evidence??null,已下发提示数:promptLevel};
+ const summary={...revisionSummary(),分组记录:allocation,首次有效证据:firstEvidence,触发证据:post?.evidence??null,已下发提示数:promptLevel};
  if(!post){
   if(!allocation){
     say('evidenceStage',firstEvidence?'未分组 · 分组未完成':'未分组 · 未核实到有效证据');
@@ -888,7 +941,7 @@ function startReview(){
  if(post&&n<post.end)return;
  clearInterval(ticker);
  if(follow)log('三轮打断',{发言号:follow.id,已下发:follow.index,原因:'探索到时'});
- if(speaking)log('发言结束',{...active,原因:'探索到时',耗时毫秒:n-active.下发毫秒});
+ if(speaking){settleRevision(false,'探索到时',n);log('发言结束',{...active,原因:'探索到时',耗时毫秒:n-active.下发毫秒})}
  speaking=false;pending=follow=waiting=null;
  finishPost(n);
  reviewing=true;phase='自由回忆';
@@ -904,7 +957,7 @@ function refresh(){
  $('engine').disabled=!!secret||loading;
  for(const b of document.querySelectorAll('#control button,#control select,#control textarea,#control input'))b.disabled=!live;
 }
-$('engine').onchange=()=>{$('setup').hidden=basic()||!!model;say('info',basic()?'两组共用固定台词与触发规则。':model?'模型已就绪，只为小奇选择等义台词。':'先加载模型，首次约 1.1 GB。模型只为小奇选择等义台词。');refresh()};
+$('engine').onchange=()=>{$('setup').hidden=basic()||!!model;say('info',basic()?'两组共用固定台词与触发规则。':model?'模型已就绪，只为第二轮选择等义台词。':'先加载模型，首次约 1.1 GB。模型只为第二轮选择等义台词。');refresh()};
 $('load').onclick=async()=>{const ready=prepare();refresh();await ready;refresh()};
 function canRecord(){
  if(!live||ended||reviewing)return false;
@@ -925,33 +978,31 @@ $('saveObs').onclick=()=>{
  const level=l==='diff'||s==='diff'?'条件变化':l==='same'&&s==='same'&&d!=='?'?(d==='diff'?'反例':'相似'):'不完整';
  const at=elapsed();
  const cm=l==='same'&&Number($('cm').value)>0&&Number($('cm').value)<=10000?Number($('cm').value):null;
- if(at>=30000&&l+s+d!=='???')recent={level,at,l,cm};
- log('观察',{厘米:cm,读数:l,支撑:s,下垂:d,备注:note,分类:level},at);
+ const observationId=at>=30000&&l+s+d!=='???'?++serialFact:null;
+ if(observationId)recent={level,at,l,cm,number:observationId};
+ log('观察',{观察编号:observationId,厘米:cm,读数:l,支撑:s,下垂:d,备注:note,分类:level},at);
  resetFields();say('last','观察已保存。单个动作点选即记。')
 };
 // Paired scripts share one scheduler. Only wording and addressee vary.
 const paired=(A,B)=>mode==='B'?B:A;
-const discussions={
- 反例:[
-  ['你的结果支持了我的猜想，一样长也能弯得不同。','小星，你本来猜会一样，可这两次弯得不同。'],
-  ['从你的结果看，光看长度还猜不出会弯多少。','小奇，你猜的情况出现了。光看长度还不够。']
- ],
- 相似:[
-  ['你这两次弯得差不多，可我猜的是有时会不同。','小星，这回和你猜的一样，可我说的是有时会不同。'],
-  ['你的结果只说明这两次相似，不能说每次都一样。','小奇，我懂了。这两次相似，不能说每次都一样。']
- ],
- 条件变化:[
-  ['看了你这两次的结果，我还分不清是什么起了作用。','小星，条件变了，我也分不清是什么起了作用。'],
-  ['光凭你这两次的结果，我还不能确定原来的猜想。','小奇，我同意。凭这两次结果，还不能确定我的猜想。']
- ]
-};
-// An optional local model can only choose an equivalent second line. Both groups
-// use the same selector input and the same maximum display time.
-const alternates={
- 反例:['你这次发现，一样长也能弯得不同，和我猜的一样。','小星，你猜会一样，可这次一样长却弯得不同。'],
- 相似:['你这两次弯得挺像，可我猜的是有时候会不同。','小星，这两次和你猜的一样，但我说的是有时会不同。'],
- 条件变化:['看你的结果，我也分不清是哪一点起了作用。','小星，条件变了，我也拿不准是哪一点起了作用。']
-};
+// Both outcomes use the same three roles, script structure and timing.
+function discussion(kind){
+ if(kind==='条件变化')return {
+  speakers:[0,1,0],
+  second:['看了你这两次的结果，我还分不清是什么起了作用。','小星，条件变了，我也分不清是什么起了作用。'],
+  alternate:['看你的结果，我也分不清是哪一点起了作用。','小星，条件变了，我也拿不准是哪一点起了作用。'],
+  third:['光凭你这两次的结果，我还不能确定原来的猜想。','小奇，我同意。凭这两次结果，还不能确定我的猜想。']
+ };
+ const winner=winnerFor(kind),loser=1-winner,outcome=winner?'不一样':'差不多';
+ return {
+  speakers:[loser,winner,loser],
+  second:['你试的这两次弯得'+outcome+'，跟我猜的一样。',names[loser]+'，这两次弯得'+outcome+'，跟我猜的一样。'],
+  alternate:['你的结果跟我猜的一样，两次弯得'+outcome+'。',names[loser]+'，这跟我猜的一样，两次弯得'+outcome+'。'],
+  third:['我同意你的判断。不过，咱们只能确定这两次。',names[winner]+'，我同意。不过，咱们只能确定这两次。']
+ }
+}
+// The model can only choose an equivalent second turn. Its input, available
+// time and fallback are independent of the condition.
 async function selectLine(w,lines){
  if(!mode||basic()||busy)return;
  busy=true;
@@ -965,17 +1016,15 @@ function emit(i,t,source,slot,limit,direct=false,meta={}){
  const peerFacing=source==='开场'||(!direct&&mode==='B');
  const target=peerFacing?names[1-i]:'参与者';
  speaking=true;current++;until=limit;active={来源:source,窗口:slot,序号:current,角色:names[i],对象:target,下发毫秒:elapsed(),...meta};
- send('turn',{i,t,n:current,peerFacing,hold:meta.展示毫秒});say('talker',names[i]+' → '+target);say('caption',t);
+ send('turn',{i,t,n:current,peerFacing,hold:meta.展示毫秒,finalTurn:meta.轮次===3});say('talker',names[i]+' → '+target);say('caption',t);
  log('下发台词',{...active,内容:t})
 }
 function closeLine(reason){
  if(!speaking)return;
  const n=elapsed();
  const ok=['朗读完成','字幕计时结束'].includes(reason);
- if(active.kind==='反例'&&active.轮次===1&&ok&&!changed){
-   log('已表达修正',{发言号:active.claim,回执:reason});
-   changed=true;
- }
+ if(active.来源==='开场')opening[names.indexOf(active.角色)].confirmed=ok;
+ settleRevision(ok,reason,n);
  if(active.提示级别){
    // The next interval runs from actual completion or interruption, never the planned time.
    promptState=ok?'完整结束':active.显示毫秒!=null?'未完整结束':'送达未确认';
@@ -993,14 +1042,15 @@ function closeLine(reason){
     follow.acks.push(reason);
     if(active.轮次===3){
      const f=follow;follow=null;
-     log('三轮完成',{发言号:f.id,总毫秒:n-f.start,依据:f.kind,...f.evidence},n);
+     log('三轮完成',{发言号:f.id,总毫秒:n-f.start,计划最低毫秒:f.minimum,依据:f.kind,...f.evidence,
+      改口机器人:correctionFor(f.evidence)?.改口机器人??null,发言顺序:f.script.speakers.map(i=>names[i])},n);
      if(f.evidence&&!post)startPost(f,n)
-    }else follow.ready=Math.max(active.下发毫秒+active.展示毫秒,n)+350
+    }else follow.ready=Math.max(active.下发毫秒+active.展示毫秒,n)+gap
    }
  }
  send(ok?'wait':'pause')
 }
-let recent=null,waiting=null,follow=null,fragment='',fragmentAt=-Infinity,serialClaim=0;
+let recent=null,serialFact=0,waiting=null,follow=null,fragment='',fragmentAt=-Infinity,serialClaim=0;
 function readClaim(text){
  const x=text.replace(/2(?=次|回)/g,'两').replace(/([零一二三四五六七八九十两]+)(?=厘米|公分)/g,(m)=>{
    const digit=s=>'零一二三四五六七八九'.indexOf(s.replace('两','二'));
@@ -1012,9 +1062,9 @@ function readClaim(text){
  const result=/弯|垂|塌|掉|翘|往下|低了|高了|直的|不一样|不同|差不多|相同|没变|一样多|一样的|一样啊|有差别|有区别|没区别|一高一低|一样了|一样$/.test(x);
  const comparison=/两次|两回|都拉|翻|一样长|等长|长度相同|长短相同|同样长|反过来|一边|这次.*上次|刚才.*现在|一个.*一个|更弯|更低|更高|弯得不一样|弯的不一样|一次.*一次|两个.*一样|它们.*(?:弯|垂)|两遍/.test(x);
  const speculative=/如果|假如|没发现|没看出|不确定|看不清|没看清|不知道|会不会|是不是|我猜|可能会|我觉得会|要是|[吗么]$|(?:还没|没有|没)(?:试|做|拉|比)|一定会弯|应该会/.test(x);
- const outcome=x.replace(/(?:伸出长度|读数|长度|长短|刻度|支点|方向|颜色|支撑|位置|高度)(?:都|也|是|却|还)?(?:不一样|一样|不同|相同|有区别|差不多|没变)|不一样长|一样长/g,'');
- const different=/翻(?:过来|面|转)(?:就|后|了就|以后就)(?:弯|垂|塌|掉)|不一样|不同|更弯|更低|更高|一高一低|更直|更厉害|一次弯.*一次没弯|一次没弯.*一次弯|一[边个].*不弯|弯得多|弯得少|有区别|有差别/.test(outcome);
- const similar=/差不多|都没弯|一样多|一样弯|都一样|没变化|没变|没有区别|没区别|相同|一样[啊呀啦了呢]?$|一样的/.test(outcome.replace(/不一样/g,''));
+ const outcome=x.replace(/(?:伸出长度|读数|长度|长短|刻度|支点|方向|颜色|支撑|位置|高度)(?:都|也|是|却|还)?(?:不一样|一样|不同|相同|有区别|差不多|差很多|很接近|没变)|不一样长|一样长/g,'');
+ const different=/翻(?:过来|面|转)(?:就|后|了就|以后就)(?:弯|垂|塌|掉)|不一样|不同|更弯|更低|更高|一高一低|更直|更厉害|一次弯.*一次没弯|一次没弯.*一次弯|一[边个].*不弯|弯得多|弯得少|差很多|差得很远|有区别|有差别/.test(outcome);
+ const similar=/差不多|很接近|没什么区别|都没弯|一样多|一样弯|都一样|没变化|没变|没有区别|没区别|相同|一样[啊呀啦了呢]?$|一样的/.test(outcome.replace(/不一样/g,''));
  const lengths=/不一样长|读数不同|读数不一样|支点不同|支撑不同|支点变了|刻度不一样|长短不同|长度不一样|长度不同|长短不一样|没拉到一样/.test(x);
  const nums=[...x.matchAll(/(\d+(?:\.\d+)?)(?:厘米|公分|cm|(?=但是|但|可是|却|翻|$))/gi)].map(m=>Number(m[1]));
  const report=result&&!speculative&&(address||comparison&&/我|刚才|发现|试了|拉了|结果|明明|看|却|但是|可是|竟然|两次|两回|两遍|它们.*(?:弯|垂)/.test(x));
@@ -1031,17 +1081,20 @@ function decide(c,f){
 }
 function beginReply(f,n){
  f.start=n;
+ f.holds=f.lines.map((pair,i)=>Math.max(...[...pair,...(i===1?f.script.alternate:[])].map(t=>t.length*200),f.evidence?turnHolds[i]:2700));
+ f.minimum=f.holds.reduce((a,b)=>a+b,2*gap);
  playEvidence(n);
- selectLine(f,[f.lines[0][0],discussions[f.kind][0][0],alternates[f.kind][0]])
+ selectLine(f,[f.lines[0][0],f.script.second[0],f.script.alternate[0]])
 }
 function playEvidence(n){
- const f=follow,index=f.index++,base=f.lines[index],alt=index===1?alternates[f.kind]:null;
- const pair=alt&&f.variant===2?alt:base;
- const hold=Math.max(2700,Math.max(...[...base,...(alt||[])].map(t=>t.length))*200);
+ const f=follow,index=f.index++,alt=index===1?f.script.alternate:null;
+ const pair=alt&&f.variant===2?alt:f.lines[index],hold=f.holds[index];
+ const actor=f.script.speakers[index],correction=index===0&&f.evidence&&!correctionFor(f.evidence);
+ if(correction)revisionStatus(names[actor]+'预测不符 · 正在回应');
  if(alt)log('接话来源',{发言号:f.id,来源:f.variant?'模型选句':'固定台词'});
  f.ready=Infinity;
- emit([0,1,0][index],paired(...pair),index?'证据接话':'证据回应',0,n+13000,index===0,
-   {claim:f.id,kind:f.kind,轮次:index+1,展示毫秒:hold})
+ emit(actor,paired(...pair),index?'证据接话':'证据回应',0,n+Math.max(13000,hold+4500),index===0,
+   {claim:f.id,kind:f.kind,轮次:index+1,展示毫秒:hold,...(correction?{待修正:f.evidence}:{})})
 }
 const matchedObservation=p=>recent&&recent.at>=p.at-30000&&recent.at<=p.at+8000?recent:null;
 function respond(p,n){
@@ -1050,11 +1103,13 @@ function respond(p,n){
  let line;
  switch(kind){
  case '反例':
-   line='你'+measure+'，弯得却不一样。'+(changed?'这也说明光看长度不够。':'你的实验让我改了主意。');
-   break;
- case '相似':
-   line='你'+measure+'，弯得也差不多。'+(changed?'之前还有一次，弯得不一样。':'这次和我猜的一样。');
-   break;
+ case '相似':{
+   const result=kind==='相似'?'差不多':'不一样';
+   const already=correctionFor({观察编号:f.number});
+   const response=already?'我记得，这两次我猜错了。':revisions.length?'按开头的猜法我就错了。这回我改口。':'我猜错了，你的实验让我改了主意。';
+   line='你'+measure+'，弯得'+result+'。'+response;
+   break
+ }
  case '条件变化':line=f.l==='diff'?'你这两次拉出的长度不同，我还不能判断一样长时会怎样。':'你这两次的支撑条件变了，我还分不清是什么造成的。';break;
  case '不符':line='你说的结果和我记下的对不上，我先不下结论。';break;
  case '不明确':line='你比较了两次，我还没听清弯的程度有什么区别。';break;
@@ -1066,15 +1121,17 @@ function respond(p,n){
  if(kind==='待核'&&n<=p.at+8000)waiting=p;
  const claim=p.c.report;
  const type=evidenceType(kind);
- const report={发言号:p.id,...p.stage,报告场内毫秒:p.at};
+ const report={发言号:p.id,...p.stage,报告场内毫秒:p.at,...(type?{...resultRoles(kind),观察编号:f.number,共同厘米:f.cm,
+  证据类型参照:'小星',比较来源:!firstEvidence||firstEvidence.观察编号===f.number?'首次比较':'新比较沿用开场预测'}:{})};
  log('即时判断',{...report,依据:kind,证据类型:type,观察毫秒:claim&&f?f.at:'无',转写后毫秒:n-p.at,补核:!!p.retry},n);
  const evidence=type?{...report,证据类型:type,核实场内毫秒:n,观察毫秒:f.at}:null;
  if(evidence&&!firstEvidence){
   firstEvidence=evidence;showEvidence();
   log('首次有效证据',evidence,n)
  }
- if(discussions[kind]){
-   follow={id:p.id,kind,evidence,index:0,start:n,factAt:f.at,prior:changed,acks:[],lines:[[line,line],...discussions[kind]]};
+ if(evidence||kind==='条件变化'){
+   const script=discussion(kind);
+   follow={id:p.id,kind,evidence,index:0,start:n,factAt:f.at,prior:revisions.length>0,acks:[],script,lines:[[line,line],script.second,script.third]};
    if(evidence&&!allocation)allocate(evidence,follow);
    else beginReply(follow,n)
  }else emit(kind==='称呼'?p.i:0,line,claim?'证据回应':'交流回应',0,n+13000,true,{kind,claim:p.id,轮次:1});
@@ -1126,13 +1183,13 @@ function participant(d){
 function startProtocol(){
  origin=time();$('startbox').hidden=true;refresh();say('caption','静默观察，系统将在第 30 秒开场。');
  showEvidence();
- log('自动计时开始',{协议:'卷尺-11',场次编号:roomId,场次类型:seriesName(),分组规则:'首次有效证据按提示级别分层，每两位随机 AB 或 BA',匹配秒:30,补核秒:8,断句毫秒:650,回应:basic()?'固定':modelID,
+ log('自动计时开始',{协议:'卷尺-12',开场预测:opening.map((o,i)=>({角色:names[i],内容:o.text})),三轮最低展示毫秒:turnHolds,场次编号:roomId,场次类型:seriesName(),分组规则:'首次有效证据按提示级别分层，每两位随机 AB 或 BA',匹配秒:30,补核秒:8,断句毫秒:650,回应:basic()?'固定':modelID,
   自主探索秒:FREE_MS/1000,提示:prompts.map(p=>({名称:p.name,内容:p.text,结束后等待秒:p.wait/1000})),回应后自由探索秒:POST_MS/1000});
  ticker=setInterval(tick,100);tick()
 }
 const opening=[
- {at:30000,text:'小奇，我猜卷尺伸出来一样长，前头就会弯得一样多。'},
- {at:40000,text:'小星，我觉得不一定。一样长也可能弯得不一样。'}
+ {at:30000,text:'小奇，要是卷尺两次都伸到同一格，我猜这两次尺头弯得差不多。'},
+ {at:40000,text:'小星，就这两次，我猜尺头弯得会明显不一样！'}
 ];
 function tick(){
  if(!live||ended||reviewing)return;
