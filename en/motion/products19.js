@@ -18,20 +18,17 @@ export function products19(i, kit) {
       case 1:
         return [
           section('felo-build',
-            lead('One shell, two halves', 'A cord runs around the outside, joining the halves for travel. Undo the cord at home and the entrance can open up beyond the front door.'),
-            photo('felo-exploded', 'Oval door parts and round inserts line up on either side of the yellow carrier.'),
-            label('Front door   /   Split shell   /   Interchangeable inserts'))
+            lead('One shell, two halves', 'A cord around the shell holds the two halves together for travel. At home, you can release the cord and rearrange the halves to make a low tunnel.'),
+            photo('felo-exploded', 'Oval door parts and round inserts line up on either side of the yellow carrier.'))
         ];
       case 2:
         return [
           section('felo-model',
             div('felo-first',
-              photo('felo-paper', 'Hands hold a small cardboard model bound with red cord.'),
-              label('A paper model to study the split and the path of the cord')),
+              photo('felo-paper', 'Hands hold a small cardboard model bound with red cord.')),
             lead('Start with the door open', 'At home, the cat can choose when to approach. Familiar bedding goes inside and the exit stays clear. The door closes briefly only after the cat enters willingly.')),
           section('felo-research',
-            label('Carrier training · Pratsch et al., 2018'),
-            copy('In a six-week study of 22 cats, transport stress fell more in the group that practised using a carrier. That finding shaped our decision to keep Felo out between trips.'))
+            copy('In a six-week study of 22 cats, Pratsch and colleagues (2018) found that transport stress fell more in cats that practised using a carrier. That finding shaped our decision to keep Felo out between trips.'))
         ];
       case 3:
         return [
@@ -43,19 +40,19 @@ export function products19(i, kit) {
               caption('On the move', 'Clear or perforated faces let the cat look out. A shallow cup can sit against the same rim.')))
         ];
       case 4: {
-        const still = (file, time, step, alt) => div('felo-still',
-          photo('felo-' + file, alt), div('felo-time', h('span', null, step), label('00:' + time)));
+        const still = (file, step, alt) => div('felo-still',
+          photo('felo-' + file, alt), div('felo-time', h('span', null, step)));
         return [
           section('felo-film',
             lead('From carrier to passage', 'We made a physical prototype to see how the cord would loosen and how the same two halves could sit together.'),
             div('felo-strip',
-              still('lift', 31, 'Lift', 'A braided cord lifts the yellow prototype off the table.'),
-              still('set-down', 34, 'Set down', 'Hands steady the carrier as the cord falls slack.'),
-              still('divide', 36, 'Separate', 'The cord comes free of the seam.'))),
+              still('lift', 'Lift', 'A braided cord lifts the yellow prototype off the table.'),
+              still('set-down', 'Set down', 'Hands steady the carrier as the cord falls slack.'),
+              still('divide', 'Separate', 'The cord comes free of the seam.'))),
           section('felo-strip',
-            still('align', 37, 'Align', 'Both openings face upward as the shells stand side by side.'),
-            still('stack', 39, 'Stack', 'One open shell sits on the other.'),
-            still('reorient', 42, 'Turn over', 'The openings turn toward the floor to form a low passage.'))
+            still('align', 'Align', 'Both openings face upward as the shells stand side by side.'),
+            still('stack', 'Stack', 'One open shell sits on the other.'),
+            still('reorient', 'Turn over', 'The openings turn toward the floor to form a low passage.'))
         ];
       }
     }
@@ -73,14 +70,14 @@ export function products19(i, kit) {
           section('pay-credit',
             heading('A role you can hold'),
             div('pay-description',
-              copy('I designed a concept for writing an AI role onto a strip of fabric. Touch brings the role to hand. The app keeps the record and manages access.'),
-              label('My work included product planning, interface design and the AI concept video.')))
+              copy('In this concept, you assign an AI role to a strip of fabric. Touch the strip to activate the role. The app keeps a history of each tag and lets you manage access.'),
+              copy('I worked on the product plan, the app interface and the AI concept video.')))
         ];
       case 1:
         return [
           section('pay-travel',
             photo('pay-travel', 'An orange textile band wraps around a blue passport holder.'),
-            lead('Where did we buy this?', 'A receipt might tell you the price. The place, the date and a voice note from that afternoon could bring back the rest of the story.')),
+            lead('Where did we buy this?', 'Imagine tapping the band around your passport holder. You could see when and where you bought it and replay a voice note from that afternoon.')),
           section('pay-pair',
             div('pay-compose',
               photo('pay-writer', 'A handheld writer with a round spool above a small keyboard.'),
@@ -97,7 +94,7 @@ export function products19(i, kit) {
             caption('Five proposed layers', 'A flexible top covers display fibres, conductive mesh, power and NFC. Sections of adhesive let each length attach to an object.')),
           section('pay-confirm',
             photo('pay-tap', 'A wrist wearing a textile band approaches a contactless reader.'),
-            lead('A touch to confirm', 'For a payment, the wearer would bring the band to a reader. The app would manage spending limits and permission to pay.'))
+            lead('A tap to pay', 'You could also authorise a wristband to make payments. Set a spending limit in the app, then tap the band against a reader.'))
         ];
       case 3:
         return [

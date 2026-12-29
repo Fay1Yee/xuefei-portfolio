@@ -288,23 +288,47 @@ html:has(.rack-film[open]){overflow:hidden}
   }
 }
 
-/* Project browser. Geometry stays with the responsive scene styles. */
+/* The project cabinet has a satin silver casing with inset graphite keys.
+   Scope the matching ticker to the open cabinet, leaving the studio intact. */
 @layer rack {
+  .work-hud,body:has(.work-hud) .studio-frame {
+    --silver:linear-gradient(104deg,#ffffff24,transparent 38%,#fff2 65%,transparent 89%),
+      linear-gradient(#f9fafb,#e0e3e6 8%,#d7dade 48%,#c4c8ce 94%,#a8aeb5);
+    --silver-edge:inset 0 1px #fff,inset 1px 0 #ffffff9e,inset 0 -2px #38425245,
+      0 1px 1px #10172061,0 4px 10px #13203629;
+    --silver-text:#15191e;
+  }
+  body:has(.work-hud) .studio-frame.ad-frame .ad-rail--top {
+    background:var(--silver)!important;
+    box-shadow:0 1px #616871,0 2px #fff9,0 3px #13203647!important;
+  }
+  body:has(.work-hud) .studio-frame .ad-rail .ad-track {color:var(--silver-text)!important}
+  body:has(.work-hud) .studio-frame .ad-rail::before,
+  body:has(.work-hud) .studio-frame .ad-rail::after {
+    background:radial-gradient(circle,#b5bbc3 0 1.5px,#08090b 2px,transparent 3px) center/10px 100%,var(--face);
+    border-right-color:#53575b;
+  }
+  body:has(.work-hud) .studio-frame .ad-track span::before {
+    background:#ffc917;box-shadow:inset 0 1px #fff9,0 0 0 1px #775108,0 1px 1px #fff;
+  }
   .work-hud :is(.work-hud__header,.work-selection,.work-file-strip button,.work-hud__hint span){
-    background:var(--face)!important;color:#fafafa!important;
-    border:1px solid #101113!important;border-radius:4px!important;box-shadow:var(--rim)!important;
+    background:var(--silver)!important;color:var(--silver-text)!important;
+    border:1px solid #525a63!important;border-radius:4px!important;box-shadow:var(--silver-edge)!important;
     backdrop-filter:none!important;
   }
   .stage .work-hud :is(.work-hud__header,.work-selection){
-    background:var(--screw),var(--screw),var(--face)!important;
-    background-position:3px 3px,3px 3px,right 3px bottom 3px,right 3px bottom 3px,center!important;
+    --pin:linear-gradient(132deg,transparent 40%,#434951 43% 54%,#fff 56% 61%,transparent 62%) center/7px 7px no-repeat,
+      radial-gradient(circle,#afb5bd 0 3px,#707883 3.5px,#525863 4px,#ffffffb0 4.6px,transparent 5.4px) center/11px 11px no-repeat;
+    background:var(--pin),var(--pin),var(--silver)!important;
+    background-position:6px 6px,4px 4px,right 6px bottom 6px,right 4px bottom 4px,center,center!important;
   }
   .work-hud :is(.work-hud__header p,.work-hud__header small,.work-hud__hint span,.work-selection__meta span,.work-file-strip button span){
-    color:#f4f5f6!important;font-family:var(--mono)!important;
+    color:var(--silver-text)!important;font-family:var(--mono)!important;
   }
   .work-hud :is(.work-mark,.work-read,.work-back,.work-hud__identity h1){
-    background:var(--alloy)!important;color:#191a1c!important;border:1px solid #171819!important;
-    border-radius:3px!important;box-shadow:var(--rim)!important;font-family:var(--label)!important;
+    background:var(--face)!important;color:#f4f6f8!important;border:1px solid #121519!important;
+    border-radius:3px!important;box-shadow:inset 0 1px #ffffff40,inset 0 -2px #0006,0 1px #fff9,0 1px 3px #14223360!important;
+    font-family:var(--label)!important;
   }
   .work-hud .work-hud__identity h1{
     font:700 16px/1.15 var(--label)!important;padding:9px 18px!important;
@@ -312,23 +336,28 @@ html:has(.rack-film[open]){overflow:hidden}
   }
   .work-hud .work-hud__identity em{font:inherit!important;color:inherit!important}
   .work-hud :is(.work-back kbd,.work-read span,.work-read b){color:inherit!important}
-  .work-hud :is(.work-selection__no,.work-selection__meta){border-color:#55585c!important}
+  .work-hud .work-back kbd{opacity:.8}
+  .work-hud :is(.work-selection__no,.work-selection__meta){border-color:#8f97a1!important}
   .work-hud :is(.work-hud__status,.work-kicker,.work-selection__no b){
     color:var(--rack-c)!important;font-family:var(--mono)!important;
   }
   .work-hud :is(.work-selection__no span,.work-selection small,.work-file-strip button small){
-    color:#c3c6ca!important;font-family:var(--mono)!important;
+    color:#404953!important;font-family:var(--mono)!important;opacity:1!important;
   }
   .work-hud :is(.work-selection h2,.work-file-strip button strong){
-    font-family:var(--label)!important;color:white!important;letter-spacing:0!important;
+    font-family:var(--label)!important;color:var(--silver-text)!important;letter-spacing:0!important;
   }
-  .work-hud .work-selection__summary{color:#edf0f2!important}
+  .work-hud .work-selection__summary{color:#242a32!important}
   .stage .work-hud .work-read,.work-hud .work-file-strip button[aria-pressed=true]{
-    background:linear-gradient(#fff394,#ffe339 16%,#f2c311 96%,#bd8909)!important;color:#171717!important;
+    background:var(--key-fill)!important;color:#141619!important;border-color:var(--key-edge)!important;
+    box-shadow:inset 0 1px #fffc,inset 1px 0 #ffffff80,inset 0 -2px #26130335,0 1px 1px #10172085,0 3px 6px #13203630!important;
   }
-  .work-hud .work-file-strip button[aria-pressed=true] :is(span,strong,small){color:#171717!important}
-  .work-hud .work-file-strip button::after{background:var(--rack-y)!important}
-  .work-hud button:is(:hover,:focus-visible){outline:2px solid var(--rack-c)!important;outline-offset:1px;filter:brightness(1.1)}
+  .work-hud .work-file-strip button[aria-pressed=true] :is(span,strong,small){color:#141619!important}
+  .work-hud .work-file-strip button::after{
+    inset:auto 2px 2px;height:2px;background:var(--key-edge)!important;border-radius:1px;
+  }
+  .work-hud button:hover{filter:brightness(1.06)}
+  .work-hud button:focus-visible{outline:2px solid #141619!important;outline-offset:2px;box-shadow:0 0 0 2px white!important}
 }
 
 /* Keep chapter navigation legible without outlining every control. */

@@ -3,9 +3,10 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const cubic=(a,b,c,d,t)=>{const k=1-t;return k*k*k*a+3*k*k*t*b+3*k*t*t*c+t*t*t*d};
 // One path for both directions. Lift the bottom edge over the lip before
 // moving towards the camera. Position, rotation and size share the same clock.
+export const previewHeight = 1.63;
 export function transport({sheet,face,layer,slot,scale,at,rotation,timeline,reduced,back,done}){
   const start=sheet.position.clone(),from=sheet.quaternion.clone(),initial=face.scale.clone();
-  const A=back?{x:slot[0],y:1.315,z:slot[2]}:start,B=back?start:at;
+  const A=back?{x:slot[0],y:previewHeight,z:slot[2]}:start,B=back?start:at;
   const small=back?scale:initial,large=back?initial:{x:1,y:1};
   const q0=back?rotation:from,q1=back?from:rotation;
   const clock={value:back?1:0};
@@ -25,7 +26,7 @@ export function transport({sheet,face,layer,slot,scale,at,rotation,timeline,redu
     const fit=smooth((u-.355)/.645);
     face.scale.set(lerp(small.x,large.x,fit),lerp(small.y,large.y,fit),1);
     const label=face.children.find(child=>child.name==='IndexTab')
-    if(label)label.scale.set(1-.15*fit,1-.51*fit,1)
+    if(label)label.scale.set(1-.15*fit,1-.595*fit,1)
     const image=face.children.find(child=>child.name==='PrintedCover')
     if(image){
       image.scale.y=face.scale.x/scale.x*scale.y/face.scale.y;

@@ -12,7 +12,7 @@
 .independent-page[data-volume=felo] .felo-build>.study-label{text-align:center}
 .independent-page[data-volume=felo] .felo-model{display:grid;grid-template-columns:51% 1fr;align-items:center;gap:5cqw}
 .independent-page[data-volume=felo] .felo-first{transform:translateY(calc(2.4 * var(--move)))}
-.independent-page[data-volume=felo] .felo-research{display:grid;grid-template-columns:29% 1fr;gap:5cqw;border-top:1px solid #d8caaa;padding-top:2.6cqw}
+.independent-page[data-volume=felo] .felo-research{max-width:63ch;margin-inline:auto}
 .independent-page[data-volume=felo] .felo-touch>.field-lead{max-width:58ch;margin-inline:auto;text-align:center}
 .independent-page[data-volume=felo] .felo-touch img{width:84%;margin:2.5cqw auto;mix-blend-mode:multiply;transform:translateX(calc(-3 * var(--move)))}
 .independent-page[data-volume=felo] .felo-notes{display:grid;grid-template-columns:1fr 1fr;gap:6cqw}
@@ -57,7 +57,6 @@
   .independent-page[data-volume=paytag] :is(.pay-opening,.pay-credit,.pay-travel,.pay-confirm,.pay-break){grid-template-columns:100%;gap:4cqw}
   .independent-page[data-volume=felo] .felo-intro p,
   .independent-page[data-volume=paytag] .pay-intro p{max-width:30ch;margin-block:3cqw!important}
-  .independent-page[data-volume=felo] .felo-research{padding-top:4cqw}
   .independent-page[data-volume=felo] .felo-time{display:grid;gap:.15em;font-size:clamp(14px,3.1cqw,17px)}
   .independent-page[data-volume=felo] :is(.felo-touch,.felo-build) img{width:92%;margin-block:5cqw}
   .independent-page[data-volume=paytag] .pay-travel img{width:90%;margin:auto}
@@ -92,3 +91,4 @@
     }
   }
 }
+.independent-page[data-volume=paytag] .pay-credit p+p{margin-top:1em!important}

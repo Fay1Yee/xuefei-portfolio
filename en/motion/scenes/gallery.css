@@ -1,0 +1,259 @@
+/* The desk and the grass share one WebGL world. The lightweight view and
+   the mobile header reuse the same panorama when there is no canvas. */
+[data-scene] {--art:url('../../scene/assets/environment/open-field.webp')}
+[data-scene=momora] {--sky-tint:#feb5cc99;--hill-tint:#eb9f8080}
+[data-scene=flowing-ink] {--sky-tint:#d6d9c6a3;--hill-tint:#4c817769;--field-filter:grayscale(.86) contrast(1.1)}
+[data-scene=nio] {--sky-tint:#188be638;--hill-tint:#166d7380}
+[data-scene=wondermates] {--sky-tint:#ffdc8640;--hill-tint:#ffc53447;--field-filter:saturate(1.24)}
+[data-scene=wisp] {--sky-tint:#061434db;--hill-tint:#002e2aba}
+[data-scene=felo] {--sky-tint:#ffaa4a9c;--hill-tint:#ffab006b;--field-filter:sepia(.52)}
+[data-scene=limiplay] {--sky-tint:#365fff55;--hill-tint:#44e63630;--field-filter:saturate(1.55) contrast(1.12)}
+[data-scene=paytag] {--sky-tint:#8970d880;--hill-tint:#40598580}
+[data-scene=emotion-canvas] {--sky-tint:#c67bd986;--hill-tint:#fab48668;--field-filter:hue-rotate(24deg)}
+.project-scenery,.project-scenery > div {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.project-scenery > div {
+  background:linear-gradient(var(--sky-tint),var(--hill-tint)),var(--art) center/cover;
+  filter:var(--field-filter,none);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .project-scenery > div+div {animation:reveal-print .64s ease both}
+}
+@keyframes reveal-print {from{opacity:0}to{opacity:1}}
+@media(min-width:701px){
+  .natural-hero[data-scene]::after {
+    content:'';position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;
+    mask-image:linear-gradient(transparent 9%,black 19%);
+    backdrop-filter:blur(4px) saturate(.73) brightness(.88);
+    -webkit-backdrop-filter:blur(4px) saturate(.73) brightness(.88);
+  }
+  .natural-hero[data-reading=true]::after {opacity:1}
+  @layer rack {
+    .world-reader-viewport .reading-surface[data-scene] {
+      box-shadow:-1px 1px 0 #fcfaf0,-2px 3px 0 #b5b5b0,-2px 5px 10px #111e2829,
+        -7px 22px 50px #10243b47!important;
+    }
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .natural-hero[data-scene]::after {transition:opacity .32s ease}
+  }
+}
+/* Carry the colour of the open folder into the metal controls and chapter bar. */
+@layer rack {
+  .work-hud[data-selected] {
+    --rack-c:color-mix(in srgb,var(--file-ink) 74%,#121921);
+    --key-edge:color-mix(in srgb,var(--file-ink) 72%,#202226);
+    --key-fill:linear-gradient(color-mix(in srgb,var(--file-tint),white 48%),
+      var(--file-tint) 17%,color-mix(in srgb,var(--file-tint),var(--file-ink) 10%) 94%,
+      color-mix(in srgb,var(--file-tint),var(--key-edge) 38%));
+  }
+  .work-hud .work-hud__identity {display:none!important}
+  .work-hud .work-read span {white-space:nowrap}
+  .stage .work-hud .work-hud__hint {background:transparent!important;padding:0!important}
+  .stage .work-hud .work-hud__hint span {padding:4px 9px!important}
+  .work-hud .work-selection__summary {text-wrap:pretty}
+  .stage .work-hud .work-selection h2 {text-wrap:balance;line-height:1.16!important}
+  .work-hud .work-file-strip button strong {text-wrap:balance}
+  .work-hud .work-file-strip button small {font-size:10px!important}
+  .stage .work-hud .work-selection__meta span {font-size:13px!important}
+  .reading-surface[data-scene],.archive-sheet--work[data-scene] {
+    --paper-edge:color-mix(in srgb,var(--file-tint) 17%,#fff);
+    --paper-tone:color-mix(in srgb,var(--file-ink) 80%,#142331);
+    background:var(--paper-edge)!important;
+  }
+  .reading-surface[data-scene] :is(.reading-top,.reading-bottom,.reading-chapters) {
+    background:var(--paper-edge)!important;color:var(--paper-tone)!important;
+  }
+  .reading-surface[data-scene] .reading-top>span {
+    color:var(--paper-tone)!important;font:620 15px/1.1 'Instrument Sans',sans-serif!important;
+    text-transform:none!important;letter-spacing:-.01em!important;
+  }
+  .reading-surface[data-scene] .reading-top>span>b,
+  .reading-surface[data-scene] .reading-chapters button[aria-current=step],
+  .reading-surface[data-scene] .reading-chapters button:hover,
+  .reading-surface[data-scene] .reading-top button {
+    color:var(--paper-tone)!important;background:color-mix(in srgb,var(--file-tint) 46%,white)!important;
+  }
+  .reading-surface[data-scene] .reading-chapters button[aria-current=step] {
+    background:var(--paper-tone)!important;color:white!important;
+  }
+  .reading-surface[data-scene] .reading-top button,
+  .reading-surface[data-scene] .reading-chapters button {font:520 13px/1.24 'Instrument Sans',sans-serif!important}
+  .reading-surface[data-scene] .reading-bottom span {font-size:12px!important}
+  .reading-surface[data-scene] .reading-top button {white-space:nowrap}
+  .reading-surface[data-scene] .reading-top button:hover {background:white!important}
+  .reading-surface[data-scene] :is(.reading-top,.reading-chapters) button:focus-visible {
+    outline:2px solid var(--paper-tone)!important;outline-offset:1px;
+  }
+  .reading-surface[data-scene] .reading-chapters {scrollbar-width:thin}
+  .reading-surface[data-scene] .reading-chapters:has(>button:only-child) {display:none!important}
+  @media(max-width:700px) {
+    .stage .work-hud .work-selection .work-read {padding-inline:9px!important;font-size:12px!important;gap:4px!important}
+    .work-hud .work-selection .work-read span{font-size:12px!important}
+    .stage .work-hud .work-selection .work-read b {font-size:16px!important}
+    .reading-surface[data-scene] .reading-top,.archive-sheet--work[data-scene] .archive-sheet__top {
+      background:linear-gradient(95deg,var(--paper-edge) 46%,transparent 88%),linear-gradient(var(--sky-tint),transparent 70%,var(--hill-tint)),var(--art) center 83% / cover!important;
+    }
+    .reading-surface[data-scene] .reading-top button,.archive-sheet--work .archive-sheet__top button {
+      background:#fff!important;color:var(--paper-tone)!important;box-shadow:0 1px 4px #0d0f1e2e!important;
+    }
+    .reading-surface[data-scene] .reading-top>span {font-size:13px!important}
+    .reading-surface[data-scene] .reading-top button,.reading-surface[data-scene] .reading-chapters button {font-size:12px!important}
+    .reading-surface[data-scene] .reading-top button {min-height:34px}
+  }
+}
+.ovh__dialog>.archive-sheet--work[data-scene] {position:relative;isolation:isolate}
+.archive-sheet--work[data-scene] .file-tab small {
+  display:block;font:440 15px/1.38 'Instrument Sans',sans-serif;
+  text-transform:none;letter-spacing:0;color:#414952;margin-top:4px;text-wrap:pretty;
+}
+.archive-sheet--work[data-scene] .file-tab:is(:focus-visible,:hover) {
+  background:color-mix(in srgb,var(--file-tint) 35%,white);
+}
+.archive-sheet--work[data-scene] .file-tab>span:first-child {color:var(--file-ink)}
+.archive-sheet--work[data-scene] .archive-sheet__top {color:var(--paper-tone)}
+.archive-sheet--work[data-scene]:has(.reader-flat) {
+  padding:0!important;
+}
+.archive-sheet--work[data-scene]:has(.reader-flat) .archive-sheet__top{
+  padding:10px clamp(12px,2vw,26px);margin:0;position:sticky;top:0;z-index:5;background:var(--paper-edge)
+}
+.archive-sheet--work[data-scene] .project-nav {padding:18px;gap:12px}
+@media(max-width:600px) {
+  .archive-sheet--work[data-scene] .file-tab small {font-size:14px}
+  .archive-sheet--work[data-scene] .file-tab {padding:15px 0}
+  .archive-sheet--work[data-scene] .project-nav .cut-button {font-size:12px;text-wrap:balance;white-space:normal}
+}
+
+/* Wide sheets have room for a caption alongside a full, uncropped picture.
+   The viewport height is measured by the existing chapter scroller. */
+@container paper (min-width: 660px) {
+
+  .reading-scroll .independent-page .meeting .mark {width:min(42cqw,calc(var(--port) * .74))}
+  .reading-scroll .independent-page .waiting-room {
+    width:clamp(38%, calc(1.45 * (var(--port) - 130px - 18cqw)),70%);
+  }
+  .reading-scroll .independent-page .meeting .byline {margin-top:1cqw}
+  .independent-page :is(.ink-arrival,.wm-cover) {
+    display:grid;grid-template-columns:39% 57%;column-gap:4%;align-content:center;
+    min-height:clamp(36cqw,calc(var(--port, 580px) - 68px),60cqw);
+    text-align:left;
+  }
+  .independent-page .ink-arrival .reading-title.identity h1 {
+    font-size:6.6cqw!important;text-wrap:balance;
+  }
+  .ink-arrival .identity {align-self:end}
+  .ink-arrival .byline {margin:1.6cqw 0 3cqw}
+  .ink-arrival .ink-citation {display:block;margin:0}
+  .ink-arrival .ink-citation a {display:inline-block;margin-top:2.2cqw}
+  .independent-page :is(.ink-arrival,.wm-cover)>.study-asset {
+    grid-area:1/2/3/3;align-self:center;width:100%;transform-origin:center;
+    transform:scale(calc(.97 + .06 * var(--unfold)));
+  }
+  .independent-page .wm-preamble {display:block;align-self:center;margin:0}
+  .independent-page .wm-preamble .mark {width:100%}
+  .independent-page .chapter-content .wm-preamble p {
+    font-size:clamp(17px,2.06cqw,25px)!important;margin-top:3.7cqw!important;
+  }
+  .reading-scroll .ws-cover {padding-block:1cqw}
+  .reading-scroll .ws-catch {width:clamp(67%,calc((var(--port) - 82px) * .8),100%);justify-self:center}
+  .reading-scroll .ws-intro .byline {margin:1.1em 0 2em}
+  .reading-scroll .independent-page[data-volume=limiplay] .lp-game {
+    width:clamp(80%,calc((var(--port) - 67px) * .85),105%);
+  }
+  .reading-scroll .hue-samples {margin-block:2.6cqw 5cqw}
+  .reading-scroll .hue-samples .study-asset {width:clamp(12cqw,calc((var(--port) - 23cqw - 94px) * .44),18.5cqw)}
+  .reading-scroll .hue-samples .shell {width:clamp(14cqw,calc((var(--port) - 23cqw - 94px) * .51),21.3cqw)}
+  .reading-scroll .independent-page[data-volume=felo] .felo-opening,
+  .reading-scroll .independent-page[data-volume=paytag] .pay-opening {
+    min-height:clamp(39cqw,calc(var(--port) - 68px),55cqw);
+  }
+}
+
+@layer rack {
+  .reading-surface[data-scene] .reading-bottom::before {background:var(--paper-tone)!important}
+  .reading-surface[data-scene] .reading-top button {min-height:36px!important}
+  .reading-surface[data-scene] .reading-top>span>b {background:var(--file-tint)!important;color:#181818!important}
+  @media(max-width:380px) {
+    .stage .work-hud .work-selection .work-read b {display:none!important}
+    .stage .work-hud .work-selection .work-read {
+      justify-content:center!important;padding-inline:3px!important;
+    }
+    .stage .work-hud .work-selection .work-read span {font-size:11px!important}
+    .reading-surface[data-scene] .reading-top {padding-inline:8px!important}
+    .reading-surface[data-scene] .reading-top>span {font-size:12px!important}
+  }
+  @media(max-width:345px) and (max-height:700px) {
+    .stage .work-hud .work-hud__header small {display:none!important}
+    .stage .work-hud .work-hud__header {gap:6px;padding-inline:10px!important}
+    .stage .work-hud .work-hud__hint {display:none!important}
+    .stage .work-hud[data-work-phase=browse] .work-selection {bottom:calc(max(15px,env(safe-area-inset-bottom)) + 3 * 52px + 7px)!important}
+    .stage .work-hud .work-selection .work-kicker {display:none!important}
+    .stage .work-hud .work-selection h2 {align-self:center;grid-row:1/3}
+  }
+  @media (min-width:601px) and (min-height:541px) and (max-height:630px) {
+    .stage .work-hud .work-file-strip button {display:flex;align-items:center;gap:6px;padding:5px!important}
+    .stage .work-hud .work-file-strip button small {display:none}
+    .stage .work-hud .work-file-strip button strong {font-size:12px!important;line-height:1.25!important}
+  }
+  @media(min-width:701px) and (max-height:540px) {
+    .reading-surface[data-scene] .reading-top {height:39px;padding-inline:12px}
+    .reading-surface[data-scene] .reading-top button {min-height:30px!important}
+    .reading-surface[data-scene] .reading-bottom {height:22px!important;min-height:0!important;padding-block:3px!important}
+    .reading-surface[data-scene] .reading-chapters {padding-block:2px!important}
+  }
+}
+@container paper (min-width:660px) {
+  .reading-scroll .independent-page .hue-intro {margin-top:max(6cqw,calc(var(--port) - 50cqw))}
+}
+
+/* Centre short, panoramic boards. Tall sheets still start at the top,
+   and zoomed edges remain reachable by scrolling in both directions. */
+@layer rack {
+  .reading-surface[data-scene] .reading-lightbox {
+    background:var(--paper-edge)!important;color:var(--paper-tone)!important;border:none!important;
+  }
+  .reading-surface[data-scene] .reading-lightbox__scroll {
+    display:flex;align-items:flex-start;isolation:isolate;
+    background:linear-gradient(#10101b94,#10101b94),linear-gradient(var(--sky-tint),var(--hill-tint)),var(--art) center/cover;
+  }
+  .reading-lightbox__scroll img {flex:none;margin:auto;box-shadow:0 12px 42px #0003}
+  .reading-surface[data-scene] .reading-lightbox__scroll[data-detail=true] img {width:max(165%,1200px)!important}
+  .reading-surface[data-scene] :is(.reading-lightbox__header,.reading-lightbox__caption) {
+    background:var(--paper-edge)!important;border:0!important;
+    font:480 14px/1.4 'Instrument Sans',sans-serif!important;color:var(--paper-tone)!important;
+  }
+  .reading-surface[data-scene] .reading-lightbox__header>span {
+    font:600 14px/1.2 'Instrument Sans',sans-serif;letter-spacing:0;color:inherit;
+  }
+  .reading-surface[data-scene] .reading-lightbox__header button {
+    font:540 13px/1.3 'Instrument Sans',sans-serif!important;
+    color:var(--paper-tone)!important;background:white!important;border:0!important;
+  }
+  .reading-surface[data-scene] .reading-lightbox__header button:last-child {
+    background:var(--paper-tone)!important;color:white!important;
+  }
+  .reading-lightbox__caption span:empty {display:none}
+  .reading-lightbox__caption span {color:inherit!important}
+}
+
+/* One board action follows the chapter. Give the work the rest of the sheet. */
+@layer rack {
+  .reading-surface[data-scene] .reading-top{gap:10px;justify-content:flex-start}
+  .reading-surface[data-scene] .reading-top>span{margin-right:auto;min-width:0}
+  .reading-surface[data-scene] .reading-top .source-link{
+    background:none!important;box-shadow:none!important;padding-inline:6px!important;
+    text-decoration:none!important;font-weight:540!important;
+  }
+  .reading-surface[data-scene] .reading-top button:hover{filter:brightness(.96)}
+  .reading-surface[data-scene] .reading-chapters{scrollbar-width:none}
+  .reading-surface[data-scene] .reading-chapters::-webkit-scrollbar{display:none}
+  .reading-surface[data-scene] :is(.reading-lightbox__header,.reading-lightbox__caption,.ink-takes,.trial-film){border:0!important}
+  .stage .work-hud .work-selection__no,.stage .work-hud .work-selection__meta{border:0!important}
+  .stage .work-hud .work-file-strip button small{display:none!important}
+  .stage .work-hud .work-selection__no>span{display:none}
+  .stage .work-hud .work-selection__no{justify-content:flex-start;padding-bottom:0}
+  @media(max-width:700px){
+    .reading-surface[data-scene] .reading-top{gap:5px;padding-inline:12px!important;background:var(--paper-edge)!important}
+    .reading-surface[data-scene] .reading-top .reading-return{padding-inline:10px!important;box-shadow:none!important}
+  }
+}

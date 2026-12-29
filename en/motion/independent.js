@@ -1,6 +1,7 @@
-import {products19} from './products19.js?build=gesture21';
-import {play19} from './play19.js?build=gesture21';
-import {field19} from './field19.js?build=gesture21';
+import {visitScreen} from './momora.js?build=studio42';
+import {products19} from './products19.js?build=studio42';
+import {play19} from './play19.js?build=studio42';
+import {field19} from './field19.js?build=studio42';
 import {library} from './library.js?build=gesture21';
 import {originals} from './originals.js?build=gesture21';
 
@@ -12,7 +13,7 @@ const titles = {
   limiplay:['Make room for play','From photo to meal','The backlog','Pixiu','The controls','Inside the case'],
   paytag:['Wearable services','From prompt to textile','Inside the printer','Everyday use'],
   'emotion-canvas':['Colour and materials'],
-  momora: ['Gynecology care', 'At the clinic', 'The patient’s perspective', 'Before and during a visit', 'Prototype walkthrough', 'Finding the room'],
+  momora: ['Gynaecological care', 'At the clinic', 'The patient’s perspective', 'Before and during a visit', 'Prototype walkthrough', 'Finding the room'],
   nio: ['EV service concept', 'Driver research', 'Comparing stops', 'In the car', 'At the station']
 };
 const asset = name => new URL('./originals/'+name,import.meta.url).href;
@@ -49,15 +50,15 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
             h('p',{className:'dedication'},'On her journey to health, we walk toget(her).'),
             div('waiting-room',photo('pair','A patient and clinician in conversation.','illustration',true),
               phone('home','Momora home screen with a visit handbook and options for preparing for care.'))),
-          section('margin-note',copy('A patient may know what she wants to ask long before she feels ready to say it. I designed Momora so she can prepare in private, decide what to share and ask to pause during a gynecology visit.'))
+          section('margin-note',copy('A patient may know what she wants to ask long before she feels ready to say it. I designed Momora so she can prepare in private, decide what to share and ask for a pause during a gynaecology appointment.'))
         ];
       case 1:
         return [
           section('clinic-log',div('field-lead',heading('Privacy starts at the door.'),
             copy('An open door at the clinic meant another patient could walk in during an examination. I wanted to understand how that lack of privacy affected the conversation.')),
-            div('clinic-pictures',div('reception',photo('desk','Guidance desk at the clinic.'),label('The guidance desk')),
-              div('chairs',photo('lobby','A row of seats in the waiting area.'),label('The waiting area')))),
-          section('listening',caption('Patient','Worry about being judged made it harder to describe symptoms.'),
+            div('clinic-pictures',div('reception',photo('desk','Guidance desk at the clinic.')),
+              div('chairs',photo('lobby','A row of seats in the waiting area.')))),
+          section('listening',caption('Patient','Worrying about being judged made it harder to describe symptoms.'),
             caption('Clinician','A busy schedule left little time to explain medical terms or check what the patient understood.'))
         ];
       case 2:
@@ -75,19 +76,21 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
         return [
           section('care-strip',heading('She decides what to share.'),
             div('care-pair',div('choice',photo('private','The patient writes a private note, then chooses which details to share.'),
-              caption('Prepare in private','Symptoms and questions are separate choices. The diary stays private.')),
+              caption('Prepare in private','Symptoms and questions have separate controls. Her diary stays private.')),
               div('choice',photo('pause','The patient holds up the pause screen to her clinician.'),
-                caption('Ask for a pause','She can show the screen or ask aloud. They agree on the next step before continuing.'))))
+                caption('Ask for a pause','If speaking feels difficult, she can hold up her phone to ask the clinician to stop and explain.'))))
         ];
       case 4:
         return [
-          section('phone-sequence',div('field-lead',heading('Sharing just one question'),
-            copy('I tested the prototype by sharing only a question. The clinician’s view showed that question and kept the symptoms and diary private.')),
-            div('phone-duo',div('phone-state',phone('share','Sharing settings with independent options for symptoms and questions.'),label('Choose the notes')),
-              div('phone-state',phone('displayquestions','For my clinician view showing just the selected question.'),label('Show one question')))),
-          section('remember',div('phone-state',phone('pause','I need a pause screen, with the next steps for resuming.'),label('During the visit')),
-            caption('A record to return to','With permission, the patient can record an explanation and replay it later. She can also write a private memo.'),
-            div('phone-state',phone('memo','A visit memo with recordings about medication and follow-up.'),label('After the visit')))
+          section('phone-sequence',div('field-lead',heading('One question, in her own words'),
+            copy('I tested what a clinician would see if I chose to share just one question. The question appeared on the phone. My symptoms and diary stayed private.')),
+            div('phone-duo',visitScreen(h,'share','Select one question',enlarge),
+              visitScreen(h,'displayquestions','Show it on the phone',enlarge))),
+          section('remember',visitScreen(h,'pause','Ask for a pause',enlarge),
+            div('field-caption',heading('Time to take it in'),
+              copy('During the visit, she can hold up a request to pause. She and the clinician can then agree on what happens next.'),
+              copy('With permission, she can record an explanation. Later, she can replay the part about medication or follow-up and add a note of her own.')),
+            visitScreen(h,'memo','Revisit the explanation',enlarge))
         ];
       case 5:
         return [
@@ -95,11 +98,11 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
             div('storeys',
               div('storey ground',photo('ground','First floor with the route from check-in past reception to the lift.'),caption('1F','Check in and find the lift.')),
               div('storey upper',photo('upper','Second floor with the route to the waiting area and consulting rooms.'),caption('2F','Follow the signs to the waiting area.')))),
-          section('wayfind',div('junction',photo('sign','Hanging sign for Rooms 1 and 2 and the examination room.'),label('At the junction')),
-            div('room-phone',photo('corridor','Phone guidance at the door to Room 1.'),label('At the door'))),
+          section('wayfind',div('junction',photo('sign','Hanging sign for Rooms 1 and 2 and the examination room.')),
+            div('room-phone',photo('corridor','Phone guidance at the door to Room 1.'))),
           section('review-notes',heading('What the walkthrough revealed'),
             copy('Two women and a healthcare worker tried the walkthrough. Their feedback supported gentler wording and clearer explanations of medical terms.'),
-            copy('In a separate written review, two clinicians highlighted directions and medication details. While waiting, patients can choose which notes to show their doctor.'))
+            copy('In a separate written review, two clinicians highlighted the need for clear directions to the room and clear instructions about medication.'))
         ];
     }
   }
@@ -122,33 +125,32 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
         return [
           section('alpine',photo('mountains','The mountain landscape used in the high-altitude navigation interface.','landscape',true),
             div('route-title',identity(),copy(project.summary))),
-          section('route-intro',copy('On the Sichuan–Tibet route, I followed one decision from the dashboard to the station. Where should a driver stop when the nearest battery swap has a long queue?'))
+          section('route-intro',copy('On the Sichuan–Tibet route, is it worth driving farther for a shorter wait at a battery swap station?'))
         ];
       case 1:
         return [
           section('survey',div('field-lead',heading('Planning a charging stop'),
-            copy('On unfamiliar routes, 17 of 18 respondents wanted to know the distance to the next charging or swap station. Six selected queue information.')),
+            copy('In a 2026 survey, 17 of 18 respondents wanted to know how far it was to the next station. Six chose queue information. Respondents could select multiple answers.')),
             div('survey-pair',
               survey('Route information',[['Distance to the next station',17],['Queue at the station',6],['Signal coverage',5]]),
-              survey('Services while waiting',[['A clean place to rest',11],['Hot drinks or snacks',11],['Toilets and washing facilities',10]])),
-            h('small',null,'Exploratory online survey · 18 responses · March–April 2026. The charts show the three most common answers to each question. People could select more than one.')),
-          section('design-question',label('Design decision'),copy('I put driving time and waiting time on the same screen, while there was still time to change course.'))
+              survey('Services while waiting',[['A clean place to rest',11],['Hot drinks or snacks',11],['Toilets and washing facilities',10]]))),
+          section('design-question',copy('I put driving time and waiting time side by side. A longer drive can mean a shorter trip.'))
         ];
       case 2:
         return [
-          section('time-trade',heading('The nearest station takes longer.'),
-            copy('In this prototype journey, driving four minutes farther saves sixteen minutes overall.'),
+          section('time-trade',heading('Which stop saves time?'),
+            copy('In this example, driving four minutes farther cuts the wait from 24 minutes to four. The driver reaches the front of the queue 16 minutes sooner.'),
             div('clock-key',label('Driving'),label('Waiting')),
             div('itineraries',route('Nearest station',12,24),route('Alternative station',16,4))),
-          section('decision-screen',photo('decision20','Dashboard comparing a 36-minute stop with a 20-minute alternative on the route.'),label('Comparing stations in the dashboard prototype'))
+          section('decision-screen',photo('decision20','Dashboard comparing a 36-minute drive and wait with a 20-minute alternative.'))
         ];
       case 3:
         return [
           section('drive-film',div('field-lead',heading('Back on the road'),
-            copy('Once the driver picks a station, the map gives way to the mountain road. The interface changes with the terrain and time of day.')),
+            copy('After the driver chooses a station, the dashboard switches from comparing stops to navigation. The view changes with the terrain and time of day.')),
             h('video',{className:'journey-film',src:asset('journey20.mp4'),poster:asset('road.webp'),width:1440,height:960,
               muted:true,controls:true,preload:'none',playsInline:true,'aria-label':'Native dashboard prototype from station selection through mountain and night navigation.'}),
-            label('Dashboard prototype  ·  Screen recording at 3× speed')),
+            label('Playback at 3× speed')),
           section('regional',heading('A face for each place'),
             copy('I gave NOMI five expressions using colours and motifs from stops along the journey.'),
             div('regional-line',...['West Lake','Kangding','Litang','Nyingchi','Lhasa'].map((city,i)=>
@@ -158,8 +160,8 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
         return [
           section('engine',div('field-lead',heading('Extra batteries at peak times'),
             copy('I proposed a temporary expansion pod for busy periods. Guide rails align its racks with the station so the existing stacker can reach the additional batteries.')),
-            div('engineering-views',div('engineering-figure',photo('rack','Open-sided battery expansion rack.'),label('Expansion pod')),
-              div('engineering-figure',photo('connected','Cutaway of the expanded station and its battery racks.'),label('Connected to the station')))),
+            div('engineering-views',div('engineering-figure',photo('rack','Open-sided battery expansion rack.')),
+              div('engineering-figure',photo('connected','Cutaway of the expanded station and its battery racks.')))),
           section('arrival-scene',heading('A stop along the pass'),
             copy('While drivers wait, the station’s exterior display introduces local landscapes and stories.'),
             div('mountain-pass',photo('mountain-pass21','Concept illustration of the proposed battery swap station and its glazed display beside a mountain road.','pass-illustration')))
@@ -176,12 +178,11 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
   }
   const pages=chapters.map((chapter,i)=>{
     const image=chapter.images[0];
-    const source=enlarge ? {type:'button','aria-haspopup':'dialog',onClick:e=>enlarge(image,e.currentTarget)}
-      : {href:image.src,target:'_blank',rel:'noreferrer'};
     return h('section',{key:chapter.number,id:'chapter-'+slug+'-'+i,'data-volume':slug,'data-chapter':i,
         className:'reading-chapter independent-page',ref:i===0?cover:undefined},
-      div('study-line',h('h2',{tabIndex:-1},h('span',null,chapter.number),titles[slug][i]),
-        h(enlarge?'button':'a',{...source,className:'source-link reading-image','aria-label':'View original board '+chapter.number+' for '+title},'Full board ↗')),
+      h('h2',{className:'chapter-anchor',tabIndex:-1},titles[slug][i]),
+      !enlarge && h('a',{href:image.src,target:'_blank',rel:'noreferrer',className:'source-link',
+        'aria-label':'Full board for '+titles[slug][i]},'Full board ↗'),
       div('chapter-content',...compose(i)),study(chapter.number),trial(chapter.number));
   });
   return h(enlarge?React.Fragment:'div',enlarge?null:{className:'reader-flat'},...pages);

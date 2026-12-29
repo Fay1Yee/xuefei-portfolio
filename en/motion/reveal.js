@@ -143,7 +143,7 @@ export function useUnfold(R,cover,slug,readable,flat) {
 }
 
 const shots={
-  wisp:{title:'From the table to the ring',text:'Two flight trials at their original speed. Watch GILT approach the ring, hover inside it and leave again.',first:'Tabletop takeoff',second:'Handheld ring trial',at:6.6,width:720,height:1280},
+  wisp:{title:'Flight trials',first:'Tabletop takeoff',second:'Handheld ring',at:6.6,width:720,height:1280},
   wondermates:{title:'Two robots, one object',text:'Watch the projected line move between the robots and the object. When the robots turn, their bodies can hide part of the text.',first:'Orange',second:'Tape measure',at:4.5,width:1280,height:720}
 };
 export function TrialFilm({React:R,slug,readable}){
@@ -169,10 +169,21 @@ export function TrialFilm({React:R,slug,readable}){
     io.observe(v);document.addEventListener('visibilitychange',hide);
     return ()=>{io.disconnect();document.removeEventListener('visibilitychange',hide);v.pause()}
   },[readable])
-  return h('section',{className:'trial-film trial-'+slug,'aria-label':shot.title},
+  return h(slug==='wisp'?'figure':'section',{className:'trial-film trial-'+slug,'aria-label':shot.title},
     h('video',{controls:true,preload:'none',ref,muted:true,playsInline:true,poster:path('jpg'),src:path('mp4'),
       width:shot.width,height:shot.height,'aria-label':shot.title,
       onPlay:()=>seen.current=true,onTimeUpdate:e=>setSecond(e.currentTarget.currentTime>=shot.at)}),
-    h('div',null,h('p',{className:'trial-take'},second?'02 / '+shot.second:'01 / '+shot.first),
+    slug==='wisp' ? h('figcaption',{className:'ws-takes'},
+      h('h3',null,shot.title),
+      ...[shot.first,shot.second].map((name,i)=>h('button',{
+        key:name,type:'button','aria-label':'Play '+name,
+        'aria-current':Number(second)===i?'true':undefined,
+        onClick:()=>{
+          const v=ref.current;
+          v.currentTime=i?shot.at:0;
+          v.play().catch(()=>{v.focus()});
+        }},
+        name)))
+    : h('div',null,h('p',{className:'trial-take'},second?'02 / '+shot.second:'01 / '+shot.first),
       h('h3',null,shot.title),h('p',null,shot.text)))
 }
