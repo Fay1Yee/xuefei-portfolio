@@ -1,4 +1,4 @@
-import {visitScreen} from './momora.js?build=gap48';
+import {visitScreen} from './momora.js?build=fine49';
 import {products19} from './products19.js?build=studio42';
 import {play19} from './play19.js?build=studio42';
 import {field19} from './field19.js?build=studio42';
@@ -78,7 +78,7 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
         return [
           section('care-strip',heading('She decides what to share.'),
             div('care-pair',div('choice',careScene('private','A patient writes a private note and selects what to show.','share','Select notes'),
-              caption('Prepare in private','Symptoms and questions have separate controls. Her diary stays private.')),
+              caption('Prepare in private','She can choose to show a question, a symptom or both.')),
               div('choice',careScene('pause','The patient holds up her phone to her clinician.','pause','Ask for a pause'),
                 caption('Ask for a pause','If speaking feels difficult, she can hold up her phone to ask the clinician to stop and explain.'))))
         ];
@@ -88,7 +88,7 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
             copy('When Momora asks about her cycle, she can skip the question, say she’s unsure or ask why it matters. She reviews the draft before sharing it.')),
             div('mm-trio',screen('prepare','Prepare with AI'),screen('chat','Answer at her own pace'),screen('summary','Review the draft'))),
           section('phone-sequence',div('field-lead',heading('One question, in her own words'),
-            copy('I tested what a clinician would see if I shared one question. Only that question appeared on my phone. My symptoms and diary stayed private.')),
+            copy('When I selected just one question, the preview showed it without my symptom notes.')),
             div('phone-duo',screen('share','Select one question'),screen('displayquestions','Show it on the phone'))),
           section('mm-series',div('mm-lead',heading('Time to take it in'),
             copy('She can ask to pause and agree on the next step with her clinician. With permission, she can record an explanation and replay the part she needs later.')),

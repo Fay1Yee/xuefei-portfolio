@@ -11,16 +11,16 @@ const descriptions = {
   history: 'Medical history with visit dates, prescription information and a rating for each visit.',
   booking: 'Dr Zhou’s profile and appointment details, with 5 July and 12:00 selected.',
   diary: 'Today’s Mood Diary shows a daily reflection dated 19 June 2025.',
-  share: 'Choose what to share. Only Questions is selected. Symptoms are unchecked. The diary, audio and transcripts stay private.',
-  displayquestions: 'For my clinician. “What should we discuss next?” Only this question is visible on the phone. Nothing has been sent.',
-  pause: 'I need a pause. “Please stop and explain what happens next.” Ask to pause, wait for a reply and agree on the next step.',
+  share: 'The question is selected for preview. Symptoms are unchecked.',
+  displayquestions: 'For my clinician. “What should we discuss next?”',
+  pause: 'I need a pause. “Please stop and explain what happens next.”',
   memo: 'A draft visit memo pairs the medication and follow-up notes with short audio clips so the patient can check what she heard.'
 };
 
 export function visitScreen(h, kind, caption, enlarge) {
   const asset = 'screen-' + kind;
   const [width, height] = originals[asset];
-  const src = new URL('./originals/' + asset + '.webp?build=gap48', import.meta.url).href;
+  const src = new URL('./originals/' + asset + '.webp?build=fine49', import.meta.url).href;
   const render = () => h('span', {className:'mm-phone'},
     h('img', {className:'mm-screen', src, width, height, alt:descriptions[kind], decoding:'async'}));
   const trigger = enlarge ? h('button', {
