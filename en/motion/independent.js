@@ -1,9 +1,9 @@
-import {visitScreen} from './momora.js?build=studio42';
+import {visitScreen} from './momora.js?build=glass43';
 import {products19} from './products19.js?build=studio42';
 import {play19} from './play19.js?build=studio42';
 import {field19} from './field19.js?build=studio42';
 import {library} from './library.js?build=gesture21';
-import {originals} from './originals.js?build=gesture21';
+import {originals} from './originals.js?build=glass43';
 
 const titles = {
   'flowing-ink':['Interactive installation','Changzhou','The sound archive','On the water','Pilot and exhibition'],

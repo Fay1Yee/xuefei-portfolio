@@ -1,104 +1,17 @@
-/* Momora · interface plates. Each device sets its own coordinate space.
-   The glass picks up the rose and leaves behind it at either reading scale. */
 .mm-phone{
-  display:block;container-type:inline-size;width:100%;aspect-ratio:402/874;
-  border-radius:10.5% / 4.85%;box-shadow:0 1.3em 2.5em #74284211,0 .26em .7em #62263912;
+  display:block;width:100%;aspect-ratio:402/874;
+  border-radius:10.95% / 5.04%;box-shadow:0 1.3em 2.5em #74284211,0 .26em .7em #62263912;
 }
-.mm-phone *{box-sizing:border-box;min-width:0}
-.mm-screen{
-  --wine:#86243b;--rose:#c83865;--mute:#594952;
-  position:relative;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
-  width:100%;height:100%;border-radius:inherit;border:.68cqw solid #858489;
-  background:linear-gradient(176deg,#f9f9f9,#fcfbfb 30%,#f8eef4 68%,#ffe7f1 100%);
-  color:var(--wine);font:490 3.9cqw/1.32 'Instrument Sans',sans-serif;letter-spacing:-.018em;text-align:left;
-  padding:0 5cqw 9cqw;text-transform:none;
-  -webkit-font-smoothing:antialiased;
+/* The board viewer normally expands an image to 1100px in detail mode.
+   A phone instead scales with its frame in both views. */
+.mm-phone img.mm-screen{
+  display:block;width:100%;height:auto;max-width:100%;border-radius:inherit;box-shadow:none;
 }
-.mm-screen svg{flex:none;display:inline-block;width:5.3cqw;height:5.3cqw;color:inherit}
-.mm-petals,.mm-petals>span,.mm-bottom{position:absolute;display:block}
-.mm-petals{inset:0;z-index:-1;overflow:hidden}
-.mm-rose{top:14.8%;right:15%;width:36cqw;height:36cqw;border-radius:50%;background:radial-gradient(circle at 45% 52%,#ec76945e,#fbc2bd66 58%,#fea7b93d)}
-.mm-leaf{top:27%;right:-5%;width:27cqw;height:14cqw;rotate:-54deg;border-radius:90% 15% 90% 15%;background:linear-gradient(110deg,#92b5e998,#d8ebfad9)}
-.mm-stem{top:24%;right:23%;width:2.7cqw;height:24cqw;rotate:-21deg;background:#acc6ec59;border-radius:3cqw}
-.mm-left{top:28%;right:16%;rotate:40deg;background:linear-gradient(100deg,#cfdefccb,#90b0e4b3)}
-.mm-heart{left:7%;bottom:15%;rotate:17deg;color:#f997ab5c;font:700 24cqw/1 'Instrument Sans',sans-serif}
-.mm-petals::before{content:'';position:absolute;left:-6%;bottom:16%;width:21cqw;height:8cqw;border-radius:95% 5% 95% 15%;background:#c3d6f985;rotate:42deg}
-.mm-petals::after{content:'';position:absolute;left:-11%;bottom:28%;width:46%;height:29%;border-radius:50%;background:radial-gradient(ellipse,#fcafc980,transparent 70%)}
-.mm-bar,.mm-nav,.mm-row,.mm-notice,.mm-clipbar,.mm-privacy,.mm-option{display:flex;align-items:center}
-.mm-bar{justify-content:space-between;flex:none;height:14cqw;padding:0 3.8cqw 0 7.5cqw;font:700 4cqw/1 Arial,sans-serif;color:#161516}
-.mm-bar svg{width:18cqw;height:4cqw}
-.mm-nav{height:12cqw;flex:none;justify-content:space-between;margin-bottom:8cqw;font-size:4.2cqw;font-weight:620}
-.mm-back,.mm-home,.mm-secondary,.mm-symbol,.mm-play,.mm-primary,.mm-tick,.mm-pause-mark{
-  display:inline-flex;align-items:center;justify-content:center;flex:none;
-}
-.mm-back,.mm-home,.mm-symbol,.mm-secondary{
-  background:linear-gradient(145deg,#ffffffed,#fffbf990);
-  box-shadow:inset 0 1px #fff,0 .5cqw 1.4cqw #744e631a,inset 0 -.45cqw 1.1cqw #cbbdcb26;
-  border:.2cqw solid #ffffffa6;
-}
-.mm-back,.mm-home{border-radius:50%;width:10.4cqw;height:10.4cqw}
-.mm-home{color:#497fa7}
-.mm-bottom{height:1.18cqw;border-radius:2cqw;bottom:1.58cqw;width:36cqw;background:#151519;align-self:center}
-.mm-flow{display:flex;flex-direction:column;flex:1;min-height:0;padding-bottom:1.2cqw}
-.mm-title,.mm-intro,.mm-sub,.mm-item,.mm-prompt,.mm-quote{display:block}
-.mm-title{font-weight:620;font-size:7.35cqw;line-height:1.09;letter-spacing:-.04em;margin:0 1.5cqw}
-.mm-intro{font-size:4.2cqw;color:var(--mute);margin:2.6cqw 1.5cqw 6cqw;line-height:1.42;text-wrap:pretty}
-.mm-glass{
-  background:linear-gradient(149deg,#ffffffc9,#fffefe59 51%,#ffffffe0);
-  border:.27cqw solid #ffffffeb;border-radius:10cqw;
-  box-shadow:inset 0 .65cqw 1.4cqw #fff9,inset -1cqw -1cqw 2.6cqw #e2dce440,
-    0 .6cqw 1.9cqw #68485518,0 3.2cqw 6.8cqw #ae4b7020;
-  -webkit-backdrop-filter:blur(1.6cqw);backdrop-filter:blur(1.6cqw);
-  padding:5.5cqw;
-}
-.mm-item{font:620 4.55cqw/1.21 'Instrument Sans',sans-serif;letter-spacing:-.022em}
-.mm-sub{color:var(--mute);font-size:3.65cqw;margin-top:1cqw;line-height:1.33}
-.mm-symbol{width:10cqw;height:10cqw;border-radius:50%;color:var(--rose)}
-.mm-option{gap:3.2cqw;padding:4.1cqw 0}
-.mm-options{padding-bottom:2.7cqw}
-.mm-options>.mm-item{padding:0 0 2.4cqw}
-.mm-options .mm-item{color:#4e2939}
-.mm-option+.mm-option{padding-top:2.5cqw}
-.mm-option .mm-stack{flex:1}
-.mm-tick{width:5.7cqw;height:5.7cqw;border-radius:2cqw;border:.32cqw solid #b6a6ac;color:#fff}
-.mm-chosen .mm-tick{background:var(--rose);border-color:var(--rose)}
-.mm-chosen .mm-tick svg{width:4.5cqw;stroke-width:2.7}
-.mm-chosen .mm-item,.mm-options>.mm-item{color:var(--wine)}
-.mm-privacy{gap:3.5cqw;border-radius:8cqw;margin-top:4.7cqw;padding:4.6cqw 5cqw}
-.mm-privacy>.mm-stack{flex:1}
-.mm-privacy>svg{width:7cqw;height:7cqw;color:var(--rose)}
-.mm-primary,.mm-secondary{gap:2cqw;width:100%;height:12.2cqw;border-radius:12cqw;font-weight:590;font-size:4.08cqw}
-.mm-primary{margin-top:auto;background:linear-gradient(155deg,#ffe1e8 0%,#ffbbcf 32%,#f98db1);
-  color:#622039;box-shadow:0 1.4cqw 2.8cqw #bd285d21,inset 0 .53cqw .85cqw #ffffffbf,inset 0 -.5cqw .85cqw #ca477737}
-.mm-secondary{margin-top:3.7cqw}
-.mm-notice{gap:1.4cqw;justify-content:center;text-align:center;color:var(--mute);margin:auto 0 4cqw;font-size:3.65cqw}
-.mm-notice+.mm-primary{margin-top:0}
-.mm-notice svg{color:var(--rose);width:4.2cqw}
-.mm-question,.mm-request{text-align:center;display:flex;flex-direction:column;align-items:center}
-.mm-question{padding:11cqw 5.4cqw 14cqw;margin-top:1.5cqw}
-.mm-question .mm-symbol{height:17cqw;width:17cqw;margin-bottom:5cqw}
-.mm-question .mm-symbol svg{height:9cqw;width:9cqw}
-.mm-prompt{font-size:8.1cqw;font-weight:550;letter-spacing:-.038em;line-height:1.12;margin-top:4.5cqw;color:#402730;text-wrap:balance}
-.mm-request{padding:7cqw 4cqw}
-.mm-pause-mark{position:relative;margin-bottom:4cqw}
-.mm-pause-mark svg{width:26cqw;height:26cqw;fill:#ffffffd4;color:var(--rose);stroke-width:1;filter:drop-shadow(0 1.7cqw 2.4cqw #af285623)}
-.mm-request .mm-title{font-size:9cqw}
-.mm-request .mm-intro{font-size:4.65cqw;line-height:1.25;margin:3cqw 0 0;max-width:23ch;text-wrap:balance}
-.mm-steps{padding:5.2cqw 3cqw;text-align:center;margin-top:5cqw}
-.mm-steps .mm-row{align-items:flex-start;margin-top:4cqw}
-.mm-step{display:flex;align-items:center;flex-direction:column;gap:1.8cqw;width:33.33%;padding:0 .8cqw;color:var(--mute);font-size:3.4cqw;text-wrap:balance}
-.mm-clip{padding:4.7cqw 5.5cqw;display:block;border-radius:8cqw}
-.mm-clip+.mm-clip{margin-top:4cqw}
-.mm-clip .mm-row{gap:2cqw;font-weight:620;font-size:4.3cqw}
-.mm-quote{font-size:4.8cqw;color:#432b36;margin:2.6cqw 0 3.4cqw}
-.mm-clipbar{gap:2.6cqw;color:var(--mute);font-size:3.4cqw;font-variant-numeric:tabular-nums}
-.mm-clipbar>svg{flex:1;height:7.2cqw;color:var(--rose)}
-.mm-play{background:linear-gradient(135deg,#fd9cb8,#c43668);border-radius:50%;width:8.5cqw;height:8.5cqw;color:white}
-.mm-play svg{fill:#fff}
 .phone-state .mm-caption{display:block;margin-top:1em;color:var(--theme);font-size:var(--small);font-weight:510}
 .phone-state .mm-zoom{display:block;padding:0;border:0;width:100%;margin:0;background:none;border-radius:10.5% / 4.85%;cursor:zoom-in}
 .phone-state .mm-zoom:focus-visible{outline:2px solid #8c1b44;outline-offset:5px}
 @layer rack{
+  .reading-surface[data-scene] .reading-lightbox__scroll[data-detail=true] .mm-phone img{width:100%!important}
   .reading-surface .reading-lightbox:has(.mm-phone){background:#fff7f8!important}
   .reading-surface .reading-lightbox__scroll:has(.mm-phone){background:linear-gradient(#fffaf9,#ffeef2)!important}
   .reading-surface .reading-lightbox:has(.mm-phone) .reading-lightbox__header{background:#ffe5ed!important}
@@ -115,6 +28,7 @@
 .independent-page .remember .field-caption p+p{margin-top:1em!important}
 
 @container paper (min-width:660px){
+  .reading-scroll .phone-sequence+.remember{padding-top:8cqw}
   .reading-scroll .phone-duo .phone-state{width:clamp(34%,calc((var(--port,640px) - 96px - 5cqw) / 2.175),46%)}
   .reading-scroll .phone-duo .phone-state:first-child{transform:translateY(var(--move))}
   .reading-scroll .phone-duo .phone-state:last-child{transform:translateY(calc(1.7cqw - var(--move)))}
