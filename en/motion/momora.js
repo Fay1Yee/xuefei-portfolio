@@ -20,7 +20,7 @@ const descriptions = {
 export function visitScreen(h, kind, caption, enlarge) {
   const asset = 'screen-' + kind;
   const [width, height] = originals[asset];
-  const src = new URL('./originals/' + asset + '.webp?build=orig47', import.meta.url).href;
+  const src = new URL('./originals/' + asset + '.webp?build=gap48', import.meta.url).href;
   const render = () => h('span', {className:'mm-phone'},
     h('img', {className:'mm-screen', src, width, height, alt:descriptions[kind], decoding:'async'}));
   const trigger = enlarge ? h('button', {
