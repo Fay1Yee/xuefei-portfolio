@@ -1,7 +1,7 @@
 import {originals} from './originals.js?build=glass43';
 
 // Momora / Visit screens in Project1. The reader and zoom view share the
-// same 2× Figma export, including the blur through the curved glass.
+// same 2× Figma export for each step of the visit.
 const descriptions = {
   share: 'Choose what to share. Only Questions is selected. Symptoms are unchecked. The diary, audio and transcripts stay private.',
   displayquestions: 'For my clinician. “What should we discuss next?” Only this question is visible on the phone. Nothing has been sent.',
@@ -12,7 +12,7 @@ const descriptions = {
 export function visitScreen(h, kind, caption, enlarge) {
   const asset = 'screen-' + kind;
   const [width, height] = originals[asset];
-  const src = new URL('./originals/' + asset + '.webp?build=glass43', import.meta.url).href;
+  const src = new URL('./originals/' + asset + '.webp?build=light44', import.meta.url).href;
   const render = () => h('span', {className:'mm-phone'},
     h('img', {className:'mm-screen', src, width, height, alt:descriptions[kind], decoding:'async'}));
   const trigger = enlarge ? h('button', {
