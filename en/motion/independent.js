@@ -1,4 +1,4 @@
-import {visitScreen} from './momora.js?build=rose46';
+import {visitScreen} from './momora.js?build=orig47';
 import {products19} from './products19.js?build=studio42';
 import {play19} from './play19.js?build=studio42';
 import {field19} from './field19.js?build=studio42';
@@ -94,8 +94,8 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
             copy('She can ask to pause and agree on the next step with her clinician. With permission, she can record an explanation and replay the part she needs later.')),
             div('mm-trio',screen('pause','Ask for a pause'),screen('record','Record with consent'),screen('memo','Listen again'))),
           section('phone-sequence mm-reverse',div('field-lead',heading('Between visits'),
-            copy('A private diary gives her space to write freely. A separate chart helps her see how her comfort has changed over the week.')),
-            div('phone-duo',screen('diary','Write a private entry'),screen('status','Look back at the week'))),
+            copy('She can open her diary for a daily reflection or look back at how her comfort has changed over the week.')),
+            div('phone-duo',screen('diary','Open the diary'),screen('status','Look back at the week'))),
           section('phone-sequence',div('field-lead',heading('A follow-up visit'),
             copy('She can find the notes and prescription from her last visit, then choose a time to see the clinician again.')),
             div('phone-duo',screen('history','Find a past visit'),screen('booking','Choose a time')))
