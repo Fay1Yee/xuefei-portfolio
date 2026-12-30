@@ -1,9 +1,9 @@
-import {visitScreen} from './momora.js?build=light44';
+import {visitScreen} from './momora.js?build=care45';
 import {products19} from './products19.js?build=studio42';
 import {play19} from './play19.js?build=studio42';
 import {field19} from './field19.js?build=studio42';
 import {library} from './library.js?build=gesture21';
-import {originals} from './originals.js?build=glass43';
+import {originals} from './originals.js?build=care45';
 
 const titles = {
   'flowing-ink':['Interactive installation','Changzhou','The sound archive','On the water','Pilot and exhibition'],
@@ -42,6 +42,8 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
       h('span',null,title)),
     h('span',{className:'byline'},role+'  ·  '+timeframe));
   const phone=(name,alt)=>photo('screen-'+name,alt,'device',name==='home');
+  const screen=(name,caption)=>visitScreen(h,name,caption,enlarge);
+  const careScene=(image,alt,name,action)=>div('mm-story',photo(image,alt),screen(name,action));
   function momora(index){
     switch(index) {
       case 0:
@@ -75,22 +77,28 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
       case 3:
         return [
           section('care-strip',heading('She decides what to share.'),
-            div('care-pair',div('choice',photo('private','The patient writes a private note, then chooses which details to share.'),
+            div('care-pair',div('choice',careScene('private','A patient writes a private note and selects what to show.','share','Select notes'),
               caption('Prepare in private','Symptoms and questions have separate controls. Her diary stays private.')),
-              div('choice',photo('pause','The patient holds up the pause screen to her clinician.'),
+              div('choice',careScene('pause','The patient holds up her phone to her clinician.','pause','Ask for a pause'),
                 caption('Ask for a pause','If speaking feels difficult, she can hold up her phone to ask the clinician to stop and explain.'))))
         ];
       case 4:
         return [
+          section('mm-series',div('mm-lead',heading('Preparing for the visit'),
+            copy('When Momora asks about her cycle, she can skip the question, say she’s unsure or ask why it matters. She reviews the draft before sharing it.')),
+            div('mm-trio',screen('prepare','Prepare with AI'),screen('chat','Answer at her own pace'),screen('summary','Review the draft'))),
           section('phone-sequence',div('field-lead',heading('One question, in her own words'),
-            copy('I tested what a clinician would see if I chose to share just one question. The question appeared on the phone. My symptoms and diary stayed private.')),
-            div('phone-duo',visitScreen(h,'share','Select one question',enlarge),
-              visitScreen(h,'displayquestions','Show it on the phone',enlarge))),
-          section('remember',visitScreen(h,'pause','Ask for a pause',enlarge),
-            div('field-caption',heading('Time to take it in'),
-              copy('During the visit, she can hold up a request to pause. She and the clinician can then agree on what happens next.'),
-              copy('With permission, she can record an explanation. Later, she can replay the part about medication or follow-up and add a note of her own.')),
-            visitScreen(h,'memo','Revisit the explanation',enlarge))
+            copy('I tested what a clinician would see if I shared one question. Only that question appeared on my phone. My symptoms and diary stayed private.')),
+            div('phone-duo',screen('share','Select one question'),screen('displayquestions','Show it on the phone'))),
+          section('mm-series',div('mm-lead',heading('Time to take it in'),
+            copy('She can ask to pause and agree on the next step with her clinician. With permission, she can record an explanation and replay the part she needs later.')),
+            div('mm-trio',screen('pause','Ask for a pause'),screen('record','Record with consent'),screen('memo','Listen again'))),
+          section('phone-sequence mm-reverse',div('field-lead',heading('Between visits'),
+            copy('A private diary gives her space to write freely. A separate chart helps her see how her comfort has changed over the week.')),
+            div('phone-duo',screen('diary','Write a private entry'),screen('status','Look back at the week'))),
+          section('phone-sequence',div('field-lead',heading('A follow-up visit'),
+            copy('She can find the notes and prescription from her last visit, then choose a time to see the clinician again.')),
+            div('phone-duo',screen('history','Find a past visit'),screen('booking','Choose a time')))
         ];
       case 5:
         return [
