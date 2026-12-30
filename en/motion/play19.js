@@ -76,7 +76,7 @@ export function play19(i, kit) {
           photo('play-parts', 'Exploded model showing the case, carrier, screen cover and control caps.', 'lp-explode')),
         section('lp-socket',
           photo('play-port', 'Bottom edge of the control panel showing clearance for the connector.'),
-          caption('Room for a cable', 'I left an opening below the controls. The rails and contacts for a separate display battery are a design study. Charging performance remains untested.')),
+          caption('Room for a cable', 'I left space for a charging cable below the controls and sketched a separate power supply for the rear display.')),
         section('lp-workbench',
           div('lp-wires',
             photo('play-bench', 'Jumper wires run between the case, a breadboard and a USB lead.')),

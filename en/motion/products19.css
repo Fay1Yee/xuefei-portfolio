@@ -30,6 +30,7 @@
 .independent-page[data-volume=paytag][data-chapter="3"]{--paper:#eef0ff}
 .independent-page[data-volume=paytag] .pay-opening{display:grid;grid-template-columns:37% 1fr;align-items:center;gap:2cqw}
 .independent-page[data-volume=paytag] .pay-intro p{max-width:17ch;margin-top:2.5cqw!important;font-size:clamp(20px,2.9cqw,39px)!important;line-height:1.2!important}
+.independent-page .pay-intro .identity .byline{margin-top:clamp(6px,.85cqw,12px)}
 .independent-page[data-volume=paytag] .pay-hands{transform:translateX(calc(1.8 * var(--move)));mix-blend-mode:multiply}
 .independent-page[data-volume=paytag] .pay-description .study-label{margin-top:1em}
 .independent-page[data-volume=paytag] .pay-travel,

@@ -1,4 +1,4 @@
-import {independentPages,useJourneyFilm} from './independent.js?build=fine49';
+import {independentPages,useJourneyFilm} from './independent.js?build=type50';
 import {useChapterScroll} from './scroll.js?build=gesture21';
 import {TrialFilm} from './reveal.js?build=studio42';
 // The chapter index belongs to the published file. Keep each study with its corresponding chapter.

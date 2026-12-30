@@ -1,7 +1,7 @@
 import {visitScreen} from './momora.js?build=fine49';
 import {products19} from './products19.js?build=studio42';
-import {play19} from './play19.js?build=studio42';
-import {field19} from './field19.js?build=studio42';
+import {play19} from './play19.js?build=type50';
+import {field19} from './field19.js?build=type50';
 import {library} from './library.js?build=gesture21';
 import {originals} from './originals.js?build=care45';
 
@@ -31,7 +31,8 @@ export function independentPages({React,project,cover,titleRef,enlarge,study,tri
   const caption=(name,text)=>div('field-caption',heading(name),copy(text));
   const photo=(name,alt,extra='',eager=false)=>{
     const [width,height]=originals[name]||library[name];
-    return h('img',{className:'study-asset '+extra,src:originals[name]?asset(name+'.webp'):new URL('./library/'+name+'.webp',import.meta.url).href,alt,width,height,
+    const version = name==='play-saved'||name==='play-nearby' ? '?build=type50' : '';
+    return h('img',{className:'study-asset '+extra,src:originals[name]?asset(name+'.webp'):new URL('./library/'+name+'.webp'+version,import.meta.url).href,alt,width,height,
       decoding:'async',loading:eager?'eager':'lazy',draggable:false});
   };
   const identity=()=>h('header',{className:'reading-title identity'},

@@ -15,7 +15,6 @@ export function InkStudy({React, readable = true}) {
   const pending = React.useRef(null);
   const [active, setActive] = React.useState(null);
   const [failed, setFailed] = React.useState(false);
-  const description = React.useId();
 
   React.useEffect(() => {
     const player = clip.current;
@@ -88,8 +87,7 @@ export function InkStudy({React, readable = true}) {
     h('video', {
       ref:clip, src:videoURL, poster:posterURL, preload:'none',
       controls:true, playsInline:true, width:1280, height:720,
-      'aria-label':'Waterside village and rope pull with the original stereo soundscape',
-      'aria-describedby':description,
+      'aria-label':'Waterside village and rope pull. Sound begins at 0:12.',
       onLoadedMetadata:seekAfterLoad, onSeeked:follow, onPlay:()=>{frameFilm();follow()}, onTimeUpdate:follow,
       onKeyDown:e => { if (e.key !== 'Escape') e.stopPropagation(); },
       onError:()=>setFailed(true), onCanPlay:()=>setFailed(false)
@@ -100,8 +98,6 @@ export function InkStudy({React, readable = true}) {
           key:name, type:'button', disabled:!readable,
           'aria-label':'Jump to '+name+' at '+clock, 'aria-current':active===index?'time':undefined,
           'data-seconds':at, onClick:()=>choose(index)
-        },h('span',null,clock),name))),
-    h('p',{id:description,className:'ink-film-note'},
-      'Sound begins at 0:12. The projection, ink and tracked movement share the original Max/MSP recording, including a reconnection notice. The village arrival was staged. The rope pull comes from an earlier take.')
+        },h('span',null,clock),name)))
   );
 }

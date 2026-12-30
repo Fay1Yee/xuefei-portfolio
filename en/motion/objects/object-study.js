@@ -116,16 +116,12 @@ function Study({ React, readable, star }) {
     action.current?.seek((event.clientX - rect.left) / rect.width * last);
   }
   const title = star ? 'Star’s removable parts' : 'WISP guard shapes';
-  const description = star ? 'The headpiece and hand separate from the same wheeled body.'
-    : 'Switch guards to compare their profiles at the same scale and angle.';
   return h('div', { ref: panel, className: 'os-study', role: 'group', 'aria-label': title },
-    h('div', { className: 'os-head' },
-      h('strong', null, title),
-      h('span', null, 'Design visualization')),
+    h('div', { className: 'os-head' }, h('strong', null, title)),
     h('canvas', {
       ref: canvas, className: 'os-frame', width: star ? 768 : 918, height: star ? 640 : 612,
-      role: 'img', 'aria-label': star ? 'Star, a wheeled robot with a yellow star and a red heart' :
-        choices[active] + ' guard viewed from above',
+      role: 'img', 'aria-label': star ? 'Star’s headpiece and hand detach from the wheeled body.' :
+        choices[active] + ' guard viewed from above at the same scale as the other guards.',
       onPointerDown(event) {
         if (event.button !== 0 || !event.isPrimary) return;
         drag.current = { x: event.clientX, y: event.clientY, id: event.pointerId, moved: false };
@@ -152,6 +148,5 @@ function Study({ React, readable, star }) {
         'aria-valuetext': choices[active] + ' · ' + Math.round(100 * index / last) + '%',
         onKeyDown: e => { if (e.key.startsWith('Arrow') || ['Home','End','PageUp','PageDown'].includes(e.key)) e.stopPropagation(); },
         onChange: e => action.current?.seek(Number(e.target.value))
-      })),
-    h('div', { className: 'os-notes' }, description));
+      })));
 }

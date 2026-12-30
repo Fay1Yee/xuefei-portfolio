@@ -110,7 +110,7 @@ export function field19(i,kit){
       case 0:return [
         section('ws-cover',
           div('ws-intro',identity(),heading('Chase a target that can change its mind.'),
-            copy('I built HALO, a handheld ring, and GILT, a flying target. In the proposed game, the player who catches GILT sets its heading for the next 2.5 seconds.')),
+            copy('I built HALO, a handheld ring, and GILT, a flying target. In the game I designed, GILT can break away and score against you.')),
           div('ws-catch',
             photo('wisp-halo','HALO, a handheld ring with a small display on the grip.','ws-ring',true),
             photo('wisp-gilt','GILT, the flying target, approaching the ring.','ws-flyer',true)))
@@ -119,9 +119,9 @@ export function field19(i,kit){
         section('ws-court',heading('Who controls the next move?'),
           photo('wisp-court','Two players and two goals share one court.'),
           div('ws-rules',
-            rule('01','Pursue','Both sides chase the same target. GILT can change course on its own.'),
-            rule('02','Intercept','Catch GILT in the ring to take control. Only a goal changes the score.'),
-            rule('03','Redirect','Aim the ring and press the button. GILT follows your lead for 2.5 seconds, then chooses its own course.')))
+            rule('01','Pursue','Play against GILT alone or with a rival. The first to score five goals wins.'),
+            rule('02','Intercept','Catch GILT in the ring to take control. With two players, GILT can attack either goal.'),
+            rule('03','Redirect','Aim the ring and press the button to shoot. After the shot, GILT can change course again.')))
       ];
       case 2:return [
         section('ws-match',lead('A match in simulation','In Webots, I modelled two players chasing a target with a spherical guard. A catch changes who controls the next launch. Players score only when GILT passes through a goal.'),

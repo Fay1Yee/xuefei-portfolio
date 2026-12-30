@@ -20,7 +20,6 @@
   padding: 13px 0 8px;
 }
 .os-study .os-head strong { font: bold 16px/1.35 Arial, sans-serif }
-.os-study .os-head span { font: 12px/1.4 "Anonymous Pro", monospace; color: #516571 }
 .os-study .os-frame {
   display: block;
   margin: auto;
@@ -46,7 +45,7 @@
 }
 .os-study .os-select,
 .os-study .os-transport { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 14px 0 }
-.os-study .os-transport { gap: 12px; margin-top: 7px }
+.os-study .os-transport { gap: 12px; margin-block: 7px 12px }
 .os-study button {
   min-width: 60px;
   min-height: 36px;
@@ -69,10 +68,8 @@
   cursor: ew-resize; accent-color: #365b6d;
 }
 .os-study :is(button,input):focus-visible { outline: 2px solid #206388; outline-offset: 2px }
-.os-study .os-notes { margin: 2px 16px 14px; color: #425a65; font: 13px/1.5 Arial,sans-serif }
 @container (max-width: 420px) {
-  .os-study .os-head { flex-direction: column-reverse; gap: 4px; margin: 0 11px }
+  .os-study .os-head { margin: 0 11px }
   .os-study .os-select, .os-study .os-transport { margin-inline: 10px; gap: 6px }
   .os-study .os-select button { flex: 1; min-width: 0; min-height: 40px; padding: 4px 6px }
-  .os-study .os-notes { margin-inline: 12px; font-size: 12px }
 }
