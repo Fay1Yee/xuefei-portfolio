@@ -2,7 +2,7 @@
 // Portfolio PDFs open a full project in the existing lightweight reader.
 const params = new URLSearchParams(location.search);
 const project = params.get("project");
-if (params.get("fallback") === "1" && ["wisp", "momora", "nio"].includes(project) && !location.hash) {
+if (params.get("fallback") === "1" && ["wisp", "momora", "nio", "flowing-ink", "wondermates", "felo", "limiplay", "paytag"].includes(project) && !location.hash) {
   const index = reader.O.findIndex(item => item.slug === project);
   if (index >= 0) {
     const studio = window.portfolioStudio.scene;
